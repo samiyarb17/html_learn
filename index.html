@@ -614,6 +614,169 @@ body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border
 .code-card pre code{display:block;min-width:max-content}
 @media(max-width:720px){.home-profile-card{grid-template-columns:1fr;text-align:center}.home-profile-art{min-height:145px}.home-profile-avatar{width:132px;height:132px}.home-profile-tags{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.page{animation:none!important}}
+
+/* Educational code examples: neutral, readable surfaces in both themes.
+   Scoped to the code-library so the rest of the website keeps its existing design. */
+#codeLibrary{
+  gap:16px;
+}
+#codeLibrary .code-card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:11px!important;
+  padding:20px!important;
+  border:1px solid #d9dedb!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  color:#202522!important;
+  box-shadow:0 3px 12px rgba(20,28,23,.045)!important;
+  overflow:hidden!important;
+  animation:eduCodeFade .3s ease both!important;
+}
+#codeLibrary .code-card::before,
+#codeLibrary .code-card::after{
+  display:none!important;
+  content:none!important;
+}
+#codeLibrary .code-card h3{
+  margin:0!important;
+  padding:0!important;
+  color:#202522!important;
+  font-size:16px!important;
+  line-height:1.9!important;
+}
+#codeLibrary .code-card .feedback{
+  align-self:flex-start!important;
+  padding:3px 9px!important;
+  border:1px solid #e0e4e1!important;
+  border-radius:6px!important;
+  background:#f3f5f4!important;
+  color:#4b554f!important;
+  font-size:11px!important;
+  font-weight:600!important;
+}
+#codeLibrary .code-card>p{
+  min-height:0!important;
+  margin:0!important;
+  color:#59625d!important;
+  line-height:1.9!important;
+}
+#codeLibrary .code-card pre{
+  direction:ltr!important;
+  text-align:left!important;
+  max-height:260px!important;
+  margin:2px 0!important;
+  padding:16px!important;
+  border:1px solid #303633!important;
+  border-radius:9px!important;
+  background:#171b19!important;
+  color:#e7ece9!important;
+  box-shadow:none!important;
+  font:13px/1.9 Consolas,Monaco,monospace!important;
+  white-space:pre!important;
+  overflow:auto!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#69736d #252b27!important;
+}
+#codeLibrary .code-card pre code{
+  display:block!important;
+  min-width:max-content!important;
+  padding:0!important;
+  background:transparent!important;
+  color:inherit!important;
+  font:inherit!important;
+}
+#codeLibrary .code-card .code-toolbar{
+  display:flex!important;
+  gap:8px!important;
+  flex-wrap:wrap!important;
+  margin-top:auto!important;
+  padding-top:4px!important;
+}
+#codeLibrary .code-card .code-toolbar .btn{
+  flex:1 1 130px!important;
+  min-height:40px!important;
+  border:1px solid #cfd6d1!important;
+  border-radius:8px!important;
+  background:#f5f7f5!important;
+  color:#26312a!important;
+  box-shadow:none!important;
+  font-weight:600!important;
+}
+#codeLibrary .code-card .code-toolbar .btn:hover{
+  transform:translateY(-1px)!important;
+  border-color:#9ca8a0!important;
+  background:#edf0ee!important;
+  box-shadow:0 3px 9px rgba(20,28,23,.07)!important;
+  filter:none!important;
+}
+#codeLibrary .code-card .code-toolbar .btn:first-child{
+  background:#202723!important;
+  color:#fff!important;
+  border-color:#202723!important;
+}
+#codeLibrary .code-card .code-toolbar .btn:first-child:hover{
+  background:#343d37!important;
+}
+#codeLibrary .code-card:hover{
+  transform:translateY(-2px)!important;
+  border-color:#aeb8b1!important;
+  box-shadow:0 8px 20px rgba(20,28,23,.075)!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card{
+  border-color:#343b36!important;
+  background:#171c19!important;
+  color:#edf1ee!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.18)!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card h3{
+  color:#f0f3f1!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card .feedback{
+  border-color:#39423c!important;
+  background:#222925!important;
+  color:#c5cec8!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card>p{
+  color:#b5c0b9!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card pre{
+  border-color:#3a433d!important;
+  background:#090d0b!important;
+  color:#e5eee8!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card .code-toolbar .btn{
+  border-color:#465149!important;
+  background:#252d28!important;
+  color:#e8eee9!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card .code-toolbar .btn:first-child{
+  border-color:#e0e7e2!important;
+  background:#e0e7e2!important;
+  color:#18201b!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card .code-toolbar .btn:hover{
+  background:#303a33!important;
+  border-color:#657269!important;
+}
+body[data-theme="dark"] #codeLibrary .code-card .code-toolbar .btn:first-child:hover{
+  background:#cbd6ce!important;
+}
+@keyframes eduCodeFade{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:850px){
+  #codeLibrary{grid-template-columns:1fr!important}
+  #codeLibrary .code-card{padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #codeLibrary .code-card{animation:none!important;transition:none!important}
+  #codeLibrary .code-card:hover,
+  #codeLibrary .code-card .code-toolbar .btn:hover{transform:none!important}
+}
+
 </style>
 </head>
 <body>
