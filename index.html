@@ -372,6 +372,112 @@ body[data-theme="light"] .btn.subtle{background:var(--soft);color:var(--green);b
 .navitem:hover,.answer:hover,.profile-item:hover,.code-card:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 12px 24px rgba(20,40,30,.13)}
 .btn:active,.navitem:active,.answer:active{transform:scale(.97)}
 
+
+
+/* Unified emerald / white / black design system */
+:root{
+ --green:#087443;--green2:#11945a;--green3:#dff4e8;
+ --ink:#14231b;--muted:#607267;--paper:#f5f8f6;--white:#ffffff;
+ --line:#d8e5dc;--soft:#edf5ef;--dark:#080d0a;
+ --theme-bg:#f5f8f6;--theme-surface:#ffffff;
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--theme-bg)!important;color:var(--ink)!important;transition:background .25s,color .25s}
+.top{background:rgba(255,255,255,.96)!important;border-color:var(--line)!important}
+.brand,.page h2,.page h3,.side h3,.tile b,.flashcard b{color:var(--green)!important}
+.btn{background:#087443!important;border-color:#087443!important;color:#fff!important;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{background:#11945a!important;transform:translateY(-2px);box-shadow:0 7px 18px #08744330}
+.btn.light,.btn.subtle{background:#fff!important;color:#087443!important;border:1px solid #b9d8c6!important}
+.btn.light:hover,.btn.subtle:hover{background:#e8f6ed!important}
+.hero{background:linear-gradient(120deg,#e4f4e9,#fff 75%)!important;border-color:#cce5d5!important}
+.hero h1{color:#075b36!important}
+.chip{background:#fff!important;color:#17633e!important;border-color:#cfe2d5!important}
+.metric,.progress-card,.side,.page,.tile,.exercise,.quizq,.flashcard,.sample,.progress-item,.code-card,.error-notes,.profile-card,.profile-item{background:#fff!important;color:#14231b!important;border-color:#d8e5dc!important}
+.navitem{color:#294637!important;border:1px solid transparent!important}
+.navitem:hover,.navitem.active{background:#e4f4e9!important;color:#075b36!important;border-color:#c5e2d0!important}
+.navitem .num{background:#e8f3ec!important;color:#087443!important}
+.navitem.active .num{background:#087443!important;color:#fff!important}
+.navlabel{color:#708278!important;border-color:#d8e5dc!important}
+.note,.success,.resultbox,.lab-status.ok{background:#e7f6ec!important;color:#174e32!important;border-color:#b9dfc7!important}
+.warn{background:#fff6e5!important;color:#74521b!important}
+.answer{background:#f7faf8!important;color:#17271e!important;border-color:#d8e5dc!important}
+.answer:hover,.answer.selected{background:#e8f6ed!important;border-color:#11945a!important}
+.answer.right{background:#dff4e8!important;border-color:#11945a!important}
+.answer.wrong{background:#fff0f0!important;border-color:#c56b6b!important}
+pre,.editor{background:#080d0a!important;color:#eaf7ee!important;border-color:#294b38!important}
+code{background:#e8f3ec!important;color:#075b36!important}
+th{background:#e8f4ec!important;color:#075b36!important}
+input,textarea,select,.code-search{background:#fff!important;color:#14231b!important;border-color:#cbdcd1!important}
+
+/* Sidebar stays on the right, remains visible, and follows the selected lesson */
+.layout{display:grid!important;grid-template-columns:260px minmax(0,1fr)!important;gap:18px!important;align-items:start!important}
+.side{position:sticky!important;top:82px!important;grid-column:1!important;grid-row:1!important;width:auto!important;max-height:calc(100vh - 98px)!important;overflow-y:auto!important;overscroll-behavior:contain;border-radius:14px!important;padding:12px!important;scrollbar-width:thin}
+.content{grid-column:2!important;grid-row:1!important;width:auto!important;min-width:0!important}
+.page{scroll-margin-top:90px}
+.hero-image-wrap{margin:16px 0 8px;max-width:100%;}
+.hero-image-wrap[hidden]{display:none!important}
+.hero-image-wrap img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:13px;border:1px solid #cce5d5}
+.page.active{animation:pageArrive .32s ease both}
+.tile,.metric,.code-card,.profile-item,.navitem{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+.tile:hover,.metric:hover,.code-card:hover,.profile-item:hover{transform:translateY(-3px);box-shadow:0 10px 24px #08744318}
+body[data-theme="dark"]{
+ --theme-bg:#080d0a;--theme-surface:#121a15;--paper:#080d0a;--white:#121a15;
+ --ink:#edf7f0;--muted:#a9b9ae;--line:#293b30;--soft:#1a2a20;
+ --green:#72d69a;--green2:#39b86d;--green3:#183c28;
+ background:#080d0a!important;color:#edf7f0!important;
+}
+body[data-theme="dark"] .top{background:rgba(10,16,12,.97)!important;border-color:#293b30!important}
+body[data-theme="dark"] .brand,body[data-theme="dark"] .brand small,
+body[data-theme="dark"] .page h2,body[data-theme="dark"] .page h3,
+body[data-theme="dark"] .side h3,body[data-theme="dark"] .tile b,
+body[data-theme="dark"] .flashcard b,body[data-theme="dark"] .metric strong{color:#8ce5ad!important}
+body[data-theme="dark"] .hero{background:linear-gradient(120deg,#14251a,#0d140f 78%)!important;border-color:#294b38!important}
+body[data-theme="dark"] .hero h1{color:#b4f0c8!important}
+body[data-theme="dark"] .hero p,body[data-theme="dark"] .lead,body[data-theme="dark"] .muted{color:#b5c6ba!important}
+body[data-theme="dark"] .chip{background:#18271e!important;color:#b8f0cb!important;border-color:#345842!important}
+body[data-theme="dark"] .metric,body[data-theme="dark"] .progress-card,
+body[data-theme="dark"] .side,body[data-theme="dark"] .page,
+body[data-theme="dark"] .tile,body[data-theme="dark"] .exercise,
+body[data-theme="dark"] .quizq,body[data-theme="dark"] .flashcard,
+body[data-theme="dark"] .sample,body[data-theme="dark"] .progress-item,
+body[data-theme="dark"] .code-card,body[data-theme="dark"] .error-notes,
+body[data-theme="dark"] .profile-card,body[data-theme="dark"] .profile-item{background:#121a15!important;color:#edf7f0!important;border-color:#293b30!important}
+body[data-theme="dark"] .navitem{color:#d7e8dc!important}
+body[data-theme="dark"] .navitem:hover,body[data-theme="dark"] .navitem.active{background:#1b3525!important;color:#a6efbd!important;border-color:#345842!important}
+body[data-theme="dark"] .navitem .num{background:#24392b!important;color:#a6efbd!important}
+body[data-theme="dark"] .navitem.active .num{background:#087443!important;color:#fff!important}
+body[data-theme="dark"] .navlabel{color:#91a99a!important;border-color:#293b30!important}
+body[data-theme="dark"] .btn.light,body[data-theme="dark"] .btn.subtle{background:#1b2b20!important;color:#a9edbf!important;border-color:#345842!important}
+body[data-theme="dark"] .btn.light:hover,body[data-theme="dark"] .btn.subtle:hover{background:#25442f!important}
+body[data-theme="dark"] .note,body[data-theme="dark"] .success,body[data-theme="dark"] .resultbox,body[data-theme="dark"] .lab-status.ok{background:#173323!important;color:#d9f7e3!important;border-color:#326b48!important}
+body[data-theme="dark"] .warn{background:#382f1b!important;color:#f8e8bd!important}
+body[data-theme="dark"] .answer{background:#18231c!important;color:#edf7f0!important;border-color:#304638!important}
+body[data-theme="dark"] .answer:hover,body[data-theme="dark"] .answer.selected,body[data-theme="dark"] .answer.right{background:#1c3b28!important;border-color:#48b875!important}
+body[data-theme="dark"] .answer.wrong{background:#3a2020!important;border-color:#a95d5d!important}
+body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="dark"] select,body[data-theme="dark"] .code-search{background:#101812!important;color:#edf7f0!important;border-color:#34503d!important}
+body[data-theme="dark"] code{background:#1c3525!important;color:#b6efc8!important}
+body[data-theme="dark"] th{background:#1c3525!important;color:#b6efc8!important}
+body[data-theme="dark"] td,body[data-theme="dark"] th{border-color:#304638!important}
+body[data-theme="dark"] .track{background:#293b30!important}
+body[data-theme="dark"] .progress-item.done{background:#173323!important;border-color:#326b48!important}
+body[data-theme="dark"] .hero-image-wrap img{border-color:#345842}
+@media(max-width:900px){
+ .layout{display:flex!important;flex-direction:column!important}
+ .side{position:sticky!important;top:70px!important;width:100%!important;max-height:190px!important;overflow-y:auto!important;z-index:20}
+ .content{width:100%!important}
+}
+@media(max-width:700px){
+ .topin{align-items:flex-start;flex-direction:column}
+ .topright{width:100%}
+ .layout{gap:10px!important}
+ .side{top:112px!important;max-height:155px!important}
+ .side nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page{padding:16px!important}
+ .grid2{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.page.active,.tile,.metric,.code-card,.profile-item{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -379,7 +485,7 @@ body[data-theme="light"] .btn.subtle{background:var(--soft);color:var(--green);b
  <div class="topin">
   <div class="brand">آموزش کدنویسی <small>یادگیری تعاملی HTML و CSS</small></div>
   <div class="topright">
-   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" type="button" onclick="resetSiteAndReload()">↻ ریست سایت</button></div>
+   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" type="button" onclick="resetSiteAndReload()">↻ ریست سایت</button> <button class="btn light" type="button" onclick="document.getElementById('siteImageInput').click()">🖼 افزودن عکس</button><input id="siteImageInput" type="file" accept="image/*" hidden onchange="handleSiteImage(event)"></div>
    <div class="theme-tools">
     <button class="btn day-mode" type="button" onclick="setTheme('light')">☀ حالت روشن</button>
     <button class="btn night-mode" type="button" onclick="setTheme('dark')">🌙 حالت تاریک</button>
@@ -399,6 +505,7 @@ body[data-theme="light"] .btn.subtle{background:var(--soft);color:var(--green);b
  <div class="eyebrow">مسیر یادگیری تعاملی</div>
  <h1>HTML؛ زبان ساختار صفحات وب</h1>
  <p>یک دوره آموزشی گام‌به‌گام برای شناخت HTML، یادگیری عناصر اصلی و ساخت اولین صفحه وب. درس بخوان، مثال‌ها را بررسی کن، کد بنویس و دانسته‌هایت را با آزمون بسنج.</p>
+ <div class="hero-image-wrap" id="heroImageWrap" hidden><img id="heroSiteImage" alt="تصویر انتخاب‌شده برای سربرگ سایت"></div>
  <div class="herofoot"><span class="chip">سطح مقدماتی</span><span class="chip">درس + آزمایش + آزمون</span><span class="chip">مناسب ارائه کلاسی</span></div>
 </section>
 
@@ -884,6 +991,8 @@ function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
  document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const activeNav=document.querySelector('.navitem.active');
+ if(activeNav) activeNav.scrollIntoView({block:'nearest',behavior:'smooth'});
  if(document.body.classList.contains('presentation')) updatePresentationCounter();
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1295,7 +1404,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')togglePresentation(false);
 });
 
-const defaultThemeColors={green:'#245c46',green2:'#34785c',paper:'#f6f8f5',white:'#ffffff'};
+const defaultThemeColors={green:'#087443',green2:'#11945a',paper:'#f5f8f6',white:'#ffffff'};
 function toggleThemePanel(){
  const panel=document.getElementById('themePanel'),btn=document.getElementById('themePanelToggle');
  const open=!panel.classList.contains('open');panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
@@ -1322,8 +1431,9 @@ function resetTheme(){
  document.body.dataset.theme='dark';writeStore('academyThemeMode','dark');
 }
 function initTheme(){
- let colors={};try{colors=JSON.parse(readStore('academyThemeColors','{}'))||{};}catch(e){}
- applyThemeColors({...defaultThemeColors,...colors});
+ // رنگ‌بندی یکپارچه است؛ تنظیمات رنگ قدیمی حذف می‌شوند تا بخش‌ها ناهماهنگ نشوند.
+ applyThemeColors(defaultThemeColors);
+ removeStore('academyThemeColors');
  const mode=readStore('academyThemeMode','dark');document.body.dataset.theme=mode==='dark'?'dark':'light';
 }
 
@@ -1388,7 +1498,26 @@ function importProfileFile(event){
  };reader.readAsText(file);
 }
 
+
+function handleSiteImage(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('لطفاً یک فایل تصویری انتخاب کن.');event.target.value='';return;}
+ if(file.size>1500*1024){alert('حجم عکس باید کمتر از ۱.۵ مگابایت باشد.');event.target.value='';return;}
+ const reader=new FileReader();reader.onload=()=>{
+  try{writeStore('academySiteHeroImage',String(reader.result));applySiteImage(String(reader.result));}
+  catch(e){alert('ذخیره عکس انجام نشد. یک عکس کم‌حجم‌تر انتخاب کن.');}
+  event.target.value='';
+ };reader.readAsDataURL(file);
+}
+function applySiteImage(src){
+ const wrap=document.getElementById('heroImageWrap'),img=document.getElementById('heroSiteImage');
+ if(!wrap||!img)return;
+ if(src){img.src=src;wrap.hidden=false;}else{img.removeAttribute('src');wrap.hidden=true;}
+}
+function initSiteImage(){applySiteImage(readStore('academySiteHeroImage',''));}
+
 initTheme();
+initSiteImage();
 renderExam();renderCodeLibrary();resetCode();updateStats();updateWallet();renderProfileShop();renderProfilePreview();document.getElementById("profileName").value=profileName;
 </script>
 </body>
