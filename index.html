@@ -540,6 +540,30 @@ body.presentation{background:#050807;overflow-x:hidden}
 @media(max-width:900px){.presentation .page{min-height:70vh;padding:28px 22px}.presentation .page h2{font-size:32px}.presentation .page p,.presentation .page li{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.presentation .page,.presentation .page:before,.presentation .page:after{animation:none!important}}
 
+
+/* Profile studio: spacious card, editable creator bio, avatar upload */
+.profile-card-tall{padding:0!important;overflow:hidden;border-radius:24px!important;box-shadow:0 18px 48px #07170d12!important}
+.profile-cover{padding:26px;background:radial-gradient(circle at 85% 15%,#ffffff22,transparent 28%),linear-gradient(125deg,#071b12,#123c27 55%,#07110c);min-height:180px;position:relative;overflow:hidden}
+.profile-cover:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-145px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.profile-cover .profile-preview{position:relative;z-index:1;background:transparent!important;margin:0;padding:12px 0;gap:20px}
+.profile-avatar{width:100px!important;height:100px!important;border-radius:50%!important;font-size:34px!important;overflow:hidden;box-shadow:0 10px 32px #0005;border:4px solid #ffffffa8!important}
+.profile-identity strong{font-size:clamp(22px,3vw,30px)}
+.profile-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:24px 24px 10px}
+.profile-wide{grid-column:1/-1}.profile-form-grid input,.profile-form-grid textarea{width:100%;margin-top:7px;padding:13px 14px;border-radius:12px;line-height:1.9}
+.profile-upload-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.profile-upload-row p{margin:4px 0}.profile-about{margin:22px 24px;padding:24px;border-radius:18px;background:linear-gradient(135deg,#e9f7ee,#f8fcf9);border:1px solid #cfe7d7;color:#173c28}
+.profile-about h3{font-size:23px;margin:9px 0;color:#075b36!important}.profile-about p{line-height:2.1;margin:0}.about-kicker{font-size:12px;letter-spacing:.04em;color:#34805a;font-weight:800}.about-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.about-tags span{padding:7px 12px;border-radius:30px;background:#fff;color:#17633e;border:1px solid #cfe5d6;font-size:13px}
+.profile-wallet-row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 24px 22px}
+body[data-theme="dark"] .profile-about{background:linear-gradient(135deg,#142c1d,#101a14);border-color:#31583d;color:#e5f5e9}body[data-theme="dark"] .profile-about h3{color:#8ce5ad!important}body[data-theme="dark"] .about-tags span{background:#1b3525;color:#b8f0cb;border-color:#345842}
+.theme-switching,.theme-switching .top,.theme-switching .side,.theme-switching .page,.theme-switching .tile,.theme-switching .profile-card{transition:background .55s ease,color .55s ease,border-color .55s ease,box-shadow .55s ease!important}
+.theme-switching:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99990;background:radial-gradient(circle at 50% 45%,#35b86c28,transparent 60%);animation:themeBloom .62s ease-out forwards}
+@keyframes themeBloom{from{opacity:0;transform:scale(.75)}35%{opacity:1}to{opacity:0;transform:scale(1.25)}}
+.editor-help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.editor-help-grid>div{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.editor-help-grid b{color:var(--accent)}.editor-help-grid p{margin:7px 0 0;line-height:1.9;color:var(--muted);font-size:14px}
+body[data-theme="dark"] .editor-help-grid>div{background:#121a15;border-color:#293b30;color:#edf7f0}
+.lab-guide{line-height:2}
+@media(max-width:700px){.profile-form-grid{grid-template-columns:1fr;padding:18px}.profile-wide{grid-column:auto}.profile-about{margin:16px}.profile-upload-row,.profile-wallet-row{padding:16px}.editor-help-grid{grid-template-columns:1fr}.profile-avatar{width:82px!important;height:82px!important}}
+@media(prefers-reduced-motion:reduce){.theme-switching:after{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -547,7 +571,7 @@ body.presentation{background:#050807;overflow-x:hidden}
  <div class="topin">
   <div class="brand">آموزش کدنویسی <small>یادگیری تعاملی HTML و CSS</small></div>
   <div class="topright">
-   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" type="button" onclick="resetSiteAndReload()">↻ ریست سایت</button> <button class="btn light" type="button" onclick="document.getElementById('siteImageInput').click()">🖼 افزودن عکس</button><input id="siteImageInput" type="file" accept="image/*" hidden onchange="handleSiteImage(event)"></div>
+   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" type="button" onclick="resetSiteAndReload()">↻ ریست سایت</button></div>
    <div class="theme-tools">
     <button class="btn day-mode" type="button" onclick="setTheme('light')">☀ حالت روشن</button>
     <button class="btn night-mode" type="button" onclick="setTheme('dark')">🌙 حالت تاریک</button>
@@ -567,7 +591,6 @@ body.presentation{background:#050807;overflow-x:hidden}
  <div class="eyebrow">مسیر یادگیری تعاملی</div>
  <h1>HTML؛ زبان ساختار صفحات وب</h1>
  <p>یک دوره آموزشی گام‌به‌گام برای شناخت HTML، یادگیری عناصر اصلی و ساخت اولین صفحه وب. درس بخوان، مثال‌ها را بررسی کن، کد بنویس و دانسته‌هایت را با آزمون بسنج.</p>
- <div class="hero-image-wrap" id="heroImageWrap" hidden><img id="heroSiteImage" alt="تصویر انتخاب‌شده برای سربرگ سایت"></div>
  <div class="herofoot"><span class="chip">سطح مقدماتی</span><span class="chip">درس + آزمایش + آزمون</span><span class="chip">مناسب ارائه کلاسی</span></div>
 </section>
 
@@ -862,7 +885,8 @@ body.presentation{background:#050807;overflow-x:hidden}
 
 <section class="page" id="lab">
  <h2>۱۴. آزمایشگاه HTML و CSS</h2>
- <p>کد HTML و CSS را جداگانه بنویس. با اجرای کد، مرورگر هر دو را با هم نمایش می‌دهد.</p>
+ <p>کد HTML و CSS را جداگانه بنویس. با اجرای کد، مرورگر هر دو را با هم نمایش می‌دهد. برای شروع از نمونه‌های آماده استفاده کن، بعد مقدارها را تغییر بده و نتیجه را ببین.</p>
+ <div class="note lab-guide"><b>راهنمای سریع ویرایشگر:</b> در HTML ساختار صفحه را بنویس؛ در CSS ظاهر همان عناصر را تغییر بده. برای تورفتگی کد از Tab استفاده کن، با Ctrl + Enter کد را اجرا کن و بعد نتیجه را در پیش‌نمایش بررسی کن. اگر تغییری ندیدی، نام کلاس‌ها و آکولادهای CSS را بررسی کن.</div>
  <div class="editor-grid">
   <div><label class="editor-label" for="editor">ویرایشگر HTML</label>
    <textarea id="editor" class="editor small" spellcheck="false"><!DOCTYPE html>
@@ -892,12 +916,19 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
 
 <section class="page" id="profile">
  <h2>پروفایل من و فروشگاه 🎨</h2>
- <p class="lead">برای خودت پروفایل بساز، با امتیازها ظاهرهای تازه بخر و فایل پروفایلت را ذخیره کن تا هر وقت برگشتی دوباره بارگذاری‌اش کنی.</p>
- <div class="profile-card">
-  <label class="editor-label" for="profileName">نام پروفایل</label>
-  <input id="profileName" class="code-search" maxlength="24" placeholder="مثلاً دانش‌آموز آموزش کدنویسی" oninput="saveProfileName()">
-  <div class="profile-preview" id="profilePreview"><div class="profile-avatar" id="profileAvatar">W</div><div><strong id="profilePreviewName">پروفایل من</strong><div class="muted" style="color:#e8e8e8">پروفایل آموزش کدنویسی</div><small id="profilePreviewStyle">ظاهر پیش‌فرض</small></div></div>
-  <strong>🪙 موجودی: <span id="profileWallet">۰</span> امتیاز</strong>
+ <p class="lead">پروفایل شخصی‌ات را بساز، عکس و معرفی اضافه کن، ظاهرش را تغییر بده و پیشرفت آموزشی‌ات را نگه دار.</p>
+ <div class="profile-card profile-card-tall">
+  <div class="profile-cover"><span class="profile-cover-glow"></span><div class="profile-preview" id="profilePreview"><div class="profile-avatar" id="profileAvatar">W</div><div class="profile-identity"><strong id="profilePreviewName">پروفایل من</strong><div class="muted" style="color:#e8e8e8">پروفایل برنامه‌نویس</div><small id="profilePreviewStyle">ظاهر پیش‌فرض</small></div></div></div>
+  <div class="profile-form-grid">
+   <div><label class="editor-label" for="profileName">نام نمایشی پروفایل</label><input id="profileName" class="code-search" maxlength="32" placeholder="نام دلخواهت" oninput="saveProfileName()"></div>
+   <div><label class="editor-label" for="profileTagline">عنوان کوتاه</label><input id="profileTagline" class="code-search" maxlength="50" placeholder="مثلاً علاقه‌مند به طراحی وب" oninput="saveProfileDetails()"></div>
+   <div class="profile-wide"><label class="editor-label" for="profileBio">درباره من</label><textarea id="profileBio" class="code-search" maxlength="350" rows="3" placeholder="چند خط درباره خودت بنویس..." oninput="saveProfileDetails()"></textarea></div>
+   <div><label class="editor-label" for="profileSkills">مهارت‌ها و علاقه‌ها</label><input id="profileSkills" class="code-search" maxlength="100" placeholder="HTML، CSS، JavaScript..." oninput="saveProfileDetails()"></div>
+   <div><label class="editor-label" for="profileGoal">هدف من</label><input id="profileGoal" class="code-search" maxlength="100" placeholder="مثلاً ساخت اولین وب‌سایت" oninput="saveProfileDetails()"></div>
+  </div>
+  <div class="profile-upload-row"><div><b>عکس پروفایل</b><p class="muted">یک تصویر مربعی و کم‌حجم انتخاب کن؛ عکس فقط در همین مرورگر ذخیره می‌شود.</p></div><div class="profile-actions"><button class="btn" type="button" onclick="document.getElementById('profileAvatarInput').click()">📷 انتخاب عکس</button><button class="btn light" type="button" onclick="removeProfileAvatar()">حذف عکس</button><input id="profileAvatarInput" type="file" accept="image/*" hidden onchange="handleProfileAvatar(event)"></div></div>
+  <div class="profile-about"><span class="about-kicker">درباره سازنده این دوره</span><h3>سلام! من سامیار برنایی هستم 👋</h3><p>به برنامه‌نویسی علاقه دارم و از یادگیری، ساختن پروژه‌های جدید و تبدیل ایده‌ها به وب‌سایت‌های واقعی لذت می‌برم. این دوره را آماده کردم تا یادگیری HTML و CSS ساده‌تر، کاربردی‌تر و جذاب‌تر باشد.</p><div class="about-tags"><span>💻 برنامه‌نویسی</span><span>🌐 طراحی وب</span><span>🚀 یادگیری و ساخت پروژه</span></div></div>
+  <div class="profile-wallet-row"><strong>🪙 موجودی: <span id="profileWallet">۰</span> امتیاز</strong><span class="muted">با انجام درس‌ها و آزمون‌ها امتیاز جمع کن.</span></div>
  </div>
  <h3>فروشگاه ظاهر پروفایل</h3>
  <p class="muted">ظاهرها را یک‌بار می‌خری و بعداً هرکدام را خواستی فعال می‌کنی.</p>
@@ -1144,6 +1175,12 @@ function runCode(){
  frame.srcdoc=output;
  analyzeLabCode(markup,styles);
  setLabStatus('کد اجرا شد. گزارش خطاهای ساده در پایین ساخته شد؛ می‌توانی توضیحات هر مورد را ویرایش کنی، بدون اینکه کد تغییر کند.','ok');
+}
+function setupEditorShortcuts(){
+ ['editor','cssEditor'].forEach(id=>{const area=document.getElementById(id);if(!area)return;area.addEventListener('keydown',event=>{
+  if(event.key==='Tab'){event.preventDefault();const a=area.selectionStart,b=area.selectionEnd;area.setRangeText('  ',a,b,'end');}
+  if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();runCode();}
+ });});
 }
 function resetCode(){
  document.getElementById('editor').value=`<!DOCTYPE html>
@@ -1485,8 +1522,12 @@ function applyThemeColors(colors){
  Object.entries(ids).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.value=colors[key]||defaultThemeColors[key];});
 }
 function setTheme(mode){
- document.body.dataset.theme=mode==='dark'?'dark':'light';
- writeStore('academyThemeMode',document.body.dataset.theme);
+ const next=mode==='dark'?'dark':'light';
+ if(document.body.dataset.theme===next)return;
+ document.body.classList.add('theme-switching');
+ document.body.dataset.theme=next;
+ writeStore('academyThemeMode',next);
+ window.setTimeout(()=>document.body.classList.remove('theme-switching'),650);
 }
 function updateThemeColor(key,value){
  const colors=JSON.parse(readStore('academyThemeColors','{}'));
@@ -1518,15 +1559,23 @@ let ownedProfiles=(()=>{try{const v=JSON.parse(readStore('academyOwnedProfiles',
 let activeProfile=readStore('academyActiveProfile','classic');
 if(!ownedProfiles.includes(activeProfile))activeProfile='classic';
 let profileName=readStore('academyProfileName','پروفایل من');
-function saveProfileState(){writeStore('academyOwnedProfiles',JSON.stringify(ownedProfiles));writeStore('academyActiveProfile',activeProfile);writeStore('academyProfileName',profileName);}
+let profileAvatarData=readStore('academyProfileAvatar','');
+let profileDetails=(()=>{try{return JSON.parse(readStore('academyProfileDetails','{}'))||{};}catch(e){return {};}})();
+function saveProfileState(){writeStore('academyOwnedProfiles',JSON.stringify(ownedProfiles));writeStore('academyActiveProfile',activeProfile);writeStore('academyProfileName',profileName);writeStore('academyProfileAvatar',profileAvatarData);writeStore('academyProfileDetails',JSON.stringify(profileDetails));}
+function saveProfileDetails(){['profileTagline','profileBio','profileSkills','profileGoal'].forEach(id=>{const el=document.getElementById(id);if(el)profileDetails[id]=el.value;});writeStore('academyProfileDetails',JSON.stringify(profileDetails));renderProfilePreview();}
+function handleProfileAvatar(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('لطفاً فایل تصویری انتخاب کن.');event.target.value='';return;}if(file.size>1200*1024){alert('حجم عکس باید کمتر از ۱.۲ مگابایت باشد.');event.target.value='';return;}const reader=new FileReader();reader.onload=()=>{profileAvatarData=String(reader.result);saveProfileState();renderProfilePreview();};reader.readAsDataURL(file);event.target.value='';}
+function removeProfileAvatar(){profileAvatarData='';saveProfileState();renderProfilePreview();}
 function saveProfileName(){const input=document.getElementById('profileName');profileName=(input.value||'').trim().slice(0,24)||'پروفایل من';saveProfileState();renderProfilePreview();}
 function renderProfilePreview(){
  const item=profileCatalog.find(p=>p.id===activeProfile)||profileCatalog[0];
  const preview=document.getElementById('profilePreview');if(!preview)return;
- preview.style.background=item.bg;document.getElementById('profileAvatar').textContent=item.avatar;document.getElementById('profileAvatar').style.borderColor=item.accent;
- document.getElementById('profilePreviewName').textContent=profileName;document.getElementById('profilePreviewStyle').textContent='ظاهر '+item.name;
+ preview.style.background=item.bg;
+ const avatar=document.getElementById('profileAvatar');
+ avatar.textContent=profileAvatarData?'':item.avatar;avatar.style.backgroundImage=profileAvatarData?`url("${profileAvatarData}")`:'';avatar.style.backgroundSize='cover';avatar.style.backgroundPosition='center';avatar.style.borderColor=item.accent;
+ document.getElementById('profilePreviewName').textContent=profileName;
+ document.getElementById('profilePreviewStyle').textContent='ظاهر '+item.name;
  const floatName=document.getElementById('floatingProfileName');if(floatName)floatName.textContent=profileName;
- const floatAvatar=document.getElementById('floatingProfileAvatar');if(floatAvatar){floatAvatar.textContent=item.avatar;floatAvatar.style.background=item.bg;}
+ const floatAvatar=document.getElementById('floatingProfileAvatar');if(floatAvatar){floatAvatar.textContent=profileAvatarData?'':item.avatar;floatAvatar.style.background=item.bg;floatAvatar.style.backgroundImage=profileAvatarData?`url("${profileAvatarData}")`:'';floatAvatar.style.backgroundSize='cover';floatAvatar.style.backgroundPosition='center';}
  document.getElementById('profileWallet').textContent=fa(totalPoints);
 }
 function renderProfileShop(){
@@ -1545,7 +1594,7 @@ function renderProfileShop(){
 }
 function profileMessage(message){const el=document.getElementById('profileMessage');if(el)el.textContent=message;}
 function exportProfile(){
- const data={format:'webclass-profile',version:1,exportedAt:new Date().toISOString(),profileName,points:totalPoints,completed,testsTaken,answeredTests,answeredChoices,examHints,examOrder,ownedProfiles,activeProfile};
+ const data={format:'webclass-profile',version:1,exportedAt:new Date().toISOString(),profileName,points:totalPoints,completed,testsTaken,answeredTests,answeredChoices,examHints,examOrder,ownedProfiles,activeProfile,profileAvatarData,profileDetails};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='webclass-profile.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);profileMessage('فایل پروفایل ذخیره شد. آن را برای بارگذاری بعدی نگه دار.');
 }
 function importProfileFile(event){
@@ -1561,9 +1610,9 @@ function importProfileFile(event){
    answeredChoices=(d.answeredChoices&&typeof d.answeredChoices==='object')?d.answeredChoices:{};
    examHints=Array.isArray(d.examHints)?d.examHints.filter(i=>Number.isInteger(i)&&examOrder.includes(i)):[];
    ownedProfiles=[...new Set(['classic',...d.ownedProfiles.filter(id=>profileCatalog.some(p=>p.id===id))])];
-   activeProfile=ownedProfiles.includes(d.activeProfile)?d.activeProfile:'classic';profileName=String(d.profileName||'پروفایل من').slice(0,24);
+   activeProfile=ownedProfiles.includes(d.activeProfile)?d.activeProfile:'classic';profileName=String(d.profileName||'پروفایل من').slice(0,32);profileAvatarData=typeof d.profileAvatarData==='string'&&d.profileAvatarData.startsWith('data:image/')?d.profileAvatarData:'';profileDetails=(d.profileDetails&&typeof d.profileDetails==='object')?d.profileDetails:{};
    persist();saveProfileState();writeStore('academyAnsweredTests',JSON.stringify(answeredTests));writeStore('academyAnsweredChoices',JSON.stringify(answeredChoices));writeStore('academyExamHints',JSON.stringify(examHints));writeStore('academyExamOrder',JSON.stringify(examOrder));
-   const input=document.getElementById('profileName');if(input)input.value=profileName;renderExam();updateStats();updateWallet();renderProfileShop();renderProfilePreview();profileMessage('پروفایل بارگذاری شد؛ امتیازها و پیشرفتت برگشتند! ✨');
+   const input=document.getElementById('profileName');if(input)input.value=profileName;['profileTagline','profileBio','profileSkills','profileGoal'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=profileDetails[id]||'';});renderExam();updateStats();updateWallet();renderProfileShop();renderProfilePreview();profileMessage('پروفایل بارگذاری شد؛ امتیازها و پیشرفتت برگشتند! ✨');
   }catch(err){profileMessage(err.message||'بارگذاری فایل انجام نشد.');}
   finally{event.target.value='';}
  };reader.readAsText(file);
@@ -1588,8 +1637,8 @@ function applySiteImage(src){
 function initSiteImage(){applySiteImage(readStore('academySiteHeroImage',''));}
 
 initTheme();
-initSiteImage();
-renderExam();renderCodeLibrary();resetCode();updateStats();updateWallet();renderProfileShop();renderProfilePreview();document.getElementById("profileName").value=profileName;
+setupEditorShortcuts();
+renderExam();renderCodeLibrary();resetCode();updateStats();updateWallet();renderProfileShop();renderProfilePreview();document.getElementById("profileName").value=profileName;['profileTagline','profileBio','profileSkills','profileGoal'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=profileDetails[id]||'';});
 </script>
 </body>
 </html>
