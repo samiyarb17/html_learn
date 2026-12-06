@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آکادمی HTML | آموزش تعاملی طراحی وب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{
+ --green:#245c46;--green2:#34785c;--green3:#dfece3;--ink:#1f2b24;
+ --muted:#66746b;--paper:#f6f8f5;--white:#fff;--line:#dce5dd;
+ --soft:#edf3ee;--dark:#17251e;--gold:#a77b32;--red:#a64d4d;
+ --shadow:0 10px 28px rgba(28,57,40,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:2}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topin{max-width:1320px;margin:auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:18px;font-weight:800;color:var(--green);white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;line-height:1.4}
+.topright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--green);border-radius:9px;background:var(--green);color:white;padding:8px 14px;font-weight:600;transition:.2s}
+.btn:hover{background:var(--green2);transform:translateY(-1px)}
+.btn.light{background:white;color:var(--green)}
+.btn.subtle{background:var(--soft);border-color:var(--line);color:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.shell{max-width:1320px;margin:24px auto;padding:0 20px}
+.hero{background:linear-gradient(115deg,#e9f1eb,#f8faf7 70%);border:1px solid #d5e3d8;border-radius:18px;padding:35px 38px;position:relative;overflow:hidden;animation:rise .65s ease both}
+.hero:after{content:"</>";position:absolute;left:5%;top:-32px;font:800 150px Consolas,monospace;color:rgba(36,92,70,.055);transform:rotate(-9deg)}
+.eyebrow{font-size:12px;font-weight:700;color:var(--green2);letter-spacing:.3px}
+.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.5;color:#1b4331;margin:7px 0}
+.hero p{max-width:790px;color:#53645a;margin:5px 0 17px}
+.herofoot{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:1px solid var(--line);border-radius:30px;padding:3px 11px;font-size:12px;color:#526158}
+.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}
+.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 16px;box-shadow:var(--shadow);animation:rise .5s ease both}
+.metric small{display:block;color:var(--muted)}
+.metric strong{font-size:23px;color:var(--green)}
+.progress-card{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin-bottom:20px}
+.progress-head{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.track{height:8px;background:#e8eee9;border-radius:20px;overflow:hidden;margin-top:8px}
+.track span{display:block;height:100%;width:0;background:var(--green2);transition:width .5s}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:20px;align-items:start}
+.side{position:sticky;top:82px;background:white;border:1px solid var(--line);border-radius:13px;padding:14px;max-height:calc(100vh - 100px);overflow:auto}
+.side h3{margin:2px 8px 8px;color:var(--green);font-size:15px}
+.navitem{width:100%;display:flex;align-items:center;gap:9px;text-align:right;background:transparent;border:0;border-radius:8px;padding:8px 10px;color:#4a5a50;font-size:12px;margin:2px 0;transition:.18s}
+.navitem:hover{background:#f1f6f1;color:var(--green);transform:translateX(-2px)}
+.navitem.active{background:#e8f1ea;color:var(--green);font-weight:700}
+.navitem .num{width:23px;height:23px;display:grid;place-items:center;border-radius:6px;background:#eef2ee;font-size:11px;flex:none}
+.navitem.active .num{background:var(--green);color:white}
+.navlabel{font-size:10px;color:#8a968e;padding:12px 9px 3px;border-top:1px solid var(--line);margin-top:8px}
+.content{min-width:0}
+.page{display:none;background:white;border:1px solid var(--line);border-radius:14px;padding:27px 30px;margin-bottom:17px;box-shadow:var(--shadow);animation:fade .35s ease}
+.page.active{display:block}
+.page h2{margin:0 0 12px;color:#204d39;font-size:25px}
+.page h3{color:var(--green2);font-size:17px;margin:22px 0 7px}
+.page p{margin:8px 0}
+.lead{font-size:16px;color:#46564d}
+.note,.warn,.success{padding:12px 15px;border-radius:8px;margin:14px 0}
+.note{background:#edf4ee;border-right:4px solid var(--green2)}
+.warn{background:#faf4e8;border-right:4px solid var(--gold)}
+.success{background:#edf6ef;border-right:4px solid #5b966d}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);background:#fafcf9;border-radius:10px;padding:14px}
+.tile b{color:var(--green)}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow:auto;background:var(--dark);color:#e4eee7;padding:16px;border-radius:9px;font:13px/1.85 Consolas,monospace;margin:12px 0}
+code{font-family:Consolas,monospace;background:#edf2ed;color:#244b37;padding:2px 5px;border-radius:4px}
+pre code{background:none;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+td,th{border:1px solid var(--line);padding:9px 11px;text-align:right;vertical-align:top}
+th{background:#edf4ee;color:#214b38}
+.sample{border:1px dashed #9aafa0;background:#fcfefc;border-radius:9px;padding:14px;margin:10px 0}
+.sample h1,.sample h2,.sample h3{color:#263d30}
+.tagrow{display:flex;gap:7px;flex-wrap:wrap}
+.tagrow code{padding:5px 9px}
+.editor{width:100%;min-height:190px;direction:ltr;text-align:left;background:#17251e;color:#edf6ef;border:1px solid #40594a;border-radius:9px;padding:14px;font:13px/1.8 Consolas,monospace;tab-size:2}
+.preview{width:100%;height:235px;border:1px solid var(--line);border-radius:9px;background:white;margin-top:12px}
+.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.exercise{background:#f7faf7;border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0}
+.exercise h3{margin:0 0 8px}
+.hint{display:none;margin-top:10px;background:#edf4ee;padding:10px;border-radius:7px}
+.hint.show{display:block;animation:fade .2s}
+.quizq{padding:15px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.quizq strong{display:block;margin-bottom:8px}
+.answer{display:block;width:100%;text-align:right;background:#f7faf7;border:1px solid var(--line);padding:8px 11px;border-radius:8px;margin:6px 0;cursor:pointer}
+.answer:hover{border-color:var(--green2)}
+.answer.selected{border-color:var(--green);background:#eaf3ed}
+.answer.right{background:#e6f3e9;border-color:#58946a}
+.answer.wrong{background:#f8ecec;border-color:#bc7777}
+.feedback{font-size:12px;color:var(--muted);margin-top:7px}
+.resultbox{background:#edf4ee;border:1px solid #d7e5d9;border-radius:12px;padding:18px;text-align:center;margin-top:14px}
+.resultbox strong{font-size:28px;color:var(--green)}
+.flash{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flashcard{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fafcf9}
+.flashcard b{color:var(--green)}
+.footer{text-align:center;color:#7a877e;font-size:12px;padding:30px}
+.presentation .side,.presentation .hero,.presentation .shell > .dashboard,.presentation .progress-card{display:none!important}
+.presentation .shell{max-width:1180px;margin:18px auto}
+.presentation .layout{grid-template-columns:1fr}
+.presentation .page{padding:clamp(28px,5vw,64px);min-height:72vh;border-radius:20px;box-shadow:0 18px 55px rgba(28,57,40,.12)}
+.presentation .page h2{font-size:clamp(30px,4vw,46px);margin-bottom:22px}
+.presentation .page p,.presentation .page li{font-size:clamp(17px,1.8vw,21px);line-height:2.1}
+.presentation .top{position:sticky;top:0}
+.pres-controls{display:none;align-items:center;gap:8px;flex-wrap:wrap}
+.presentation .topright>.normal-controls{display:none}
+.presentation .pres-controls{display:flex}
+.pres-counter{font-size:13px;color:var(--green);font-weight:700;min-width:76px;text-align:center}
+#progressDetails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.progress-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fbfdfb;font-size:13px}
+.progress-item.done{border-color:#b9d3c0;background:#f0f7f1}
+.progress-item .state{font-weight:700;color:var(--muted);white-space:nowrap}
+.progress-item.done .state{color:var(--green)}
+.lab-status{font-size:13px;padding:9px 12px;border-radius:8px;background:#f2f6f2;color:#526158;margin-top:10px}
+.lab-status.error{background:#fbefef;color:#914747}
+.lab-status.ok{background:#edf6ef;color:#245c46}
+@media(max-width:600px){#progressDetails{grid-template-columns:1fr}.pres-controls{gap:5px}.pres-counter{min-width:60px}}
+.presentation .top{position:relative}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:relative;top:auto;max-height:none}.dashboard{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.topin{align-items:flex-start;flex-direction:column}.hero{padding:24px}.page{padding:20px}.grid2,.flash{grid-template-columns:1fr}.shell{padding:0 12px}.dashboard{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Keep the lesson navigation in control of which page is visible. */
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:20px;align-items:start}
+.page{display:none;box-shadow:var(--shadow)}.page.active{display:block}
+.shell{max-width:1320px}
+
+@keyframes popIn{0%{opacity:0;transform:scale(.95) translateY(9px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes correctPulse{0%{box-shadow:0 0 0 0 rgba(68,139,87,.3)}70%{box-shadow:0 0 0 10px rgba(68,139,87,0)}100%{box-shadow:0 0 0 0 rgba(68,139,87,0)}}
+@keyframes wrongNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.quizq{animation:slideIn .38s ease both;transition:background .2s,border-color .2s}
+.quizq.correct{border-color:#5b966d;background:#f2f8f3;animation:correctPulse .65s ease}
+.quizq.incorrect{border-color:#c77b7b;background:#fff8f8;animation:wrongNudge .32s ease}
+.answer{transition:background .2s,border-color .2s,transform .2s}
+.answer:hover{transform:translateX(-3px)}
+.answer:focus-within,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9abda5;outline-offset:2px}
+.page.active{animation:fade .28s ease both}
+.metric:hover,.tile:hover,.code-card:hover{transform:translateY(-2px);transition:transform .2s ease}
+@media(prefers-reduced-motion:reduce){.quizq,.page.active,.code-card{animation:none!important}.metric:hover,.tile:hover,.code-card:hover,.answer:hover{transform:none}}
+.test-feedback{padding:10px 13px;border-radius:9px;margin-top:9px;display:none}
+.test-feedback.show{display:block;animation:popIn .35s ease}
+.test-feedback.good{background:#eaf5ec;color:#245c46}
+.test-feedback.bad{background:#fbefef;color:#914747}
+.test-progress{height:7px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:10px 0}
+.test-progress span{display:block;height:100%;width:0;background:#4f9169;transition:width .5s}
+.code-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfdfb;animation:popIn .35s ease both}
+.code-card h3{margin:0 0 5px}
+.code-card pre{max-height:210px}
+.code-toolbar{display:flex;gap:7px;flex-wrap:wrap}
+.code-search{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;margin:10px 0}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.editor-label{font-size:13px;font-weight:700;color:var(--green);display:block;margin:8px 0}
+.editor.small{min-height:180px}
+@media(max-width:700px){.editor-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topin">
+  <div class="brand">آکادمی HTML <small>درس‌نامه تعاملی مبانی طراحی وب</small></div>
+  <div class="topright">
+   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button></div>
+   <div class="pres-controls" id="presControls">
+    <button class="btn light" onclick="nextPresentation(-1)">قبلی</button>
+    <span class="pres-counter" id="presCounter">۱ / ۲۱</span>
+    <button class="btn" onclick="nextPresentation(1)">بعدی</button>
+    <button class="btn subtle" onclick="togglePresentation(false)">خروج از ارائه</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="shell">
+<section class="hero">
+ <div class="eyebrow">کار و فناوری • آموزش مهارت دیجیتال</div>
+  <div class="chip" style="display:inline-block;margin-top:8px">تهیه و ارائه: سامیار برنایی</div>
+ <h1>HTML؛ زبان ساختار صفحات وب</h1>
+ <p>یک دوره آموزشی گام‌به‌گام برای شناخت HTML، یادگیری عناصر اصلی و ساخت اولین صفحه وب. درس بخوان، مثال‌ها را بررسی کن، کد بنویس و دانسته‌هایت را با آزمون بسنج.</p>
+ <div class="herofoot"><span class="chip">سطح مقدماتی</span><span class="chip">درس + آزمایش + آزمون</span><span class="chip">مناسب ارائه کلاسی</span></div>
+</section>
+
+<div class="dashboard">
+ <div class="metric"><small>بخش‌های تکمیل‌شده</small><strong id="doneCount">۰</strong></div>
+ <div class="metric"><small>امتیاز تمرین‌ها</small><strong id="points">۰</strong></div>
+ <div class="metric"><small>پرسش‌های پاسخ‌داده‌شده</small><strong id="testCount">۰</strong></div>
+ <div class="metric"><small>وضعیت دوره</small><strong id="status" style="font-size:17px">در حال یادگیری</strong></div>
+</div>
+<div class="progress-card">
+ <div class="progress-head"><b>پیشرفت کلی یادگیری</b><span id="percent">۰٪</span></div>
+ <div class="track"><span id="progress"></span></div>
+</div>
+
+<div class="layout">
+<aside class="side">
+ <h3>فهرست دوره</h3>
+ <button class="navitem active" data-page="home" onclick="showPage('home')"><span class="num">⌂</span>صفحه اصلی</button>
+ <div class="navlabel">بخش اول • مفاهیم پایه</div>
+ <button class="navitem" data-page="intro" onclick="showPage('intro')"><span class="num">۱</span>HTML چیست؟</button>
+ <button class="navitem" data-page="web" onclick="showPage('web')"><span class="num">۲</span>وب چگونه کار می‌کند؟</button>
+ <button class="navitem" data-page="structure" onclick="showPage('structure')"><span class="num">۳</span>ساختار سند HTML</button>
+ <button class="navitem" data-page="tags" onclick="showPage('tags')"><span class="num">۴</span>تگ، عنصر و ویژگی</button>
+ <div class="navlabel">بخش دوم • عناصر پرکاربرد</div>
+ <button class="navitem" data-page="text" onclick="showPage('text')"><span class="num">۵</span>متن و عنوان‌ها</button>
+ <button class="navitem" data-page="media" onclick="showPage('media')"><span class="num">۶</span>پیوند و تصویر</button>
+ <button class="navitem" data-page="lists" onclick="showPage('lists')"><span class="num">۷</span>فهرست‌ها</button>
+ <button class="navitem" data-page="tables" onclick="showPage('tables')"><span class="num">۸</span>جدول‌ها</button>
+ <button class="navitem" data-page="forms" onclick="showPage('forms')"><span class="num">۹</span>فرم‌ها</button>
+ <button class="navitem" data-page="semantic" onclick="showPage('semantic')"><span class="num">۱۰</span>عناصر معنایی</button>
+ <div class="navlabel">بخش سوم • آشنایی با CSS</div>
+ <button class="navitem" data-page="cssBasics" onclick="showPage('cssBasics')"><span class="num">۱۱</span>مبانی CSS و طراحی ظاهر</button>
+ <div class="navlabel">بخش چهارم • تمرین و ارزیابی</div>
+ <button class="navitem" data-page="attributes" onclick="showPage('attributes')"><span class="num">۱۲</span>ویژگی‌ها</button>
+ <button class="navitem" data-page="practice" onclick="showPage('practice')"><span class="num">۱۳</span>تمرین‌های عملی</button>
+ <button class="navitem" data-page="lab" onclick="showPage('lab')"><span class="num">۱۴</span>آزمایشگاه کدنویسی</button>
+ <button class="navitem" data-page="exam" onclick="showPage('exam')"><span class="num">۱۵</span>آزمون پایانی</button>
+ <button class="navitem" data-page="codes" onclick="showPage('codes')"><span class="num">۱۶</span>کتابخانه ۵۳ کد آماده</button>
+ <button class="navitem" data-page="project" onclick="showPage('project')"><span class="num">۱۷</span>پروژه پایانی</button>
+ <button class="navitem" data-page="glossary" onclick="showPage('glossary')"><span class="num">≡</span>واژه‌نامه</button>
+ <button class="navitem" data-page="summary" onclick="showPage('summary')"><span class="num">✓</span>جمع‌بندی ارائه</button>
+ <button class="navitem" data-page="progressReport" onclick="showPage('progressReport')"><span class="num">٪</span>گزارش پیشرفت</button>
+</aside>
+
+<main class="content">
+<section class="page active" id="home">
+ <div class="eyebrow">به دوره خوش آمدی</div>
+ <h2>از اینجا یادگیری را شروع کن</h2>
+ <p class="lead">این آکادمی برای آموزش مرحله‌ای HTML طراحی شده است. هر بخش یک موضوع را توضیح می‌دهد و با نمونه کد، تمرین یا آزمون همراه است.</p>
+ <div class="grid2">
+  <div class="tile"><b>مطالعه درس‌ها</b><p>مفاهیم را به ترتیب بخوان و مثال‌ها را بررسی کن.</p></div>
+  <div class="tile"><b>آزمایش عملی</b><p>کدها را تغییر بده و نتیجه را در مرورگر ببین.</p></div>
+  <div class="tile"><b>تمرین و آزمون</b><p>دانسته‌هایت را با پرسش‌های کوتاه بسنج.</p></div>
+  <div class="tile"><b>پروژه پایانی</b><p>یک صفحه معرفی ساده و ساختارمند بساز.</p></div>
+ </div>
+ <div class="note"><b>روش پیشنهادی:</b> از درس اول شروع کن. پس از هر درس، تمرین مرتبط را انجام بده و در پایان آزمون نهایی را پاسخ بده.</div>
+ <h3>نقشه مسیر یادگیری</h3>
+ <ol><li>آشنایی با HTML و نحوه کار وب</li><li>شناخت ساختار، تگ‌ها و ویژگی‌ها</li><li>ساخت متن، لینک، تصویر، جدول و فرم</li><li>تمرین در محیط کدنویسی</li><li>ساخت پروژه نهایی و ارزیابی</li></ol>
+ <button class="btn" onclick="showPage('intro')">شروع درس اول ←</button>
+</section>
+
+<section class="page" id="intro">
+ <h2>۱. HTML چیست؟</h2>
+ <p class="lead"><b>HTML</b> مخفف HyperText Markup Language و به معنی زبان نشانه‌گذاری ابرمتن است.</p>
+ <p>HTML برای تعریف ساختار و محتوای صفحات وب استفاده می‌شود. با کمک آن مشخص می‌کنیم کدام قسمت صفحه عنوان، پاراگراف، تصویر، پیوند، جدول یا فرم باشد. مرورگر کد HTML را می‌خواند و محتوای صفحه را نمایش می‌دهد.</p>
+ <div class="note"><b>نکته مهم:</b> HTML زبان برنامه‌نویسی نیست؛ زبان نشانه‌گذاری است. وظیفه اصلی آن مشخص‌کردن ساختار محتواست.</div>
+ <h3>تفاوت HTML، CSS و JavaScript</h3>
+ <div class="grid2"><div class="tile"><b>HTML — ساختار</b><p>مانند اسکلت ساختمان؛ مشخص می‌کند چه بخش‌هایی وجود داشته باشند.</p></div><div class="tile"><b>CSS — ظاهر</b><p>مانند رنگ و دکوراسیون؛ ظاهر و چیدمان صفحه را تعیین می‌کند.</p></div><div class="tile"><b>JavaScript — رفتار</b><p>مانند سیستم‌های تعاملی؛ به صفحه قابلیت واکنش و انجام کار می‌دهد.</p></div><div class="tile"><b>مرورگر — نمایش</b><p>کدها را پردازش می‌کند و نتیجه را به کاربر نشان می‌دهد.</p></div></div>
+ <h3>کاربردهای HTML</h3><ul><li>ساخت صفحات وب و وبلاگ</li><li>نمایش متن، عکس، صدا و ویدئو</li><li>ساخت فرم‌های دریافت اطلاعات</li><li>ایجاد ساختار فروشگاه‌ها و سامانه‌های اینترنتی</li></ul>
+ <div class="exercise"><h3>آزمایش کوتاه</h3><p>اگر بخواهیم رنگ پس‌زمینه صفحه را تغییر دهیم، معمولاً از کدام فناوری استفاده می‌کنیم؟</p><button class="btn subtle" onclick="reveal('hint1')">نمایش پاسخ</button><div class="hint" id="hint1">پاسخ: CSS؛ زیرا وظیفه آن طراحی ظاهر و چیدمان صفحه است.</div></div>
+ <button class="btn" onclick="markDone('intro');showPage('web')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="web">
+ <h2>۲. وب چگونه کار می‌کند؟</h2>
+ <p>وقتی نشانی یک سایت را وارد می‌کنیم، مرورگر برای دریافت فایل‌های سایت با سرور ارتباط برقرار می‌کند. سرور فایل‌هایی مانند HTML، CSS، JavaScript و تصاویر را می‌فرستد. سپس مرورگر آن‌ها را پردازش می‌کند و صفحه را نمایش می‌دهد.</p>
+ <div class="grid2"><div class="tile"><b>۱. کاربر</b><p>نشانی سایت را وارد می‌کند یا روی پیوند می‌زند.</p></div><div class="tile"><b>۲. مرورگر</b><p>درخواست دریافت صفحه را ارسال می‌کند.</p></div><div class="tile"><b>۳. سرور</b><p>فایل‌های موردنیاز را پاسخ می‌دهد.</p></div><div class="tile"><b>۴. نمایش</b><p>مرورگر فایل‌ها را پردازش و صفحه را نمایش می‌دهد.</p></div></div>
+ <div class="note">برای تمرین HTML لازم نیست حتماً اینترنت داشته باشیم؛ می‌توانیم فایل را روی رایانه ذخیره و با مرورگر باز کنیم.</div>
+ <div class="exercise"><h3>آزمایش کوتاه</h3><p>کدام نرم‌افزار کد HTML را پردازش و صفحه را نمایش می‌دهد؟</p><button class="btn subtle" onclick="reveal('hint2')">نمایش پاسخ</button><div class="hint" id="hint2">مرورگر وب؛ مانند Chrome، Firefox یا Edge.</div></div>
+ <button class="btn" onclick="markDone('web');showPage('structure')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="structure">
+ <h2>۳. ساختار اصلی سند HTML</h2>
+ <p>هر سند استاندارد HTML معمولاً با یک ساختار پایه شروع می‌شود. این ساختار نوع سند و بخش‌های مختلف آن را مشخص می‌کند.</p>
+ <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحه من&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;سلام دنیا&lt;/h1&gt;
+  &lt;p&gt;این اولین صفحه وب من است.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+ <table><tr><th>بخش</th><th>وظیفه</th></tr><tr><td><code>DOCTYPE</code></td><td>اعلام می‌کند سند از استاندارد HTML5 پیروی می‌کند.</td></tr><tr><td><code>html</code></td><td>عنصر ریشه و دربرگیرنده کل سند است.</td></tr><tr><td><code>head</code></td><td>اطلاعات و تنظیمات صفحه را نگه می‌دارد.</td></tr><tr><td><code>meta charset</code></td><td>کدگذاری نویسه‌ها را مشخص می‌کند؛ UTF-8 برای فارسی مناسب است.</td></tr><tr><td><code>title</code></td><td>عنوان زبانه مرورگر را تعیین می‌کند.</td></tr><tr><td><code>body</code></td><td>محتوای اصلی قابل مشاهده صفحه را دربرمی‌گیرد.</td></tr></table>
+ <div class="warn">عنوان داخل <code>title</code> معمولاً در زبانه مرورگر دیده می‌شود؛ برای تیتر داخل صفحه از <code>h1</code> استفاده می‌کنیم.</div>
+ <div class="exercise"><h3>آزمایش: جای خالی را پر کن</h3><p>محتوای قابل مشاهده صفحه داخل تگ ______ قرار می‌گیرد.</p><input id="fill1" placeholder="نام تگ را بنویس" style="padding:9px;border:1px solid #ccd8ce;border-radius:7px"><button class="btn" onclick="checkFill('fill1','body','fillFeedback1')">بررسی</button><div class="feedback" id="fillFeedback1"></div></div>
+ <button class="btn" onclick="markDone('structure');showPage('tags')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="tags">
+ <h2>۴. تگ، عنصر و ویژگی</h2>
+ <p>بیشتر عناصر HTML با یک تگ آغاز و با یک تگ پایان مشخص می‌شوند. محتوای عنصر بین این دو قرار می‌گیرد.</p>
+ <pre><code>&lt;p&gt;این یک پاراگراف است.&lt;/p&gt;
+
+&lt;a href="https://example.com"&gt;
+  مشاهده سایت نمونه
+&lt;/a&gt;</code></pre>
+ <ul><li><b>تگ آغازین:</b> مانند <code>&lt;p&gt;</code></li><li><b>محتوا:</b> متن یا عناصر داخل تگ</li><li><b>تگ پایانی:</b> مانند <code>&lt;/p&gt;</code> که با / مشخص می‌شود.</li></ul>
+ <p>برخی عناصر مانند <code>img</code> و <code>br</code> محتوای داخلی ندارند و تگ پایانی جداگانه نمی‌خواهند.</p>
+ <div class="note">ویژگی‌ها اطلاعات بیشتری درباره عنصر می‌دهند و معمولاً در تگ آغازین نوشته می‌شوند.</div>
+ <div class="exercise"><h3>آزمایش: تشخیص تگ</h3><p>در نمونه <code>&lt;p&gt;سلام&lt;/p&gt;</code> تگ پایانی کدام است؟</p><button class="btn subtle" onclick="reveal('hint4')">نمایش پاسخ</button><div class="hint" id="hint4"><code>&lt;/p&gt;</code> تگ پایانی است.</div></div>
+ <button class="btn" onclick="markDone('tags');showPage('text')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="text">
+ <h2>۵. عنوان‌ها و متن‌ها</h2>
+ <p>برای عنوان‌ها از تگ‌های <code>h1</code> تا <code>h6</code> استفاده می‌کنیم. h1 مهم‌ترین سطح عنوان و h6 کم‌اهمیت‌ترین سطح است. برای پاراگراف از <code>p</code> استفاده می‌شود.</p>
+ <pre><code>&lt;h1&gt;عنوان اصلی صفحه&lt;/h1&gt;
+&lt;h2&gt;عنوان یک بخش&lt;/h2&gt;
+&lt;h3&gt;عنوان یک زیربخش&lt;/h3&gt;
+&lt;p&gt;این یک پاراگراف است.&lt;/p&gt;
+&lt;strong&gt;متن مهم&lt;/strong&gt;
+&lt;em&gt;متن دارای تأکید&lt;/em&gt;</code></pre>
+ <div class="sample"><h1>عنوان اصلی صفحه</h1><h2>عنوان یک بخش</h2><p>این یک پاراگراف نمونه است.</p><strong>متن مهم</strong><br><em>متن دارای تأکید</em></div>
+ <p><code>strong</code> اهمیت معنایی متن را نشان می‌دهد و <code>em</code> بر تأکید دلالت دارد. برای ایجاد ظاهر بهتر معمولاً از CSS استفاده می‌کنیم.</p>
+ <div class="exercise"><h3>تمرین</h3><p>در آزمایشگاه، یک عنوان h1 با متن «درباره من» و یک پاراگراف زیر آن بساز.</p><button class="btn subtle" onclick="showPage('lab')">رفتن به آزمایشگاه</button></div>
+ <button class="btn" onclick="markDone('text');showPage('media')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="media">
+ <h2>۶. پیوندها و تصاویر</h2>
+ <h3>پیوند یا لینک</h3><p>عنصر <code>a</code> برای رفتن به صفحه یا نشانی دیگر استفاده می‌شود. ویژگی <code>href</code> مقصد پیوند را تعیین می‌کند.</p>
+ <pre><code>&lt;a href="https://example.com"&gt;
+  باز کردن سایت نمونه
+&lt;/a&gt;</code></pre>
+ <h3>تصویر</h3><p>عنصر <code>img</code> تصویر را نمایش می‌دهد. ویژگی <code>src</code> مسیر تصویر و ویژگی <code>alt</code> توضیح متنی تصویر است.</p>
+ <pre><code>&lt;img src="flower.jpg"
+     alt="یک گل در باغچه"
+     width="300"&gt;</code></pre>
+ <div class="note">ویژگی alt برای دسترس‌پذیری مهم است؛ اگر تصویر بارگذاری نشود یا کاربر از صفحه‌خوان استفاده کند، توضیح جایگزین تصویر می‌تواند مفید باشد.</div>
+ <div class="exercise"><h3>آزمایش</h3><p>کدام ویژگی مقصد پیوند را مشخص می‌کند؟</p><button class="btn subtle" onclick="reveal('hint6')">نمایش پاسخ</button><div class="hint" id="hint6"><code>href</code></div></div>
+ <button class="btn" onclick="markDone('media');showPage('lists')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="lists">
+ <h2>۷. فهرست‌ها</h2><p>فهرست‌ها برای مرتب‌کردن چند مورد مرتبط به کار می‌روند. ul فهرست نامرتب و ol فهرست شماره‌دار می‌سازد. هر مورد با li مشخص می‌شود.</p>
+ <pre><code>&lt;h2&gt;وسایل موردنیاز&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;رایانه&lt;/li&gt;
+  &lt;li&gt;مرورگر&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;ایجاد فایل&lt;/li&gt;
+  &lt;li&gt;نوشتن کد&lt;/li&gt;
+  &lt;li&gt;باز کردن در مرورگر&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+ <div class="grid2"><div class="tile"><b>ul</b><p>برای مواردی که ترتیب شماره‌ای مهم نیست.</p></div><div class="tile"><b>ol</b><p>برای مراحل یا موارد شماره‌دار.</p></div></div>
+ <button class="btn" onclick="markDone('lists');showPage('tables')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="tables">
+ <h2>۸. جدول‌ها</h2><p>جدول برای نمایش داده‌های مرتبط و ردیف‌بندی‌شده مناسب است. برای چیدمان کلی صفحه نباید از جدول استفاده کنیم.</p>
+ <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;نام درس&lt;/th&gt;
+    &lt;th&gt;نمره&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;کار و فناوری&lt;/td&gt;
+    &lt;td&gt;۲۰&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+ <table><tr><th>تگ</th><th>کاربرد</th></tr><tr><td><code>table</code></td><td>ساخت جدول</td></tr><tr><td><code>tr</code></td><td>ساخت ردیف</td></tr><tr><td><code>th</code></td><td>سلول عنوان</td></tr><tr><td><code>td</code></td><td>سلول داده</td></tr></table>
+ <div class="sample"><table><tr><th>نام درس</th><th>نمره</th></tr><tr><td>کار و فناوری</td><td>۲۰</td></tr></table></div>
+ <button class="btn" onclick="markDone('tables');showPage('forms')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="forms">
+ <h2>۹. فرم‌ها و دریافت اطلاعات</h2><p>فرم‌ها امکان دریافت اطلاعات از کاربر را فراهم می‌کنند؛ مانند نام، ایمیل یا انتخاب یک گزینه. برای ساخت فرم از form و برای ورودی از input استفاده می‌شود.</p>
+ <pre><code>&lt;form&gt;
+  &lt;label for="name"&gt;نام:&lt;/label&gt;
+  &lt;input id="name" type="text"&gt;
+
+  &lt;label for="email"&gt;ایمیل:&lt;/label&gt;
+  &lt;input id="email" type="email"&gt;
+
+  &lt;button type="submit"&gt;ارسال&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+ <table><tr><th>نوع ورودی</th><th>کاربرد</th></tr><tr><td>text</td><td>متن کوتاه</td></tr><tr><td>email</td><td>نشانی ایمیل</td></tr><tr><td>password</td><td>گذرواژه</td></tr><tr><td>number</td><td>عدد</td></tr><tr><td>checkbox</td><td>انتخاب چند گزینه مستقل</td></tr><tr><td>radio</td><td>انتخاب یک گزینه از گروه</td></tr></table>
+ <div class="warn">HTML به‌تنهایی اطلاعات فرم را در جایی ذخیره یا ارسال نمی‌کند. برای پردازش و ذخیره اطلاعات معمولاً به سرور و برنامه‌نویسی سمت سرور نیاز داریم.</div>
+ <button class="btn" onclick="markDone('forms');showPage('semantic')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="semantic">
+ <h2>۱۰. عناصر معنایی HTML</h2><p>عناصر معنایی نامی دارند که نقش محتوای داخلشان را توضیح می‌دهد. این کار ساختار صفحه را برای توسعه‌دهندگان، مرورگرها و فناوری‌های کمکی قابل فهم‌تر می‌کند.</p>
+ <table><tr><th>عنصر</th><th>کاربرد</th></tr><tr><td>header</td><td>سربرگ صفحه یا یک بخش</td></tr><tr><td>nav</td><td>پیوندهای ناوبری</td></tr><tr><td>main</td><td>محتوای اصلی صفحه</td></tr><tr><td>section</td><td>بخش موضوعی</td></tr><tr><td>article</td><td>محتوای مستقل مانند مقاله</td></tr><tr><td>aside</td><td>محتوای جانبی مرتبط</td></tr><tr><td>footer</td><td>پاورقی صفحه یا یک بخش</td></tr></table>
+ <pre><code>&lt;header&gt;سربرگ سایت&lt;/header&gt;
+&lt;nav&gt;پیوندهای اصلی&lt;/nav&gt;
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h1&gt;موضوع اصلی&lt;/h1&gt;
+    &lt;p&gt;محتوای صفحه&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;اطلاعات پایانی&lt;/footer&gt;</code></pre>
+ <button class="btn" onclick="markDone('semantic');showPage('attributes')">پایان درس و درس بعدی ←</button>
+</section>
+
+<section class="page" id="cssBasics">
+ <h2>۱۱. مبانی CSS؛ طراحی ظاهر صفحه</h2>
+ <p class="lead">HTML مشخص می‌کند چه محتوایی در صفحه وجود داشته باشد؛ CSS تعیین می‌کند این محتوا چگونه دیده شود. با CSS می‌توان رنگ، اندازه، فاصله، کادر، چیدمان و واکنش‌گرایی صفحه را کنترل کرد.</p>
+ <h3>۱) شکل نوشتن یک قانون CSS</h3>
+ <pre><code>p {
+  color: #245c46;
+  font-size: 18px;
+  text-align: right;
+}</code></pre>
+ <p>در این نمونه، <code>p</code> انتخابگر است؛ یعنی پاراگراف‌هایی که قرار است تغییر کنند. ویژگی‌هایی مانند <code>color</code> و <code>font-size</code> داخل آکولاد نوشته می‌شوند و هر ویژگی یک مقدار دارد.</p>
+ <div class="note"><b>الگوی کلی:</b> انتخابگر { ویژگی: مقدار؛ }</div>
+ <h3>۲) انتخابگرهای پرکاربرد</h3>
+ <table><tr><th>نوع انتخابگر</th><th>نمونه</th><th>چه چیزی را انتخاب می‌کند؟</th></tr>
+ <tr><td>نام تگ</td><td><code>p</code></td><td>همه پاراگراف‌ها</td></tr>
+ <tr><td>کلاس</td><td><code>.card</code></td><td>عناصری که class آن‌ها card است</td></tr>
+ <tr><td>شناسه</td><td><code>#mainTitle</code></td><td>عنصری با id برابر mainTitle</td></tr>
+ <tr><td>انتخابگر ترکیبی</td><td><code>nav a</code></td><td>پیوندهایی که داخل nav قرار دارند</td></tr></table>
+ <pre><code>&lt;h1 id="mainTitle"&gt;عنوان اصلی&lt;/h1&gt;
+&lt;article class="card"&gt;محتوای کارت&lt;/article&gt;
+
+#mainTitle { color: #245c46; }
+.card { padding: 16px; border-radius: 12px; }</code></pre>
+ <h3>۳) مدل جعبه‌ای (Box Model)</h3>
+ <p>مرورگر هر عنصر را مانند یک جعبه در نظر می‌گیرد. از داخل به بیرون، این جعبه از محتوا، فاصله داخلی، کادر و فاصله خارجی تشکیل می‌شود.</p>
+ <div class="grid2"><div class="tile"><b>content</b><p>متن، تصویر یا محتوای اصلی عنصر</p></div><div class="tile"><b>padding</b><p>فاصله بین محتوا و کادر</p></div><div class="tile"><b>border</b><p>خط یا کادر دور عنصر</p></div><div class="tile"><b>margin</b><p>فاصله بیرونی عنصر با عناصر دیگر</p></div></div>
+ <pre><code>.card {
+  width: 300px;
+  padding: 20px;
+  border: 1px solid #b8cdbd;
+  margin: 16px auto;
+  box-sizing: border-box;
+}</code></pre>
+ <h3>۴) چیدمان و واکنش‌گرایی</h3>
+ <p>برای چیدمان چند عنصر کنار هم می‌توان از Flexbox یا Grid استفاده کرد. با Media Query نیز می‌توان ظاهر صفحه را برای نمایشگرهای کوچک تغییر داد.</p>
+ <pre><code>.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .cards { grid-template-columns: 1fr; }
+}</code></pre>
+ <h3>۵) سه روش افزودن CSS</h3>
+ <ul><li><b>درون‌خطی:</b> نوشتن ویژگی style داخل تگ؛ برای نمونه‌های خیلی کوچک مناسب است، اما نگهداری آن دشوار می‌شود.</li><li><b>داخلی:</b> نوشتن CSS داخل تگ style در بخش head سند.</li><li><b>فایل جداگانه:</b> نگهداری CSS در فایلی مانند style.css و اتصال آن با link؛ برای پروژه‌های واقعی معمولاً منظم‌تر است.</li></ul>
+ <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+ <div class="warn"><b>نکته:</b> اگر CSS اجرا شد اما تغییری در پیش‌نمایش ندیدی، اول بررسی کن انتخابگر با تگ، کلاس یا شناسه موجود در HTML مطابقت داشته باشد.</div>
+ <div class="exercise"><h3>تمرین عملی CSS</h3><p>در آزمایشگاه، رنگ عنوان را تغییر بده، برای کارت padding و border-radius قرار بده و با یک Media Query چیدمان را در صفحه کوچک تک‌ستونه کن.</p><button class="btn subtle" onclick="showPage('lab')">رفتن به آزمایشگاه CSS ←</button></div>
+ <button class="btn" onclick="markDone('cssBasics');showPage('attributes')">پایان درس CSS و درس بعدی ←</button>
+</section>
+
+<section class="page" id="attributes">
+ <h2>۱۲. ویژگی‌های HTML</h2><p>ویژگی‌ها اطلاعات بیشتری درباره یک عنصر می‌دهند و معمولاً در تگ آغازین نوشته می‌شوند. مقدار ویژگی معمولاً داخل کوتیشن قرار می‌گیرد.</p>
+ <pre><code>&lt;a href="https://example.com" target="_blank"&gt;
+  باز کردن پیوند
+&lt;/a&gt;
+
+&lt;p id="intro" class="description"&gt;
+  متن معرفی
+&lt;/p&gt;</code></pre>
+ <table><tr><th>ویژگی</th><th>کاربرد</th></tr><tr><td>href</td><td>نشانی مقصد لینک</td></tr><tr><td>src</td><td>مسیر فایل رسانه‌ای</td></tr><tr><td>alt</td><td>توضیح جایگزین تصویر</td></tr><tr><td>id</td><td>شناسه یکتا برای یک عنصر</td></tr><tr><td>class</td><td>گروه‌بندی عناصر برای استایل یا انتخاب</td></tr><tr><td>title</td><td>اطلاعات تکمیلی درباره عنصر</td></tr></table>
+ <button class="btn" onclick="markDone('attributes');showPage('practice')">پایان درس و تمرین‌ها ←</button>
+</section>
+
+<section class="page" id="practice">
+ <h2>۱۳. تمرین‌های عملی</h2><p>این تمرین‌ها برای مرور مفاهیم هستند. ابتدا خودت حل کن؛ سپس در صورت نیاز راهنما را ببین.</p>
+ <div class="exercise"><h3>تمرین ۱ • ساختار پایه</h3><p>یک سند HTML بساز که عنوان زبانه آن «تمرین من» باشد و در بدنه یک تیتر و یک پاراگراف داشته باشد.</p><button class="btn subtle" onclick="reveal('p1')">نمایش راهنما</button><div class="hint" id="p1">از DOCTYPE، html، head، title و body استفاده کن. داخل body تگ‌های h1 و p قرار بده.</div></div>
+ <div class="exercise"><h3>تمرین ۲ • پیوند</h3><p>یک لینک بساز که متن آن «رفتن به MDN» باشد و به وب‌سایت مستندات MDN برود.</p><button class="btn subtle" onclick="reveal('p2')">نمایش پاسخ نمونه</button><div class="hint" id="p2"><code>&lt;a href="https://developer.mozilla.org/"&gt;رفتن به MDN&lt;/a&gt;</code></div></div>
+ <div class="exercise"><h3>تمرین ۳ • فهرست</h3><p>یک فهرست نامرتب شامل سه درس موردعلاقه خودت ایجاد کن.</p><button class="btn subtle" onclick="reveal('p3')">نمایش راهنما</button><div class="hint" id="p3">یک تگ ul بساز و سه تگ li را داخل آن قرار بده.</div></div>
+ <div class="exercise"><h3>تمرین ۴ • جدول</h3><p>جدولی با دو ستون «نام» و «موضوع» و دست‌کم دو ردیف اطلاعات بساز.</p><button class="btn subtle" onclick="reveal('p4')">نمایش راهنما</button><div class="hint" id="p4">از table برای جدول، tr برای ردیف، th برای عنوان ستون و td برای داده‌ها استفاده کن.</div></div>
+ <button class="btn" onclick="markDone('practice');showPage('lab')">تمرین‌ها را انجام دادم؛ ورود به آزمایشگاه ←</button>
+</section>
+
+<section class="page" id="lab">
+ <h2>۱۴. آزمایشگاه HTML و CSS</h2>
+ <p>کد HTML و CSS را جداگانه بنویس. با اجرای کد، مرورگر هر دو را با هم نمایش می‌دهد.</p>
+ <div class="editor-grid">
+  <div><label class="editor-label" for="editor">ویرایشگر HTML</label>
+   <textarea id="editor" class="editor small" spellcheck="false"><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>صفحه تمرینی من</title></head>
+<body><main class="card"><h1>سلام دنیا!</h1><p>من در حال یادگیری HTML و CSS هستم.</p><button>دکمه من</button></main></body>
+</html></textarea>
+  </div>
+  <div><label class="editor-label" for="cssEditor">ویرایشگر CSS</label>
+   <textarea id="cssEditor" class="editor small" spellcheck="false">body { font-family: Tahoma, sans-serif; background: #edf4ee; padding: 30px; }
+.card { max-width: 520px; margin: auto; padding: 25px; border-radius: 16px; background: white; text-align: center; box-shadow: 0 8px 24px #244b3718; }
+h1 { color: #245c46; }
+button { background: #245c46; color: white; border: 0; padding: 10px 18px; border-radius: 8px; }</textarea>
+  </div>
+ </div>
+ <div class="actionrow"><button class="btn" onclick="runCode()">اجرای HTML + CSS</button><button class="btn light" onclick="resetCode()">بازگردانی نمونه</button><button class="btn subtle" onclick="showPage('codes')">دیدن ۵۳ کد آماده</button></div>
+ <h3>پیش‌نمایش زنده</h3><iframe id="preview" class="preview" title="پیش‌نمایش HTML و CSS" sandbox="allow-scripts"></iframe>
+ <div id="labStatus" class="lab-status" role="status">نمونه آماده اجراست. می‌توانی HTML یا CSS را تغییر بدهی.</div>
+ <div class="note">کد در مرورگر خودت اجرا می‌شود و به سرور ارسال نمی‌شود. از اجرای کدهای ناشناس و نامطمئن خودداری کن.</div>
+ <button class="btn" onclick="markDone('lab');showPage('exam')">رفتن به آزمون پایانی ←</button>
+</section>
+
+<section class="page" id="exam">
+ <h2>۱۵. آزمون‌ها؛ هر سؤال جداگانه</h2>
+ <p>هر سؤال یک آزمون مستقل است. پاسخ را انتخاب کن و همان‌جا نتیجه و انیمیشن بازخورد را ببین.</p>
+ <div class="test-progress"><span id="testProgressBar"></span></div>
+ <div id="testProgressText" class="feedback">هنوز سؤالی پاسخ داده نشده است.</div>
+ <div id="examQuestions"></div>
+ <div class="actionrow"><button class="btn light" onclick="resetExam()">شروع دوباره همه سؤال‌ها</button></div>
+ <div id="examResult"></div>
+</section>
+
+<section class="page" id="codes">
+ <h2>۱۶. کتابخانه ۵۳ کد آماده HTML و CSS</h2>
+ <p>نمونه‌ها را جست‌وجو کن، کد هرکدام را کپی کن و در آزمایشگاه تغییر بده.</p>
+ <input id="codeSearch" class="code-search" placeholder="جست‌وجو؛ مثلاً دکمه، کارت، جدول، فرم..." oninput="filterCodeCards(this.value)">
+ <div class="actionrow"><button class="btn subtle" onclick="filterCodeCategory('all')">همه ۵۳ کد</button><button class="btn subtle" onclick="filterCodeCategory('html')">HTML</button><button class="btn subtle" onclick="filterCodeCategory('css')">CSS</button><button class="btn subtle" onclick="filterCodeCategory('combined')">ترکیبی</button></div>
+ <div id="codeLibrary" class="grid2"></div>
+ <div class="note">در این کتابخانه ۵۳ نمونه آماده HTML، CSS و ترکیبی وجود دارد. برای اجرای نمونه‌ها، کد را در ویرایشگر آزمایشگاه قرار بده.</div>
+ <button class="btn" onclick="showPage('lab')">رفتن به آزمایشگاه ←</button>
+</section>
+<section class="page" id="project">
+ <h2>۱۷. پروژه پایانی: صفحه معرفی دانش‌آموز</h2><p>در این پروژه از HTML برای ساختار و از CSS برای طراحی ظاهر استفاده می‌کنیم: عنوان، معرفی، فهرست علاقه‌مندی‌ها، بخش‌بندی معنایی، رنگ‌بندی و چیدمان واکنش‌گرا.</p>
+ <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحه معرفی من&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;سلام، من دانش‌آموز هستم&lt;/h1&gt;
+    &lt;p&gt;به صفحه معرفی من خوش آمدید.&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;علاقه‌مندی‌ها&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;فناوری&lt;/li&gt;
+        &lt;li&gt;طراحی سایت&lt;/li&gt;
+        &lt;li&gt;یادگیری مهارت‌های جدید&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h2&gt;هدف من&lt;/h2&gt;
+      &lt;p&gt;می‌خواهم ساخت وب‌سایت را یاد بگیرم.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;پایان صفحه معرفی&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+ <h3>معیارهای انجام پروژه</h3><ul><li>استفاده از ساختار استاندارد HTML</li><li>داشتن عنوان اصلی و پاراگراف معرفی</li><li>داشتن دست‌کم سه مورد در فهرست</li><li>استفاده از header، main و footer</li><li>خوانا و مرتب بودن کد</li><li>استفاده از CSS برای رنگ، فاصله و ظاهر کارت‌ها</li><li>نمایش مناسب در تلفن همراه</li></ul>
+ <button class="btn" onclick="markDone('project');showPage('glossary')">پروژه را انجام دادم ←</button>
+</section>
+
+<section class="page" id="glossary">
+ <h2>واژه‌نامه اصطلاحات</h2><p>این بخش معنی اصطلاحات پرکاربرد دوره را به‌صورت خلاصه مرور می‌کند.</p>
+ <div class="flash">
+  <div class="tile"><b>HTML</b><p>زبان نشانه‌گذاری برای ساختار صفحات وب.</p></div>
+  <div class="tile"><b>Element</b><p>عنصر HTML که معمولاً از تگ آغازین، محتوا و تگ پایانی تشکیل می‌شود.</p></div>
+  <div class="tile"><b>Tag</b><p>نشانه‌ای مانند h1 یا p که نوع عنصر را مشخص می‌کند.</p></div>
+  <div class="tile"><b>Attribute</b><p>ویژگی‌ای که اطلاعات بیشتری به عنصر اضافه می‌کند.</p></div>
+  <div class="tile"><b>Browser</b><p>نرم‌افزاری برای دریافت و نمایش صفحات وب.</p></div>
+  <div class="tile"><b>Server</b><p>رایانه یا سامانه‌ای که منابع و فایل‌های وب را ارائه می‌دهد.</p></div>
+  <div class="tile"><b>CSS</b><p>زبان توصیف ظاهر و چیدمان صفحات وب.</p></div>
+  <div class="tile"><b>JavaScript</b><p>زبان برنامه‌نویسی برای افزودن رفتار و تعامل به صفحات.</p></div>
+ </div>
+ <button class="btn" onclick="showPage('summary')">رفتن به جمع‌بندی ←</button>
+</section>
+
+<section class="page" id="progressReport">
+ <h2>گزارش پیشرفت یادگیری</h2>
+ <p class="lead">وضعیت فعالیت‌های اصلی در این مرورگر ذخیره می‌شود. با تکمیل هر بخش، از دکمه پایان همان بخش استفاده کن.</p>
+ <div class="dashboard">
+  <div class="metric"><small>بخش‌های تکمیل‌شده</small><strong id="reportDone">۰ از ۱۵</strong></div>
+  <div class="metric"><small>پیشرفت دوره</small><strong id="reportPercent">۰٪</strong></div>
+  <div class="metric"><small>پرسش‌های پاسخ‌داده‌شده</small><strong id="reportTests">۰ از ۱۲</strong></div>
+  <div class="metric"><small>امتیاز ثبت‌شده</small><strong id="reportPoints">۰</strong></div>
+ </div>
+ <h3>وضعیت بخش‌ها</h3>
+ <div id="progressDetails"></div>
+ <div class="note">نکته: پیشرفت در حافظه مرورگر همین دستگاه ذخیره می‌شود. پاک کردن داده‌های سایت یا استفاده از مرورگر دیگر ممکن است اطلاعات را حذف کند.</div>
+ <button class="btn" onclick="showPage('intro')">ادامه یادگیری ←</button>
+</section>
+
+<section class="page" id="summary">
+ <h2>جمع‌بندی و راهنمای ارائه کلاسی</h2>
+ <h3>خلاصه مطالب</h3><ol><li>HTML زبان نشانه‌گذاری برای ساختار صفحات وب است.</li><li>هر سند معمولاً از بخش‌های html، head و body تشکیل می‌شود.</li><li>تگ‌ها عناصر صفحه مانند عنوان، متن، تصویر و پیوند را مشخص می‌کنند.</li><li>ویژگی‌ها اطلاعات بیشتری درباره عناصر می‌دهند.</li><li>CSS ظاهر و JavaScript رفتار صفحه را تکمیل می‌کنند.</li><li>در CSS با انتخابگر، ویژگی و مقدار، ظاهر عناصر را تعیین می‌کنیم.</li><li>مدل جعبه‌ای شامل محتوا، padding، border و margin است.</li><li>Flexbox، Grid و Media Query برای چیدمان و واکنش‌گرایی کاربرد دارند.</li></ol>
+ <h3>پیشنهاد ترتیب ارائه</h3><ol><li>تعریف HTML و تفاوت آن با CSS و JavaScript</li><li>توضیح ساختار پایه یک فایل HTML</li><li>نمایش چند تگ پرکاربرد با مثال</li><li>اجرای یک نمونه در آزمایشگاه کدنویسی</li><li>پرسیدن چند سؤال از کلاس و جمع‌بندی</li></ol>
+ <h3>پرسش برای مشارکت کلاس</h3><ol><li>HTML چه تفاوتی با CSS دارد؟</li><li>چرا از DOCTYPE استفاده می‌کنیم؟</li><li>تفاوت h1 و p چیست؟</li><li>ویژگی alt در تصویر چه اهمیتی دارد؟</li><li>آیا HTML به‌تنهایی اطلاعات فرم را در پایگاه داده ذخیره می‌کند؟</li></ol>
+ <div class="note"><b>منابع پیشنهادی:</b> MDN Web Docs — راهنمای HTML؛ WHATWG — HTML Living Standard.</div>
+</section>
+</main>
+</div>
+</div>
+<footer class="footer">آکادمی HTML • درس‌نامه آموزشی کار و فناوری • تهیه و ارائه: سامیار برنایی</footer>
+
+<script>
+const pageIds=['home','intro','web','structure','tags','text','media','lists','tables','forms','semantic','attributes','practice','lab','exam','codes','project','glossary','summary'];
+function readStore(key,fallback){
+ try { const value=localStorage.getItem(key); return value===null?fallback:value; }
+ catch(error){ return fallback; }
+}
+function writeStore(key,value){
+ try { localStorage.setItem(key,value); } catch(error) { /* ذخیره‌سازی در بعضی مرورگرها غیرفعال است. */ }
+}
+function removeStore(key){
+ try { localStorage.removeItem(key); } catch(error) { /* ادامه برنامه بدون ذخیره‌سازی */ }
+}
+let completed=(()=>{try{return JSON.parse(readStore('academyCompleted','[]'))||[]}catch(e){return []}})();
+let totalPoints=Number(readStore('academyPoints','0'))||0;
+let testsTaken=Number(readStore('academyTests','0'))||0;
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(document.body.classList.contains('presentation')) updatePresentationCounter();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function persist(){writeStore('academyCompleted',JSON.stringify(completed));writeStore('academyPoints',String(totalPoints));writeStore('academyTests',String(testsTaken));}
+const trackedSections=[
+ ['intro','HTML چیست؟'],['web','وب چگونه کار می‌کند؟'],['structure','ساختار سند HTML'],['tags','تگ، عنصر و ویژگی'],
+ ['text','متن و عنوان‌ها'],['media','پیوند و تصویر'],['lists','فهرست‌ها'],['tables','جدول‌ها'],['forms','فرم‌ها'],
+ ['semantic','عناصر معنایی'],['cssBasics','مبانی CSS'],['attributes','ویژگی‌ها'],['practice','تمرین‌های عملی'],['lab','آزمایشگاه کدنویسی'],['project','پروژه پایانی']
+];
+function updateStats(){
+ document.getElementById('doneCount').textContent=fa(completed.length);
+ document.getElementById('points').textContent=fa(totalPoints);
+ document.getElementById('testCount').textContent=fa(answeredTests.length);
+ document.getElementById('status').textContent=completed.length>=15?'دوره تکمیل شد':completed.length>=7?'پیشرفت خوب':'در حال یادگیری';
+ const pct=Math.min(100,Math.round(completed.length/trackedSections.length*100));
+ document.getElementById('progress').style.width=pct+'%';
+ document.getElementById('percent').textContent=fa(pct)+'٪';
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ set('reportDone',fa(completed.length)+' از '+fa(trackedSections.length));
+ set('reportPercent',fa(pct)+'٪');
+ set('reportTests',fa(answeredTests.length)+' از '+fa(examData.length));
+ set('reportPoints',fa(totalPoints));
+ const details=document.getElementById('progressDetails');
+ if(details)details.innerHTML=trackedSections.map(([id,label],i)=>`<div class="progress-item ${completed.includes(id)?'done':''}"><span>${fa(i+1)}. ${label}</span><span class="state">${completed.includes(id)?'✓ تکمیل‌شده':'در انتظار'}</span></div>`).join('');
+}
+function markDone(id){
+ if(!completed.includes(id)){completed.push(id);totalPoints+=10;persist();updateStats();}
+}
+function reveal(id){document.getElementById(id).classList.toggle('show');}
+function checkFill(inputId,answer,feedbackId){
+ const value=document.getElementById(inputId).value.trim().toLowerCase();
+ const fb=document.getElementById(feedbackId);
+ if(value===answer){fb.textContent='درست است؛ آفرین!';fb.style.color='#245c46';}
+ else{fb.textContent='هنوز درست نیست. دوباره فکر کن یا درس را مرور کن.';fb.style.color='#a64d4d';}
+}
+
+function setLabStatus(message,type=''){
+ const el=document.getElementById('labStatus');if(!el)return;
+ el.textContent=message;el.className='lab-status'+(type?' '+type:'');
+}
+function runCode(){
+ const markup=document.getElementById('editor').value;
+ const styles=document.getElementById('cssEditor').value;
+ const safeStyles=styles.replace(/<\/style/gi,'<\\/style');
+ const styleBlock='<style>\n'+safeStyles+'\n</style>';
+ let output=markup.trim();
+ if(/<html[\s>]/i.test(output)){
+  if(/<head[\s>]/i.test(output)){
+   if(/<\/head>/i.test(output)) output=output.replace(/<\/head>/i,styleBlock+'\n</head>');
+   else output=output.replace(/<head([^>]*)>/i,'<head$1>'+styleBlock);
+  }else{
+   output=output.replace(/<html([^>]*)>/i,'<html$1><head><meta charset="UTF-8">'+styleBlock+'</head>');
+  }
+ }else{
+  output='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+styleBlock+'</head><body>'+output+'</body></html>';
+ }
+ const frame=document.getElementById('preview');
+ frame.srcdoc=output;
+ setLabStatus('کد اجرا شد. اگر تغییری نمی‌بینی، بررسی کن انتخابگر CSS با کلاس یا تگ موجود در HTML مطابقت داشته باشد.','ok');
+}
+function resetCode(){
+ document.getElementById('editor').value=`<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>صفحه تمرینی من</title></head>
+<body><main class="card"><h1>سلام دنیا!</h1><p>من در حال یادگیری HTML و CSS هستم.</p><button>دکمه من</button></main></body></html>`;
+ document.getElementById('cssEditor').value=`body { font-family: Tahoma, sans-serif; background: #edf4ee; padding: 30px; }
+.card { max-width: 520px; margin: auto; padding: 25px; border-radius: 16px; background: white; text-align: center; box-shadow: 0 8px 24px #244b3718; }
+h1 { color: #245c46; }
+button { background: #245c46; color: white; border: 0; padding: 10px 18px; border-radius: 8px; }`;
+ runCode();
+}
+function useSnippet(index){
+ const item=snippets[index];if(!item)return;
+ const demo=`<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>آزمایش کد</title></head><body>
+<main class="box card">
+<h1>نمونه اجرای کد</h1><p>این متن برای دیدن نتیجه CSS است.</p><a href="#sample">یک پیوند نمونه</a><p><button class="move">دکمه نمونه</button></p>
+<div class="row"><span class="tag">HTML</span><span class="badge">CSS</span><span class="icon">✦</span></div>
+<div class="grid"><div class="box">خانه</div><div class="box">آموزش</div></div>
+<div class="avatar">س</div><div class="loader"></div><div class="alert">پیام نمونه</div>
+<section class="heroBox"><small>نمونه بخش معرفی</small><h2>یادگیری طراحی وب</h2><p>یک متن آزمایشی برای بررسی ظاهر.</p></section>
+<article class="product"><h2>محصول نمونه</h2><p>توضیح کوتاه محصول</p></article>
+<form class="form"><label>نام<input placeholder="نام شما"></label><button type="button">ارسال</button></form>
+<table class="tbl"><tr><th>موضوع</th><th>وضعیت</th></tr><tr><td>HTML</td><td>آماده</td></tr></table>
+<div class="track"><span></span></div><div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>
+</main></body></html>`;
+ if(item[1]==='html'){
+  document.getElementById('editor').value=item[2];document.getElementById('cssEditor').value='';
+ }else if(item[1]==='css'){
+  document.getElementById('editor').value=demo.replace('<body>','<body'+(/body\.dark/i.test(item[2])?' class="dark"':'')+'>');document.getElementById('cssEditor').value=item[2];
+ }else{
+  const match=item[2].match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+  document.getElementById('editor').value=item[2].replace(/<style[^>]*>[\s\S]*?<\/style>/i,'').trim();
+  document.getElementById('cssEditor').value=match?match[1]:'';
+ }
+ showPage('lab');runCode();
+}
+['editor','cssEditor'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{
+ if(e.key==='Tab'){e.preventDefault();const x=e.target,s=x.selectionStart;x.setRangeText('  ',s,x.selectionEnd,'end');}
+}));
+const examData=[
+ {q:'HTML مخفف چیست؟',a:['HyperText Markup Language','HighText Machine Language','Home Tool Markup Language'],c:0,e:'HTML یعنی زبان نشانه‌گذاری ابرمتن.'},
+ {q:'محتوای قابل مشاهده صفحه معمولاً در کدام بخش است؟',a:['head','body','title'],c:1,e:'محتوای صفحه داخل body قرار می‌گیرد.'},
+ {q:'برای ساخت پیوند از کدام عنصر استفاده می‌کنیم؟',a:['img','a','table'],c:1,e:'عنصر a برای ایجاد پیوند است.'},
+ {q:'ویژگی alt در تصویر چه کاربردی دارد؟',a:['تغییر رنگ','متن جایگزین تصویر','ساخت جدول'],c:1,e:'alt توضیح متنی تصویر را ارائه می‌کند.'},
+ {q:'کدام فناوری ظاهر و چیدمان صفحه را تعیین می‌کند؟',a:['CSS','HTML','SQL'],c:0,e:'CSS مسئول ظاهر و چیدمان صفحه است.'},
+ {q:'برای ساخت ردیف جدول از کدام تگ استفاده می‌شود؟',a:['td','tr','th'],c:1,e:'tr یک ردیف جدول می‌سازد.'},
+ {q:'HTML از چه نوع زبانی است؟',a:['زبان نشانه‌گذاری','زبان پایگاه داده','سیستم‌عامل'],c:0,e:'HTML زبان نشانه‌گذاری است.'},
+ {q:'کدام عنصر برای محتوای اصلی صفحه مناسب است؟',a:['main','footer','br'],c:0,e:'main بخش محتوای اصلی را مشخص می‌کند.'},
+ {q:'کدام تگ برای موردهای فهرست به‌کار می‌رود؟',a:['li','hr','meta'],c:0,e:'li هر مورد فهرست را مشخص می‌کند.'},
+ {q:'برای گرد کردن گوشه‌های کادر در CSS از چه ویژگی‌ای استفاده می‌شود؟',a:['font-size','border-radius','text-align'],c:1,e:'border-radius گوشه‌های کادر را گرد می‌کند.'},
+ {q:'برای تغییر رنگ متن در CSS کدام ویژگی مناسب است؟',a:['color','background','padding'],c:0,e:'color رنگ نوشته را تعیین می‌کند.'},
+ {q:'کدام تگ عنوان اصلی صفحه را مشخص می‌کند؟',a:['p','h1','img'],c:1,e:'h1 عنوان اصلی و مهم صفحه است.'}
+];
+let answeredTests=(()=>{try{return JSON.parse(readStore('academyAnsweredTests','[]'))||[]}catch(e){return []}})();
+let answeredChoices=(()=>{try{return JSON.parse(readStore('academyAnsweredChoices','{}'))||{}}catch(e){return {}}})();
+function renderExam(){
+ const root=document.getElementById('examQuestions');root.innerHTML='';
+ examData.forEach((q,i)=>{
+  const box=document.createElement('div');box.className='quizq';box.id='examq'+i;
+  const title=document.createElement('strong');title.textContent='آزمونک '+fa(i+1)+' — '+q.q;box.appendChild(title);
+  q.a.forEach((ans,j)=>{
+   const label=document.createElement('label');label.className='answer';
+   const radio=document.createElement('input');radio.type='radio';radio.name='exam'+i;radio.value=j;
+   radio.addEventListener('change',()=>checkSingleTest(i,Number(radio.value)));
+   label.appendChild(radio);label.append(' '+ans);box.appendChild(label);
+  });
+  const fb=document.createElement('div');fb.className='test-feedback';fb.id='examfb'+i;box.appendChild(fb);
+  root.appendChild(box);
+  if(answeredTests.includes(i)){
+   const choice=Number(answeredChoices[i]);
+   const radios=box.querySelectorAll('input[type="radio"]');
+   if(Number.isInteger(choice)&&radios[choice]){
+    radios[choice].checked=true;
+    const labels=[...box.querySelectorAll('.answer')];
+    labels[q.c].classList.add('right');
+    if(choice===q.c){box.classList.add('correct');fb.className='test-feedback show good';fb.textContent='آفرین! پاسخ درست است. '+q.e;}
+    else{box.classList.add('incorrect');labels[choice].classList.add('wrong');fb.className='test-feedback show bad';fb.textContent='این پاسخ درست نیست. پاسخ صحیح: '+q.a[q.c]+'. '+q.e;}
+   }else{
+    box.classList.add('answered');
+    box.querySelectorAll('input').forEach(r=>r.disabled=true);
+    fb.className='test-feedback show';fb.textContent='این سؤال قبلاً پاسخ داده شده است. برای پاسخ‌گویی دوباره، «شروع دوباره همه سؤال‌ها» را بزن.';
+   }
+   box.querySelectorAll('input').forEach(r=>r.disabled=true);
+  }
+ });
+ updateTestProgress();
+}
+function checkSingleTest(i,choice){
+ const q=examData[i],box=document.getElementById('examq'+i),fb=document.getElementById('examfb'+i);
+ if(answeredTests.includes(i))return;
+ const labels=[...box.querySelectorAll('.answer')];labels[q.c].classList.add('right');
+ if(choice===q.c){box.classList.add('correct');fb.className='test-feedback show good';fb.textContent='آفرین! پاسخ درست است. '+q.e;totalPoints+=5;}
+ else{box.classList.add('incorrect');labels[choice].classList.add('wrong');fb.className='test-feedback show bad';fb.textContent='این پاسخ درست نیست. پاسخ صحیح: '+q.a[q.c]+'. '+q.e;}
+ answeredTests.push(i);answeredChoices[i]=choice;testsTaken++;persist();writeStore('academyAnsweredTests',JSON.stringify(answeredTests));writeStore('academyAnsweredChoices',JSON.stringify(answeredChoices));updateStats();updateTestProgress();
+}
+function updateTestProgress(){
+ const count=answeredTests.length,pct=Math.round(count/examData.length*100);
+ document.getElementById('testProgressBar').style.width=pct+'%';
+ document.getElementById('testProgressText').textContent=fa(count)+' از '+fa(examData.length)+' آزمونک پاسخ داده شده است.';
+ if(count===examData.length)document.getElementById('examResult').innerHTML='<div class="resultbox"><strong>همه آزمونک‌ها تمام شد!</strong><p>نتیجه هر سؤال جداگانه در همان کارت نمایش داده شده است.</p></div>';
+}
+function resetExam(){answeredTests=[];answeredChoices={};removeStore('academyAnsweredTests');removeStore('academyAnsweredChoices');document.getElementById('examResult').innerHTML='';renderExam();}
+const snippets=[
+['ساختار پایه HTML','html',`<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head><meta charset="UTF-8"><title>صفحه من</title></head>\n<body><h1>سلام دنیا</h1><p>اولین صفحه من</p></body>\n</html>`],
+['عنوان و پاراگراف','html',`<h1>عنوان اصلی</h1>\n<h2>عنوان فرعی</h2>\n<p>این یک پاراگراف نمونه است.</p>`],
+['لینک ساده','html',`<a href="https://example.com">باز کردن سایت</a>`],
+['تصویر با متن جایگزین','html',`<img src="photo.jpg" alt="توضیح تصویر" width="300">`],
+['فهرست نامرتب','html',`<ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>`],
+['فهرست شماره‌دار','html',`<ol><li>مرحله اول</li><li>مرحله دوم</li><li>مرحله سوم</li></ol>`],
+['جدول ساده','html',`<table><tr><th>نام</th><th>نمره</th></tr><tr><td>علی</td><td>۲۰</td></tr></table>`],
+['فرم ورود','html',`<form><label>نام کاربری <input type="text"></label><button type="submit">ورود</button></form>`],
+['کادر متنی','html',`<label for="msg">پیام</label><textarea id="msg"></textarea>`],
+['دکمه HTML','html',`<button type="button">روی من کلیک کن</button>`],
+['خط جداکننده','html',`<p>بخش اول</p><hr><p>بخش دوم</p>`],
+['متن برجسته','html',`<p>این متن <strong>مهم</strong> و این متن <em>تأکیدی</em> است.</p>`],
+['بخش‌بندی معنایی','html',`<header>سربرگ سایت</header><main>محتوای اصلی</main><footer>پاورقی</footer>`],
+['کارت HTML','html',`<article class="card"><h2>عنوان کارت</h2><p>توضیح کوتاه کارت</p></article>`],
+['ویدئوی HTML','html',`<video controls width="320"><source src="video.mp4" type="video/mp4"></video>`],
+['صدای HTML','html',`<audio controls><source src="audio.mp3" type="audio/mpeg"></audio>`],
+['ورودی ایمیل','html',`<input type="email" placeholder="ایمیل شما">`],
+['چک‌باکس','html',`<label><input type="checkbox"> قوانین را می‌پذیرم</label>`],
+['منوی انتخاب','html',`<select><option>یک گزینه</option><option>گزینه دوم</option></select>`],
+['جزئیات بازشونده','html',`<details><summary>بیشتر بدانید</summary><p>متن تکمیلی اینجاست.</p></details>`],
+['رنگ پس‌زمینه','css',`body { background: #edf4ee; }`],
+['رنگ و اندازه متن','css',`p { color: #245c46; font-size: 18px; }`],
+['فونت و ضخامت','css',`body { font-family: Tahoma, sans-serif; font-weight: 600; }`],
+['وسط‌چین کردن متن','css',`h1 { text-align: center; }`],
+['فاصله داخلی','css',`.box { padding: 20px; }`],
+['فاصله خارجی','css',`.box { margin: 20px auto; }`],
+['کادر دور عنصر','css',`.box { border: 1px solid #b8cdbd; }`],
+['گوشه گرد','css',`.box { border-radius: 14px; }`],
+['سایه ملایم','css',`.box { box-shadow: 0 8px 22px #193b281c; }`],
+['عرض واکنش‌گرا','css',`.container { width: min(100% - 32px, 900px); margin: auto; }`],
+['چیدمان فلکس','css',`.row { display: flex; gap: 12px; align-items: center; }`],
+['چیدمان گرید','css',`.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }`],
+['دکمه با هاور','css',`button { background:#245c46; color:white; padding:10px 18px; border:0; border-radius:8px; transition:.2s; }\nbutton:hover { transform: translateY(-3px); }`],
+['تغییر رنگ لینک','css',`a { color: #245c46; text-decoration: none; }\na:hover { text-decoration: underline; }`],
+['تصویر واکنش‌گرا','css',`img { max-width: 100%; height: auto; border-radius: 12px; }`],
+['نوار ناوبری','combined',`<nav class="nav"><a href="#">خانه</a><a href="#">درباره</a><a href="#">تماس</a></nav>\n<style>.nav{display:flex;gap:18px;background:#245c46;padding:14px;border-radius:10px}.nav a{color:white;text-decoration:none}</style>`],
+['کارت محصول','combined',`<article class="product"><h2>محصول نمونه</h2><p>توضیح محصول</p><b>قیمت نمونه</b></article>\n<style>.product{max-width:260px;padding:18px;border:1px solid #dce5dd;border-radius:14px;box-shadow:0 8px 20px #0001}.product h2{color:#245c46}</style>`],
+['باکس هشدار','combined',`<div class="alert">این یک پیام مهم است.</div>\n<style>.alert{padding:14px;background:#edf4ee;border-right:4px solid #34785c;border-radius:8px}</style>`],
+['دکمه متحرک','combined',`<button class="move">دکمه متحرک</button>\n<style>.move{padding:12px 20px;border:0;border-radius:9px;background:#245c46;color:white;transition:.25s}.move:hover{transform:scale(1.07)}</style>`],
+['پس‌زمینه گرادیانی','css',`body { background: linear-gradient(120deg, #edf4ee, #d5e8da); }`],
+['انیمیشن ظاهر شدن','css',`@keyframes appear { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }\n.box { animation: appear .6s ease both; }`],
+['انیمیشن شناور','css',`@keyframes float { 50%{transform:translateY(-8px)} }\n.icon { animation: float 2s ease-in-out infinite; }`],
+['انیمیشن تغییر رنگ','css',`@keyframes colorShift { 0%,100%{background:#245c46} 50%{background:#75a889} }\n.badge { animation: colorShift 3s infinite; }`],
+['فرم زیبا','combined',`<form class="form"><label>نام<input placeholder="نام شما"></label><button>ارسال</button></form>\n<style>.form{display:grid;gap:10px;max-width:320px}.form input{display:block;padding:10px;border:1px solid #ccd8ce;border-radius:8px}.form button{padding:10px;background:#245c46;color:white;border:0;border-radius:8px}</style>`],
+['جدول زیبا','combined',`<table class="tbl"><tr><th>درس</th><th>وضعیت</th></tr><tr><td>HTML</td><td>تمام شد</td></tr></table>\n<style>.tbl{border-collapse:collapse}.tbl td,.tbl th{padding:10px;border:1px solid #cbd9ce}.tbl th{background:#e8f1ea}</style>`],
+['بخش قهرمان صفحه','combined',`<section class="heroBox"><small>به سایت من خوش آمدی</small><h1>یادگیری طراحی وب</h1><p>از همین‌جا شروع کن.</p></section>\n<style>.heroBox{padding:35px;border-radius:18px;background:#e8f1ea;color:#204d39;text-align:center}.heroBox h1{font-size:2rem}</style>`],
+['برچسب گرد','css',`.tag { display:inline-block; padding:4px 12px; border-radius:30px; background:#e4efe6; color:#245c46; }`],
+['حالت تاریک','css',`body.dark { background:#17251e; color:#edf6ef; }\n.dark .card { background:#263a2e; }`],
+['طراحی موبایل','css',`@media(max-width:600px){ .grid{grid-template-columns:1fr} h1{font-size:24px} }`],
+['نشانگر بارگذاری','combined',`<div class="loader"></div>\n<style>.loader{width:34px;height:34px;border:4px solid #dce5dd;border-top-color:#245c46;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>`],
+['نوار پیشرفت','combined',`<div class="track"><span></span></div>\n<style>.track{height:10px;background:#e5eee7;border-radius:20px;overflow:hidden}.track span{display:block;width:70%;height:100%;background:#34785c;border-radius:20px}</style>`],
+['آواتار دایره‌ای','combined',`<div class="avatar">ع</div>\n<style>.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#245c46;color:white;font-size:26px;font-weight:bold}</style>`],
+['گالری سه‌ستونه','combined',`<div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>\n<style>.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery div{padding:28px;background:#e8f1ea;text-align:center;border-radius:10px}</style>`]
+];
+function renderCodeLibrary(){
+ const root=document.getElementById('codeLibrary');root.innerHTML='';
+ snippets.forEach((s,i)=>{
+  const card=document.createElement('article');card.className='code-card';card.dataset.category=s[1];card.dataset.search=(s[0]+' '+s[2]).toLowerCase();
+  const h=document.createElement('h3');h.textContent=fa(i+1)+'. '+s[0];card.appendChild(h);
+  const type=document.createElement('div');type.className='feedback';type.textContent=s[1]==='html'?'HTML':s[1]==='css'?'CSS':'HTML + CSS';card.appendChild(type);
+  const pre=document.createElement('pre'),code=document.createElement('code');code.textContent=s[2];pre.appendChild(code);card.appendChild(pre);
+  const actions=document.createElement('div');actions.className='code-toolbar';
+  const copy=document.createElement('button');copy.className='btn subtle';copy.textContent='کپی کد';copy.onclick=async()=>{
+   try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s[2]);}
+    else{
+     const temp=document.createElement('textarea');temp.value=s[2];temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();
+     const ok=document.execCommand('copy');temp.remove();if(!ok)throw new Error('copy failed');
+    }
+    copy.textContent='کپی شد ✓';
+   }catch(error){copy.textContent='کپی نشد؛ کد را انتخاب کن';}
+   setTimeout(()=>copy.textContent='کپی کد',1800);
+  };
+  const use=document.createElement('button');use.className='btn light';use.textContent='باز کردن آزمایشگاه';use.onclick=()=>useSnippet(i);
+  actions.append(copy,use);card.appendChild(actions);root.appendChild(card);
+ });
+}
+let activeCodeCategory='all';
+function applyCodeFilters(){
+ const q=(document.getElementById('codeSearch')?.value||'').trim().toLowerCase();
+ document.querySelectorAll('.code-card').forEach(card=>{
+  const categoryOK=activeCodeCategory==='all'||card.dataset.category===activeCodeCategory;
+  const searchOK=!q||card.dataset.search.includes(q);
+  card.style.display=categoryOK&&searchOK?'block':'none';
+ });
+}
+function filterCodeCards(){applyCodeFilters();}
+function filterCodeCategory(category){activeCodeCategory=category;applyCodeFilters();}
+let presentationIndex=0;
+function presentationPages(){return [...document.querySelectorAll('.content .page')];}
+function updatePresentationCounter(){
+ const pages=presentationPages(),active=pages.findIndex(p=>p.classList.contains('active'));
+ presentationIndex=Math.max(0,active);
+ const el=document.getElementById('presCounter');if(el)el.textContent=fa(presentationIndex+1)+' / '+fa(pages.length);
+}
+function nextPresentation(step){
+ const pages=presentationPages();if(!pages.length)return;
+ const active=pages.findIndex(p=>p.classList.contains('active'));
+ const next=Math.max(0,Math.min(pages.length-1,active+step));
+ showPage(pages[next].id);
+}
+function togglePresentation(force){
+ const enable=typeof force==='boolean'?force:!document.body.classList.contains('presentation');
+ document.body.classList.toggle('presentation',enable);
+ if(enable)updatePresentationCounter();
+}
+document.addEventListener('keydown',e=>{
+ if(!document.body.classList.contains('presentation'))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();nextPresentation(1);}
+ if(e.key==='Escape')togglePresentation(false);
+});
+renderExam();renderCodeLibrary();resetCode();updateStats();
+</script>
+</body>
+</html>
