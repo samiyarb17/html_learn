@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وب‌کلاس | آموزش تعاملی طراحی وب</title>
+<title>آموزش کدنویسی | آموزش تعاملی HTML و CSS</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{
@@ -334,70 +334,15 @@ body[data-theme="dark"] .preview{background:#fff}
 @media(prefers-reduced-motion:reduce){.hero,.page.active,.metric{animation:none!important}.btn,.tile,.metric{transition:none!important}}
 
 
-/* وب‌کلاس: پوسته یکپارچه مشکی و حالت شب پایدار */
-:root{
- --paper:#08090c;--white:#111318;--ink:#f2f3f5;--muted:#a4a8b2;
- --line:#292d36;--soft:#191c23;--green:#f0f1f4;--green2:#c5c8d0;
- --green3:#222630;--dark:#050609;--shadow:0 12px 34px rgba(0,0,0,.28);
- color-scheme:dark;
-}
-html,body{background:#08090c!important;color:#f2f3f5!important}
-body{min-height:100vh}
-.top{background:rgba(10,11,15,.94)!important;border-color:#292d36!important;backdrop-filter:blur(16px)!important}
-.brand,.side h3,.page h2,.page h3,.tile b,.flashcard b,.metric strong,.pres-counter{color:#f3f4f6!important}
-.brand small,.hero p,.lead,.metric small,.footer,.muted,.feedback{color:#a4a8b2!important}
-.hero{background:linear-gradient(130deg,#171a21,#0e1015 75%)!important;border:1px solid #30343e!important}
-.hero h1{color:#fff!important}
-.eyebrow{color:#c4c7d0!important}
-.chip,.metric,.progress-card,.side,.page,.tile,.exercise,.quizq,.flashcard,.sample,.progress-item,.theme-panel,.code-card,.error-notes{
- background:#111318!important;color:#f0f1f4!important;border-color:#292d36!important
-}
-.navitem{color:#d0d2d8!important;border-color:#292d36!important;background:#111318!important}
-.navitem:hover,.navitem.active{background:#242832!important;color:#fff!important}
-.navitem .num{background:#292d36!important;color:#fff!important}
-.navlabel{color:#9297a3!important;border-color:#292d36!important}
-.note,.success,.resultbox{background:#191f1b!important;color:#e8f4eb!important;border-color:#4b6a55!important}
-.warn{background:#252016!important;color:#f5e8c9!important;border-color:#8a7040!important}
-.answer{background:#191c23!important;color:#f0f1f4!important;border-color:#30343e!important}
-.answer:hover,.answer.selected{background:#252a35!important;border-color:#aeb4c2!important}
-.answer.right,.quizq.correct{background:#17251c!important;border-color:#52765d!important}
-.answer.wrong,.quizq.incorrect{background:#29191d!important;border-color:#80515a!important}
-.test-feedback.good{background:#17251c!important;color:#d9f3df!important}
-.test-feedback.bad{background:#29191d!important;color:#f5dce0!important}
-.resultbox strong{color:#fff!important}
-pre,.editor{background:#050609!important;color:#e8eaf0!important;border-color:#30343e!important}
-code{background:#242832!important;color:#f0f1f4!important}
-th{background:#242832!important;color:#f3f4f6!important}
-td,th{border-color:#30343e!important}
-.sample h1,.sample h2,.sample h3{color:#f0f1f4!important}
-.preview{background:#fff!important}
-input:not([type=color]),textarea,select,.code-search{
- background:#0b0d12!important;color:#f2f3f5!important;border:1px solid #343946!important
-}
-input::placeholder,textarea::placeholder{color:#858b98!important}
-.btn,.btn.light,.btn.subtle,.day-mode,.night-mode{
- background:#20242d!important;color:#f4f5f7!important;border:1px solid #414754!important
-}
-.btn:hover,.btn.light:hover,.btn.subtle:hover{background:#303642!important}
-.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#aeb7ca!important}
-.track,.test-progress{background:#292d36!important}
-.track span,.test-progress span{background:#c5c8d0!important}
-.progress-item.done{background:#17251c!important;border-color:#52765d!important}
-.error-note{background:#201c18!important;color:#f1e8dc!important;border-color:#57483a!important}
-.error-note [contenteditable=true]{background:#101216!important;color:#f2f3f5!important}
-.lab-status{background:#20242d!important;color:#e0e3e9!important}
-.lab-status.ok{background:#17251c!important;color:#d9f3df!important}
-.lab-status.error{background:#29191d!important;color:#f5dce0!important}
-.theme-panel h3{color:#f2f3f5!important}
-.color-row{border-color:#30343e!important}
-.presentation .page{background:#111318!important;box-shadow:0 20px 60px #0009!important}
-*{scrollbar-color:#454b58 #0b0d12}
-.btn,.navitem,.tile,.metric,.code-card,.answer,.page,.exercise{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease!important}
-.btn:hover,.navitem:hover,.tile:hover,.metric:hover,.code-card:hover,.exercise:hover{transform:translateY(-3px)!important;box-shadow:0 12px 28px #0006!important}
-.page.active{animation:pageArrive .35s ease both!important}
-@media(max-width:700px){.topright{gap:6px}.theme-tools{width:100%}.theme-tools .btn{flex:1}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
+/* Celebration effects: active site styles */
+.celebration-layer{position:fixed;inset:0;pointer-events:none;z-index:99999;overflow:hidden}
+.celebration-balloon{position:absolute;bottom:-100px;font-size:clamp(34px,5vw,62px);filter:drop-shadow(0 5px 8px #0005);animation:balloonRise var(--duration,3.8s) ease-in forwards;left:var(--left)}
+.celebration-confetti{position:absolute;top:-18px;left:var(--left);width:9px;height:14px;border-radius:2px;background:var(--confetti-color);animation:confettiFall var(--duration,2.4s) ease-in forwards;transform:rotate(var(--rotation))}
+@keyframes balloonRise{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:1}50%{transform:translateY(-55vh) rotate(9deg)}100%{transform:translateY(-115vh) rotate(-12deg);opacity:0}}
+@keyframes confettiFall{0%{transform:translateY(-5vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(760deg);opacity:0}}
+.quizq.correct{animation:correctPulse .65s ease,celebrationPop .45s ease}
+@keyframes celebrationPop{0%{transform:scale(1)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.celebration-balloon,.celebration-confetti{animation:none!important;display:none!important}}
 
 .profile-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--panel);margin:14px 0}
 .profile-preview{display:flex;align-items:center;gap:14px;padding:16px;border-radius:13px;background:linear-gradient(120deg,#202020,#454545);color:#fff;margin:12px 0}
@@ -409,32 +354,36 @@ input::placeholder,textarea::placeholder{color:#858b98!important}
 .profile-item button{width:100%;margin-top:8px}
 .profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 
+
+/* Light mode must remain fully readable after leaving dark mode. */
+body[data-theme="light"]{color-scheme:light}
+body[data-theme="light"] .top{background:rgba(255,255,255,.94);border-color:var(--line)}
+body[data-theme="light"] .hero{background:linear-gradient(115deg,#e9f1eb,#f8faf7 70%);border-color:#d5e3d8}
+body[data-theme="light"] .hero h1{color:#1b4331}
+body[data-theme="light"] .hero p,body[data-theme="light"] .lead,body[data-theme="light"] .muted{color:var(--muted)}
+body[data-theme="light"] .page,body[data-theme="light"] .tile,body[data-theme="light"] .exercise,body[data-theme="light"] .quizq,body[data-theme="light"] .metric,body[data-theme="light"] .side,body[data-theme="light"] .code-card,body[data-theme="light"] .theme-panel{background:#fff;color:#1f2b24;border-color:#dce5dd}
+body[data-theme="light"] input:not([type=color]),body[data-theme="light"] textarea,body[data-theme="light"] select,body[data-theme="light"] .code-search{background:#fff;color:#1f2b24;border-color:#cbd8ce}
+body[data-theme="light"] .answer{background:#fff;color:#1f2b24;border-color:#dce5dd}
+body[data-theme="light"] .answer:hover,body[data-theme="light"] .answer.selected{background:#edf5ef;border-color:#34785c}
+body[data-theme="light"] pre,body[data-theme="light"] .editor{background:#f4f6f5;color:#202820;border-color:#dce5dd}
+body[data-theme="light"] .btn.light{background:#fff;color:var(--green);border-color:var(--line)}
+body[data-theme="light"] .btn.subtle{background:var(--soft);color:var(--green);border-color:var(--line)}
+.navitem,.btn,.answer,.code-card,.profile-item,.tile,.exercise{will-change:transform}
+.navitem:hover,.answer:hover,.profile-item:hover,.code-card:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 12px 24px rgba(20,40,30,.13)}
+.btn:active,.navitem:active,.answer:active{transform:scale(.97)}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="topin">
-  <div class="brand">وب‌کلاس <small>یادگیری تعاملی طراحی وب</small></div>
+  <div class="brand">آموزش کدنویسی <small>یادگیری تعاملی HTML و CSS</small></div>
   <div class="topright">
    <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" type="button" onclick="resetSiteAndReload()">↻ ریست سایت</button></div>
    <div class="theme-tools">
-    <button class="btn day-mode" type="button" onclick="setTheme('light')">☀ Day Mode</button>
-    <button class="btn night-mode" type="button" onclick="setTheme('dark')">🌙 Night Mode</button>
-    <button class="btn subtle" type="button" onclick="toggleThemePanel()" aria-expanded="false" id="themePanelToggle">🎨 رنگ‌ها</button>
+    <button class="btn day-mode" type="button" onclick="setTheme('light')">☀ حالت روشن</button>
+    <button class="btn night-mode" type="button" onclick="setTheme('dark')">🌙 حالت تاریک</button>
    </div>
-   <section class="theme-panel" id="themePanel" aria-label="تنظیمات رنگ‌های سایت">
-    <h3>شخصی‌سازی رنگ‌ها</h3>
-    <div class="theme-modes">
-     <button class="btn light" type="button" onclick="setTheme('light')">☀ روز</button>
-     <button class="btn light" type="button" onclick="setTheme('dark')">🌙 شب</button>
-     <button class="btn subtle" type="button" onclick="resetTheme()">بازگشت به رنگ اصلی</button>
-    </div>
-    <div class="color-row"><label for="themePrimary">رنگ اصلی سبز</label><input id="themePrimary" type="color" value="#245c46" oninput="updateThemeColor('green',this.value)"></div>
-    <div class="color-row"><label for="themeAccent">رنگ سبز دوم / دکمه‌ها</label><input id="themeAccent" type="color" value="#34785c" oninput="updateThemeColor('green2',this.value)"></div>
-    <div class="color-row"><label for="themeBackground">رنگ پس‌زمینه</label><input id="themeBackground" type="color" value="#f6f8f5" oninput="updateThemeColor('paper',this.value)"></div>
-    <div class="color-row"><label for="themeSurface">رنگ کارت‌ها و بخش‌ها</label><input id="themeSurface" type="color" value="#ffffff" oninput="updateThemeColor('white',this.value)"></div>
-    <button class="btn subtle" type="button" style="width:100%;margin-top:12px" onclick="resetTheme()">بازگردانی همه رنگ‌ها</button>
-   </section>
    <div class="pres-controls" id="presControls">
     <button class="btn light" onclick="nextPresentation(-1)">قبلی</button>
     <span class="pres-counter" id="presCounter">۱ / ۲۱</span>
@@ -777,8 +726,8 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
  <p class="lead">برای خودت پروفایل بساز، با امتیازها ظاهرهای تازه بخر و فایل پروفایلت را ذخیره کن تا هر وقت برگشتی دوباره بارگذاری‌اش کنی.</p>
  <div class="profile-card">
   <label class="editor-label" for="profileName">نام پروفایل</label>
-  <input id="profileName" class="code-search" maxlength="24" placeholder="مثلاً دانش‌آموز وب‌کلاس" oninput="saveProfileName()">
-  <div class="profile-preview" id="profilePreview"><div class="profile-avatar" id="profileAvatar">W</div><div><strong id="profilePreviewName">پروفایل من</strong><div class="muted" style="color:#e8e8e8">پروفایل وب‌کلاس</div><small id="profilePreviewStyle">ظاهر پیش‌فرض</small></div></div>
+  <input id="profileName" class="code-search" maxlength="24" placeholder="مثلاً دانش‌آموز آموزش کدنویسی" oninput="saveProfileName()">
+  <div class="profile-preview" id="profilePreview"><div class="profile-avatar" id="profileAvatar">W</div><div><strong id="profilePreviewName">پروفایل من</strong><div class="muted" style="color:#e8e8e8">پروفایل آموزش کدنویسی</div><small id="profilePreviewStyle">ظاهر پیش‌فرض</small></div></div>
   <strong>🪙 موجودی: <span id="profileWallet">۰</span> امتیاز</strong>
  </div>
  <h3>فروشگاه ظاهر پروفایل</h3>
@@ -796,8 +745,8 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
 </section>
 
 <section class="page" id="exam">
- <h2>۱۵. آزمون پایانی و ارزیابی ارائه</h2>
- <p class="lead">آزمون پایانی وب‌کلاس؛ پاسخ‌ها را با دقت انتخاب کن. پس از هر پاسخ بازخورد می‌بینی و در پایان نمره و جمع‌بندی نمایش داده می‌شود.</p>
+ <h2>۱۵. آزمون پایانی • ۱۰ سؤال تصادفی از بانک ۸۰ سؤالی</h2>
+ <p class="lead">آزمون پایانی آموزش کدنویسی؛ پاسخ‌ها را با دقت انتخاب کن. پس از هر پاسخ بازخورد می‌بینی و در پایان نمره و جمع‌بندی نمایش داده می‌شود.</p>
  <div class="exercise"><label class="editor-label" for="studentName">نام شرکت‌کننده</label><input id="studentName" class="code-search" placeholder="نام دانش‌آموز را وارد کن" autocomplete="off"><p class="muted">این نام فقط برای نمایش نتیجه همین نوبت استفاده می‌شود.</p></div>
  <div class="exercise points-shop" style="margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>🪙 کیف پول امتیازها</strong><p class="muted" style="margin:5px 0 0">با امتیازها می‌توانی از راهنمای آزمون استفاده کنی.</p></div><strong style="font-size:22px;color:var(--accent)"><span id="examWallet">۰</span> امتیاز</strong></div>
@@ -809,6 +758,13 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
  <div class="actionrow"><button class="btn light" onclick="resetExam()">شروع دوباره آزمون</button><button class="btn subtle" onclick="togglePresentation(true);showPage('exam')">نمایش آزمون در حالت ارائه</button></div>
  <div id="examResult"></div>
  <section class="error-notes"><h3>پرسش‌های شفاهی برای ارائه کلاسی</h3><p class="muted">از این پرسش‌ها برای توضیح شفاهی و گفت‌وگو با کلاس استفاده کن.</p><ol><li>HTML چه نقشی در ساخت یک صفحه وب دارد؟</li><li>تفاوت HTML و CSS را با یک مثال توضیح بده.</li><li>چرا برای تصویر از ویژگی alt استفاده می‌کنیم؟</li><li>تفاوت عناصر header، main و footer چیست؟</li><li>Media Query چه کمکی به نمایش سایت در تلفن همراه می‌کند؟</li></ol></section>
+</section>
+
+<section class="page" id="examResultPage">
+ <h2>کارنامه آزمون 🎓</h2>
+ <p class="lead">نتیجه آزمون این نوبت در این صفحه نمایش داده می‌شود.</p>
+ <div id="examResultCard"></div>
+ <div class="actionrow"><button class="btn" type="button" onclick="resetExam()">آزمون جدید با ۱۰ سؤال تصادفی</button><button class="btn light" type="button" onclick="showPage('exam')">بازگشت به پاسخ‌ها</button></div>
 </section>
 
 <section class="page" id="codes">
@@ -894,10 +850,10 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
 </main>
 </div>
 </div>
-<footer class="footer">وب‌کلاس • آموزش تعاملی طراحی وب</footer>
+<footer class="footer">آموزش کدنویسی • یادگیری تعاملی HTML و CSS</footer>
 
 <script>
-const pageIds=['home','intro','web','structure','tags','text','media','lists','tables','forms','semantic','cssBasics','attributes','practice','lab','exam','profile','codes','project','glossary','summary','progressReport'];
+const pageIds=['home','intro','web','structure','tags','text','media','lists','tables','forms','semantic','cssBasics','attributes','practice','lab','exam','profile','codes','project','glossary','summary','progressReport','examResultPage'];
 function readStore(key,fallback){
  try { const value=localStorage.getItem(key); return value===null?fallback:value; }
  catch(error){ return fallback; }
@@ -1086,9 +1042,63 @@ const examData=[
  {q:'کدام نوع input برای نشانی ایمیل مناسب است؟',a:['type="email"','type="color"','type="hidden"'],c:0,e:'نوع email برای دریافت نشانی ایمیل طراحی شده است.'},
  {q:'کدام عنصر برای محتوای مستقل مانند مقاله مناسب است؟',a:['article','nav','br'],c:0,e:'article محتوای مستقل و قابل تفکیک را مشخص می‌کند.'},
  {q:'در مدل جعبه‌ای CSS، کدام بخش بین محتوا و border قرار دارد؟',a:['margin','padding','outline'],c:1,e:'padding فاصله داخلی بین محتوا و border است.'}
+,
+ {q:"کدام تگ نام صفحه را در تب مرورگر مشخص می‌کند؟",a:["meta", "title", "header"],c:1,e:"عنصر title عنوان سند را مشخص می‌کند."},
+ {q:"برای تعیین زبان سند HTML معمولاً از کدام ویژگی استفاده می‌شود؟",a:["lang", "href", "src"],c:0,e:"ویژگی lang زبان محتوای سند را مشخص می‌کند."},
+ {q:"کدام تگ برای تعریف عنوان سطح دوم است؟",a:["h1", "h2", "p"],c:1,e:"h2 عنوان سطح دوم را نشان می‌دهد."},
+ {q:"کدام تگ یک خط افقی ایجاد می‌کند؟",a:["hr", "br", "line"],c:0,e:"عنصر hr یک جداکننده موضوعی ایجاد می‌کند."},
+ {q:"کدام تگ برای تأکید معنایی روی متن مناسب است؟",a:["strong", "small", "span"],c:0,e:"strong اهمیت و تأکید معنایی متن را نشان می‌دهد."},
+ {q:"کدام تگ برای تأکید متنی معمولاً به‌صورت ایتالیک استفاده می‌شود؟",a:["em", "mark", "del"],c:0,e:"em روی واژه یا عبارت تأکید معنایی می‌گذارد."},
+ {q:"برای برجسته‌کردن متن با نشانه‌گذاری معمولاً از کدام تگ استفاده می‌شود؟",a:["mark", "sub", "sup"],c:0,e:"mark بخشی از متن را برجسته می‌کند."},
+ {q:"کدام تگ برای ایجاد فهرست شماره‌دار است؟",a:["ul", "ol", "dl"],c:1,e:"ol فهرست مرتب و شماره‌دار ایجاد می‌کند."},
+ {q:"کدام تگ برای ایجاد فهرست بدون شماره است؟",a:["ol", "ul", "li"],c:1,e:"ul فهرست نامرتب ایجاد می‌کند."},
+ {q:"کدام ویژگی لینک باعث باز شدن مقصد در زبانه جدید می‌شود؟",a:["target=\"_blank\"", "rel=\"next\"", "href=\"new\""],c:0,e:"مقدار _blank در ویژگی target مقصد را در زبانه جدید باز می‌کند."},
+ {q:"کدام تگ برای وارد کردن توضیحات متا در head استفاده می‌شود؟",a:["meta", "caption", "summary"],c:0,e:"عنصر meta فراداده سند را مشخص می‌کند."},
+ {q:"کدام ویژگی فرم مشخص می‌کند داده‌ها به کجا ارسال شوند؟",a:["action", "placeholder", "checked"],c:0,e:"action نشانی مقصد ارسال فرم را مشخص می‌کند."},
+ {q:"برای مشخص‌کردن روش ارسال فرم از کدام ویژگی استفاده می‌شود؟",a:["method", "name", "value"],c:0,e:"method روش ارسال داده‌ها مانند GET یا POST را مشخص می‌کند."},
+ {q:"کدام ویژگی باعث اجباری شدن پرکردن یک ورودی می‌شود؟",a:["required", "readonly", "multiple"],c:0,e:"required ورود مقدار را پیش از ارسال الزامی می‌کند."},
+ {q:"برای انتخاب یک گزینه از چند گزینه معمولاً کدام نوع input به‌کار می‌رود؟",a:["radio", "password", "file"],c:0,e:"radio برای انتخاب یک گزینه از یک گروه استفاده می‌شود."},
+ {q:"برای انتخاب چند گزینه مستقل کدام نوع input مناسب است؟",a:["checkbox", "radio", "submit"],c:0,e:"checkbox امکان انتخاب چند مورد را فراهم می‌کند."},
+ {q:"کدام نوع input برای ارسال فرم است؟",a:["submit", "range", "date"],c:0,e:"submit دکمه ارسال فرم ایجاد می‌کند."},
+ {q:"کدام عنصر برای انتخاب از فهرست گزینه‌ها استفاده می‌شود؟",a:["select", "textarea", "output"],c:0,e:"select فهرست کشویی انتخاب گزینه ایجاد می‌کند."},
+ {q:"کدام تگ گزینه‌های داخل فهرست select را می‌سازد؟",a:["option", "optgroup", "datalist"],c:0,e:"option هر گزینه قابل انتخاب را تعریف می‌کند."},
+ {q:"کدام عنصر برای متن چندخطی ورودی مناسب است؟",a:["textarea", "input", "label"],c:0,e:"textarea ورودی متنی چندخطی ایجاد می‌کند."},
+ {q:"کدام ویژگی input متن راهنما را داخل کادر نشان می‌دهد؟",a:["placeholder", "pattern", "for"],c:0,e:"placeholder متن راهنمای موقت داخل ورودی است."},
+ {q:"کدام تگ برای اتصال عنوان متنی به ورودی فرم استفاده می‌شود؟",a:["label", "legend", "caption"],c:0,e:"label برچسب قابل دسترس ورودی را مشخص می‌کند."},
+ {q:"کدام تگ برای نوار پیمایش سایت مناسب است؟",a:["nav", "aside", "footer"],c:0,e:"nav مجموعه پیوندهای پیمایش را مشخص می‌کند."},
+ {q:"کدام عنصر برای محتوای جانبی مرتبط مناسب است؟",a:["aside", "main", "address"],c:0,e:"aside محتوای جانبی مرتبط را مشخص می‌کند."},
+ {q:"کدام تگ برای بخش پایانی صفحه یا یک بخش استفاده می‌شود؟",a:["footer", "header", "nav"],c:0,e:"footer اطلاعات پایانی بخش یا صفحه را دربرمی‌گیرد."},
+ {q:"کدام عنصر برای نمایش تاریخ یا زمان استاندارد مناسب است؟",a:["time", "clock", "date"],c:0,e:"عنصر time زمان یا تاریخ را به‌شکل معنایی مشخص می‌کند."},
+ {q:"برای قراردادن فایل صوتی در صفحه از کدام عنصر استفاده می‌شود؟",a:["audio", "sound", "music"],c:0,e:"عنصر audio پخش صوت را در صفحه فراهم می‌کند."},
+ {q:"برای قراردادن ویدئو در صفحه از کدام عنصر استفاده می‌شود؟",a:["video", "movie", "media"],c:0,e:"عنصر video برای نمایش ویدئو به‌کار می‌رود."},
+ {q:"کدام ویژگی در img متن جایگزین را تعیین می‌کند؟",a:["alt", "title", "href"],c:0,e:"alt متن جایگزین تصویر را مشخص می‌کند."},
+ {q:"در CSS کدام انتخابگر همه عناصر را هدف می‌گیرد؟",a:["*", ".", "#"],c:0,e:"انتخابگر * همه عناصر را انتخاب می‌کند."},
+ {q:"در CSS انتخابگر عنصر با نام تگ نوشته می‌شود یا با نقطه؟",a:["نام تگ", "نقطه", "علامت @"],c:0,e:"نام تگ مانند p همه عناصر همان نوع را انتخاب می‌کند."},
+ {q:"کدام ویژگی CSS رنگ پس‌زمینه را تعیین می‌کند؟",a:["background-color", "color", "opacity"],c:0,e:"background-color رنگ پس‌زمینه عنصر را تعیین می‌کند."},
+ {q:"کدام ویژگی CSS ضخامت خط دور عنصر را تنظیم می‌کند؟",a:["border-width", "outline-style", "font-weight"],c:0,e:"border-width ضخامت مرز عنصر را تعیین می‌کند."},
+ {q:"کدام ویژگی CSS نوع قلم نوشته را مشخص می‌کند؟",a:["font-family", "font-style", "text-decoration"],c:0,e:"font-family خانواده قلم را تعیین می‌کند."},
+ {q:"برای وسط‌چین کردن متن از کدام ویژگی CSS استفاده می‌شود؟",a:["text-align", "align-items", "justify-content"],c:0,e:"text-align نحوه تراز افقی متن را تعیین می‌کند."},
+ {q:"کدام مقدار display عنصر را از جریان معمول خارج و آن را شناور می‌کند؟",a:["none", "block", "inline"],c:0,e:"display:none عنصر را از نمایش صفحه حذف می‌کند."},
+ {q:"کدام مقدار position عنصر را نسبت به نزدیک‌ترین والد موقعیت‌دار تنظیم می‌کند؟",a:["absolute", "static", "sticky"],c:0,e:"absolute عنصر را نسبت به نزدیک‌ترین جد موقعیت‌دار قرار می‌دهد."},
+ {q:"کدام مقدار position عنصر را هنگام پیمایش در محدوده‌ای می‌چسباند؟",a:["sticky", "static", "relative"],c:0,e:"sticky عنصر را در محدوده پیمایش به موقعیت مشخص می‌چسباند."},
+ {q:"برای تعیین فاصله بین ستون‌های Grid از کدام ویژگی استفاده می‌شود؟",a:["gap", "padding", "indent"],c:0,e:"gap فاصله میان ردیف‌ها و ستون‌های چیدمان را تعیین می‌کند."},
+ {q:"کدام ویژگی Flexbox برای تراز کردن در محور اصلی استفاده می‌شود؟",a:["justify-content", "align-content", "font-align"],c:0,e:"justify-content توزیع عناصر را در محور اصلی کنترل می‌کند."},
+ {q:"کدام ویژگی Flexbox برای تراز کردن در محور عمودی متقاطع کاربرد دارد؟",a:["align-items", "justify-content", "flex-basis"],c:0,e:"align-items تراز عناصر را در محور متقاطع کنترل می‌کند."},
+ {q:"کدام ویژگی CSS شفافیت عنصر را تعیین می‌کند؟",a:["opacity", "visibility", "filter-name"],c:0,e:"opacity میزان شفافیت عنصر را تنظیم می‌کند."},
+ {q:"برای افزودن سایه به کادر از کدام ویژگی استفاده می‌شود؟",a:["box-shadow", "text-shadow", "border-image"],c:0,e:"box-shadow سایه‌ای پیرامون کادر ایجاد می‌کند."},
+ {q:"برای افزودن سایه به نوشته از کدام ویژگی استفاده می‌شود؟",a:["text-shadow", "box-shadow", "font-effect"],c:0,e:"text-shadow سایه متن را تنظیم می‌کند."},
+ {q:"کدام ویژگی CSS سرعت و نوع تغییر تدریجی را کنترل می‌کند؟",a:["transition", "transform", "animation-name"],c:0,e:"transition تغییر ویژگی‌ها را در طول زمان نرم می‌کند."},
+ {q:"کدام ویژگی CSS عنصر را چرخانده یا بزرگ و کوچک می‌کند؟",a:["transform", "transition", "display"],c:0,e:"transform تغییرهایی مانند چرخش و مقیاس را اعمال می‌کند."},
+ {q:"برای تعریف مراحل یک انیمیشن CSS از کدام دستور استفاده می‌شود؟",a:["@keyframes", "@media", "@font-face"],c:0,e:"@keyframes مراحل انیمیشن را تعریف می‌کند."},
+ {q:"کدام ویژگی CSS مدت اجرای انیمیشن را مشخص می‌کند؟",a:["animation-duration", "animation-delay", "animation-fill-mode"],c:0,e:"animation-duration زمان اجرای یک چرخه انیمیشن را تعیین می‌کند."},
+ {q:"کدام واحد CSS وابسته به اندازه قلم عنصر ریشه است؟",a:["rem", "px", "vh"],c:0,e:"rem بر اساس اندازه قلم عنصر ریشه محاسبه می‌شود."},
+ {q:"کدام واحد CSS برابر یک درصد از ارتفاع پنجره نمایش است؟",a:["vh", "vw", "em"],c:0,e:"vh یک درصد از ارتفاع viewport را نشان می‌دهد."},
+ {q:"کدام ویژگی CSS برای محدودکردن بیشترین عرض عنصر است؟",a:["max-width", "min-height", "max-height"],c:0,e:"max-width سقف عرض عنصر را مشخص می‌کند."}
 ];
-let examOrder=(()=>{try{const saved=JSON.parse(readStore('academyExamOrder','null'));if(Array.isArray(saved)&&saved.length===examData.length&&new Set(saved).size===examData.length&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<examData.length))return saved;}catch(e){}return [...examData.keys()];})();
-function shuffleExamOrder(){const a=[...examData.keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}examOrder=a;writeStore('academyExamOrder',JSON.stringify(examOrder));}
+if(readStore('academyExamBankVersion','')!=='80x10v1'){['academyAnsweredTests','academyAnsweredChoices','academyExamHints','academyExamOrder','academyResultShown'].forEach(removeStore);writeStore('academyExamBankVersion','80x10v1');}
+let examOrder=(()=>{try{const saved=JSON.parse(readStore('academyExamOrder','null'));if(Array.isArray(saved)&&saved.length===10&&new Set(saved).size===10&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<examData.length))return saved;}catch(e){}const a=[...examData.keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,10);})();
+writeStore('academyExamOrder',JSON.stringify(examOrder));
+function shuffleExamOrder(){const a=[...examData.keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}examOrder=a.slice(0,10);writeStore('academyExamOrder',JSON.stringify(examOrder));}
 let answeredTests=(()=>{try{return JSON.parse(readStore('academyAnsweredTests','[]'))||[]}catch(e){return []}})();
 let answeredChoices=(()=>{try{return JSON.parse(readStore('academyAnsweredChoices','{}'))||{}}catch(e){return {}}})();
 let examHints=(()=>{try{return JSON.parse(readStore('academyExamHints','[]'))||[]}catch(e){return []}})();
@@ -1145,18 +1155,19 @@ function checkSingleTest(i,choice){
  answeredTests.push(i);answeredChoices[i]=choice;testsTaken++;persist();writeStore('academyAnsweredTests',JSON.stringify(answeredTests));writeStore('academyAnsweredChoices',JSON.stringify(answeredChoices));updateStats();updateTestProgress();updateWallet();
 }
 function updateTestProgress(){
- const count=answeredTests.length,pct=Math.round(count/examData.length*100);
- const correct=answeredTests.filter(i=>Number(answeredChoices[i])===examData[i].c).length;
+ const count=examOrder.filter(i=>answeredTests.includes(i)).length,pct=Math.round(count/10*100);
+ const correct=examOrder.filter(i=>answeredTests.includes(i)&&Number(answeredChoices[i])===examData[i].c).length;
  document.getElementById('testProgressBar').style.width=pct+'%';
- document.getElementById('testProgressText').textContent=fa(count)+' از '+fa(examData.length)+' سؤال پاسخ داده شده • '+fa(correct)+' پاسخ درست';
- if(count===examData.length){
+ document.getElementById('testProgressText').textContent=fa(count)+' از ۱۰ سؤال پاسخ داده شده • '+fa(correct)+' پاسخ درست';
+ if(count===10 && !readStore('academyResultShown','')){
   const name=(document.getElementById('studentName')?.value||'شرکت‌کننده').trim()||'شرکت‌کننده';
-  const score=Math.round(correct/examData.length*100);
+  const score=Math.round(correct/10*100);
   const verdict=score>=80?'عالی؛ تسلط خیلی خوبی نشان دادی.':score>=60?'خوب؛ با یک مرور کوتاه بهتر هم می‌شوی.':'پیشنهاد می‌شود درس‌ها و نمونه‌کدها را دوباره مرور کنی.';
-  document.getElementById('examResult').innerHTML='<div class="resultbox"><strong>'+fa(score)+'٪</strong><h3>کارنامه آزمون • '+name.replace(/[<>]/g,'')+'</h3><p>'+fa(correct)+' پاسخ درست از '+fa(examData.length)+' سؤال</p><p>'+verdict+'</p><p>نتیجه هر سؤال در کارت خودش نمایش داده شده است.</p></div>';
+  document.getElementById('examResultCard').innerHTML='<div class="resultbox"><strong>'+fa(score)+'٪</strong><h3>کارنامه آزمون • '+name.replace(/[<>]/g,'')+'</h3><p>'+fa(correct)+' پاسخ درست از ۱۰ سؤال</p><p>'+verdict+'</p><p>برای دیدن پاسخ‌ها می‌توانی به صفحه آزمون برگردی.</p></div>';
+  writeStore('academyResultShown','1');celebrateCorrect();setTimeout(()=>showPage('examResultPage'),650);
  }
 }
-function resetExam(){answeredTests=[];answeredChoices={};examHints=[];shuffleExamOrder();removeStore('academyAnsweredTests');removeStore('academyAnsweredChoices');removeStore('academyExamHints');document.getElementById('examResult').innerHTML='';renderExam();}
+function resetExam(){answeredTests=[];answeredChoices={};examHints=[];shuffleExamOrder();removeStore('academyAnsweredTests');removeStore('academyAnsweredChoices');removeStore('academyExamHints');removeStore('academyResultShown');document.getElementById('examResultCard').innerHTML='';renderExam();showPage('exam');}
 
 const snippets=[
 ['ساختار پایه HTML','html',`<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>صفحه تمرینی من</title>\n</head>\n<body>\n  <header><h1>سلام دنیا!</h1></header>\n  <main><p>این اولین صفحه وب من است.</p></main>\n  <footer>ساخته‌شده برای تمرین HTML</footer>\n</body>\n</html>`],
@@ -1364,10 +1375,10 @@ function importProfileFile(event){
    if(!Number.isFinite(d.points)||d.points<0||!Array.isArray(d.completed)||!Array.isArray(d.answeredTests)||!Array.isArray(d.ownedProfiles))throw new Error('اطلاعات پروفایل ناقص یا نامعتبر است.');
    if(!confirm('اطلاعات فعلی با پروفایل داخل فایل جایگزین شود؟'))return;
    totalPoints=Math.floor(d.points);completed=d.completed.filter(id=>trackedSections.some(x=>x[0]===id));testsTaken=Math.max(0,Math.floor(Number(d.testsTaken)||0));
-   answeredTests=d.answeredTests.filter(i=>Number.isInteger(i)&&i>=0&&i<examData.length);
+   if(Array.isArray(d.examOrder)&&d.examOrder.length===10&&new Set(d.examOrder).size===10&&d.examOrder.every(i=>Number.isInteger(i)&&i>=0&&i<examData.length))examOrder=d.examOrder;
+   answeredTests=d.answeredTests.filter(i=>Number.isInteger(i)&&examOrder.includes(i));
    answeredChoices=(d.answeredChoices&&typeof d.answeredChoices==='object')?d.answeredChoices:{};
-   examHints=Array.isArray(d.examHints)?d.examHints.filter(i=>Number.isInteger(i)&&i>=0&&i<examData.length):[];
-   if(Array.isArray(d.examOrder)&&d.examOrder.length===examData.length&&new Set(d.examOrder).size===examData.length&&d.examOrder.every(i=>Number.isInteger(i)&&i>=0&&i<examData.length))examOrder=d.examOrder;
+   examHints=Array.isArray(d.examHints)?d.examHints.filter(i=>Number.isInteger(i)&&examOrder.includes(i)):[];
    ownedProfiles=[...new Set(['classic',...d.ownedProfiles.filter(id=>profileCatalog.some(p=>p.id===id))])];
    activeProfile=ownedProfiles.includes(d.activeProfile)?d.activeProfile:'classic';profileName=String(d.profileName||'پروفایل من').slice(0,24);
    persist();saveProfileState();writeStore('academyAnsweredTests',JSON.stringify(answeredTests));writeStore('academyAnsweredChoices',JSON.stringify(answeredChoices));writeStore('academyExamHints',JSON.stringify(examHints));writeStore('academyExamOrder',JSON.stringify(examOrder));
