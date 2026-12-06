@@ -164,6 +164,91 @@ th{background:#edf4ee;color:#214b38}
 .error-empty,.muted{color:var(--muted);font-size:13px}
 @media(max-width:700px){.editor-grid{grid-template-columns:1fr}}
 
+
+/* Theme and color customization */
+:root{--green:#245c46;--green2:#34785c;--paper:#f6f8f5;--white:#fff;--ink:#1f2b24;--line:#dce5dd;--soft:#edf3ee;--muted:#66746b;--theme-bg:var(--paper);--theme-surface:var(--white)}
+body{background:var(--theme-bg);color:var(--ink)}
+.theme-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.theme-panel{display:none;position:absolute;left:18px;top:calc(100% + 8px);z-index:80;width:min(340px,calc(100vw - 28px));padding:15px;background:var(--theme-surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 36px #0002}
+.theme-panel.open{display:block}
+.theme-panel h3{margin:0 0 10px;color:var(--green);font-size:15px}
+.theme-modes{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.theme-modes button{flex:1;min-width:82px}
+.color-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12px}
+.color-row input[type=color]{width:43px;height:32px;padding:2px;border:1px solid var(--line);border-radius:7px;background:transparent;cursor:pointer}
+body[data-theme="dark"]{--theme-bg:#111b16;--theme-surface:#1b2a21;--ink:#e7f0e9;--muted:#a9b8ad;--line:#34483a;--soft:#26392d;color:var(--ink)}
+body[data-theme="dark"] .top{background:rgba(25,40,31,.96)}
+body[data-theme="dark"] .hero{background:linear-gradient(115deg,#20392b,#1a2a20);border-color:#3a5543}
+body[data-theme="dark"] .hero h1,body[data-theme="dark"] .page h2{color:#c6e4ce}
+body[data-theme="dark"] .hero p,body[data-theme="dark"] .lead{color:#c1cec4}
+body[data-theme="dark"] .metric,body[data-theme="dark"] .progress-card,body[data-theme="dark"] .side,body[data-theme="dark"] .page,body[data-theme="dark"] .theme-panel{background:var(--theme-surface);color:var(--ink)}
+body[data-theme="dark"] .navitem{color:#d0ddd3}
+body[data-theme="dark"] .navitem:hover,body[data-theme="dark"] .navitem.active,body[data-theme="dark"] .answer,body[data-theme="dark"] .exercise,body[data-theme="dark"] .tile,body[data-theme="dark"] .code-card,body[data-theme="dark"] .error-notes{background:#26392d;color:#e7f0e9}
+body[data-theme="dark"] .navitem.active{color:#d4f0dc}
+body[data-theme="dark"] .navitem .num{background:#344a3a;color:#e7f0e9}
+body[data-theme="dark"] .chip{background:#26392d;color:#dce9df;border-color:var(--line)}
+body[data-theme="dark"] .sample,body[data-theme="dark"] .progress-item,body[data-theme="dark"] .flashcard{background:#223329;color:#e7f0e9}
+body[data-theme="dark"] .sample h1,body[data-theme="dark"] .sample h2,body[data-theme="dark"] .sample h3{color:#d6eadb}
+body[data-theme="dark"] td,body[data-theme="dark"] th{border-color:var(--line)}
+body[data-theme="dark"] th{background:#2b4032;color:#d8eadc}
+body[data-theme="dark"] code{background:#2c4234;color:#d7ebdc}
+body[data-theme="dark"] .btn.light{background:#26392d;color:#e5f1e8}
+body[data-theme="dark"] .btn.subtle{background:#2b4032;color:#e5f1e8}
+body[data-theme="dark"] .error-note{background:#2b332b;color:#f0e8d8;border-color:#66563c}
+body[data-theme="dark"] .error-note [contenteditable="true"]{background:#1b2a21;color:#e7f0e9}
+body[data-theme="dark"] .lab-status{background:#26392d;color:#d7e5da}
+body[data-theme="dark"] .resultbox,body[data-theme="dark"] .note,body[data-theme="dark"] .success{background:#263d2e;color:#e1f0e4}
+body[data-theme="dark"] .warn{background:#403725;color:#f1dfb8}
+body[data-theme="dark"] .answer.selected,body[data-theme="dark"] .answer.right{background:#294a35}
+body[data-theme="dark"] .answer.wrong{background:#4a2d2d}
+@media(max-width:600px){.theme-panel{left:10px;top:calc(100% + 5px)}}
+
+
+/* ساده‌سازی ظاهر و مسیر استفاده */
+:root{--shadow:none}
+body{line-height:1.85;background:#f7f9f7}
+.top{backdrop-filter:none}
+.topin{padding:9px 16px}
+.brand{font-size:16px}
+.shell{max-width:1120px;margin:16px auto;padding:0 14px}
+.hero{padding:22px 24px;border-radius:12px;animation:none}
+.hero:after{display:none}
+.hero h1{font-size:clamp(24px,3vw,34px)}
+.dashboard{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.metric{padding:9px 12px;border-radius:9px;animation:none}
+.metric strong{font-size:19px}
+.progress-card{padding:11px 14px;margin-bottom:14px}
+.layout{display:flex;flex-direction:column;gap:12px}
+.side{position:static;width:100%;max-height:none;overflow:visible;padding:10px;border-radius:10px}
+.side h3{margin:0 7px 7px}
+.side nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:4px}
+.navlabel{display:none}
+.navitem{margin:0;padding:7px 8px;border:1px solid #e6ece7;background:#fbfdfb}
+.navitem:hover{transform:none}
+.navitem .num{width:21px;height:21px}
+.content{width:100%}
+.page{padding:21px 23px;margin-bottom:12px;border-radius:11px;box-shadow:none;animation:none}
+.page h2{font-size:22px;margin-bottom:8px}
+.page h3{font-size:16px;margin:17px 0 6px}
+.note,.warn,.success{padding:10px 12px;margin:10px 0}
+.grid2{gap:9px}
+.tile,.exercise,.quizq{border-radius:9px;padding:12px}
+pre{padding:12px;border-radius:8px;font-size:12px}
+.btn{padding:8px 12px;border-radius:8px}
+@media(max-width:700px){
+ .topin{align-items:flex-start;flex-direction:column}
+ .topright{width:100%}
+ .shell{margin:10px auto;padding:0 10px}
+ .hero{padding:17px}
+ .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .side nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page{padding:16px}
+ .grid2{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -171,7 +256,21 @@ th{background:#edf4ee;color:#214b38}
  <div class="topin">
   <div class="brand">آکادمی طراحی وب <small>پروژه آموزشی سامیار برنایی</small></div>
   <div class="topright">
-   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" onclick="resetForNextPerson()">آماده‌سازی برای نفر بعد</button></div>
+   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button></div>
+   <div class="theme-tools"><button class="btn subtle" type="button" onclick="toggleThemePanel()" aria-expanded="false" id="themePanelToggle">🎨 ظاهر سایت</button></div>
+   <section class="theme-panel" id="themePanel" aria-label="تنظیمات ظاهر سایت">
+    <h3>تنظیمات ظاهر و رنگ‌ها</h3>
+    <div class="theme-modes">
+     <button class="btn light" type="button" onclick="setTheme('light')">☀ روشن</button>
+     <button class="btn light" type="button" onclick="setTheme('dark')">🌙 شب</button>
+     <button class="btn subtle" type="button" onclick="resetTheme()">سبز اصلی</button>
+    </div>
+    <div class="color-row"><label for="themePrimary">رنگ اصلی سبز</label><input id="themePrimary" type="color" value="#245c46" oninput="updateThemeColor('green',this.value)"></div>
+    <div class="color-row"><label for="themeAccent">رنگ سبز دوم / دکمه‌ها</label><input id="themeAccent" type="color" value="#34785c" oninput="updateThemeColor('green2',this.value)"></div>
+    <div class="color-row"><label for="themeBackground">رنگ پس‌زمینه</label><input id="themeBackground" type="color" value="#f6f8f5" oninput="updateThemeColor('paper',this.value)"></div>
+    <div class="color-row"><label for="themeSurface">رنگ کارت‌ها و بخش‌ها</label><input id="themeSurface" type="color" value="#ffffff" oninput="updateThemeColor('white',this.value)"></div>
+    <button class="btn subtle" type="button" style="width:100%;margin-top:12px" onclick="resetTheme()">بازگردانی همه رنگ‌ها</button>
+   </section>
    <div class="pres-controls" id="presControls">
     <button class="btn light" onclick="nextPresentation(-1)">قبلی</button>
     <span class="pres-counter" id="presCounter">۱ / ۲۱</span>
@@ -243,7 +342,7 @@ th{background:#edf4ee;color:#214b38}
   <div class="tile"><b>تمرین و آزمون</b><p>دانسته‌هایت را با پرسش‌های کوتاه بسنج.</p></div>
   <div class="tile"><b>پروژه پایانی</b><p>یک صفحه معرفی ساده و ساختارمند بساز.</p></div>
  </div>
- <div class="note"><b>روش پیشنهادی:</b> از درس اول شروع کن، مثال‌ها را در آزمایشگاه اجرا کن و در پایان آزمون و ارائه را انجام بده. پس از پایان کار، از دکمه «آماده‌سازی برای نفر بعد» استفاده کن تا اطلاعات نفر قبلی پاک شود.</div>
+ <div class="note"><b>روش پیشنهادی:</b> از درس اول شروع کن، مثال‌ها را در آزمایشگاه اجرا کن و در پایان آزمون و ارائه را انجام بده.</div>
  <h3>نقشه مسیر یادگیری</h3>
  <ol><li>آشنایی با HTML و نحوه کار وب</li><li>شناخت ساختار، تگ‌ها و ویژگی‌ها</li><li>ساخت متن، لینک، تصویر، جدول و فرم</li><li>تمرین در محیط کدنویسی</li><li>ساخت پروژه نهایی و ارزیابی</li></ol>
  <button class="btn" onclick="showPage('intro')">شروع درس اول ←</button>
@@ -825,19 +924,6 @@ function updateTestProgress(){
 }
 function resetExam(){answeredTests=[];answeredChoices={};removeStore('academyAnsweredTests');removeStore('academyAnsweredChoices');document.getElementById('examResult').innerHTML='';renderExam();}
 
-function resetForNextPerson(){
- const ok=confirm('اطلاعات پیشرفت، امتیازها و پاسخ‌های آزمون این نفر پاک شود و سایت برای نفر بعد آماده شود؟');
- if(!ok)return;
- ['academyCompleted','academyPoints','academyTests','academyAnsweredTests','academyAnsweredChoices'].forEach(removeStore);
- completed=[];totalPoints=0;testsTaken=0;answeredTests=[];answeredChoices={};
- document.getElementById('studentName').value='';
- resetCode();resetExam();
- document.querySelectorAll('.hint.show').forEach(el=>el.classList.remove('show'));
- document.getElementById('errorNotesList').innerHTML='<p class="error-empty">هنوز گزارشی ساخته نشده است. روی «اجرای HTML + CSS» بزن.</p>';
- document.body.classList.remove('presentation');
- updateStats();showPage('home');
- alert('سایت برای نفر بعد آماده شد. نام سامیار برنایی به‌عنوان تهیه‌کننده حفظ شده است.');
-}
 const snippets=[
 ['ساختار پایه HTML','html',`<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>صفحه تمرینی من</title>\n</head>\n<body>\n  <header><h1>سلام دنیا!</h1></header>\n  <main><p>این اولین صفحه وب من است.</p></main>\n  <footer>ساخته‌شده برای تمرین HTML</footer>\n</body>\n</html>`],
 ['عنوان و پاراگراف','html',`<h1>عنوان اصلی</h1>\n<h2>عنوان فرعی</h2>\n<p>این یک پاراگراف نمونه است.</p>`],
@@ -953,6 +1039,40 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();nextPresentation(1);}
  if(e.key==='Escape')togglePresentation(false);
 });
+
+const defaultThemeColors={green:'#245c46',green2:'#34785c',paper:'#f6f8f5',white:'#ffffff'};
+function toggleThemePanel(){
+ const panel=document.getElementById('themePanel'),btn=document.getElementById('themePanelToggle');
+ const open=!panel.classList.contains('open');panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
+}
+function applyThemeColors(colors){
+ const root=document.documentElement;
+ Object.entries(defaultThemeColors).forEach(([key,fallback])=>root.style.setProperty('--'+key,colors[key]||fallback));
+ const ids={green:'themePrimary',green2:'themeAccent',paper:'themeBackground',white:'themeSurface'};
+ Object.entries(ids).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.value=colors[key]||defaultThemeColors[key];});
+}
+function setTheme(mode){
+ document.body.dataset.theme=mode==='dark'?'dark':'light';
+ writeStore('academyThemeMode',document.body.dataset.theme);
+}
+function updateThemeColor(key,value){
+ const colors=JSON.parse(readStore('academyThemeColors','{}'));
+ colors[key]=value;writeStore('academyThemeColors',JSON.stringify(colors));
+ document.documentElement.style.setProperty('--'+key,value);
+ if(key==='paper')document.documentElement.style.setProperty('--theme-bg',value);
+ if(key==='white')document.documentElement.style.setProperty('--theme-surface',value);
+}
+function resetTheme(){
+ applyThemeColors(defaultThemeColors);writeStore('academyThemeColors',JSON.stringify(defaultThemeColors));
+ document.body.dataset.theme='light';writeStore('academyThemeMode','light');
+}
+function initTheme(){
+ let colors={};try{colors=JSON.parse(readStore('academyThemeColors','{}'))||{};}catch(e){}
+ applyThemeColors({...defaultThemeColors,...colors});
+ const mode=readStore('academyThemeMode','light');document.body.dataset.theme=mode==='dark'?'dark':'light';
+}
+
+initTheme();
 renderExam();renderCodeLibrary();resetCode();updateStats();
 </script>
 </body>
