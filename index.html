@@ -478,6 +478,68 @@ body[data-theme="dark"] .hero-image-wrap img{border-color:#345842}
 }
 @media(prefers-reduced-motion:reduce){.page.active,.tile,.metric,.code-card,.profile-item{animation:none!important;transition:none!important}}
 
+
+/* Final visual polish: emerald + blue + black */
+:root{--green:#087443;--green2:#11945a;--blue:#2563eb;--ink:#14231b;--paper:#f5f8f6;--line:#d8e5dc}
+.btn:focus-visible,.navitem:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.btn:hover{filter:brightness(1.08);transform:translateY(-3px) scale(1.015);box-shadow:0 10px 24px #08744330}
+.navitem{transition:all .22s ease!important}
+.navitem:hover{transform:translateX(-4px) scale(1.01)!important;box-shadow:0 5px 14px #00000012}
+.page,.tile,.metric,.profile-card,.profile-item,.code-card,.exercise,.quizq{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease!important}
+.tile:hover,.metric:hover,.profile-card:hover,.profile-item:hover,.code-card:hover,.exercise:hover,.quizq:hover{transform:translateY(-4px);box-shadow:0 13px 28px #08744318;border-color:#7bbd96!important}
+.profile-float{position:fixed;right:18px;bottom:18px;z-index:1000;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:1px solid #cfe2d5;border-radius:999px;background:#fff;color:#14231b;box-shadow:0 8px 28px #0002;cursor:pointer;transition:.22s;font-family:inherit}
+.profile-float:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 14px 30px #0003;border-color:#11945a}
+.profile-float-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#087443,#2563eb);color:#fff;font-size:19px;font-weight:800;border:2px solid #fff;box-shadow:0 0 0 2px #11945a}
+.profile-float-name{font-weight:800;font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-float small{display:block;color:#64756b;font-size:10px}
+body[data-theme="dark"]{--green:#65d995;--green2:#35b96f;--blue:#60a5fa;--ink:#f3f6f4;--paper:#080a09;--line:#242a26;background:#080a09!important;color:#f3f6f4!important}
+body[data-theme="dark"] .side{background:#000!important;color:#f5f5f5!important;border-color:#242424!important;box-shadow:0 12px 32px #0008}
+body[data-theme="dark"] .side h3,body[data-theme="dark"] .navlabel{color:#f5f5f5!important;border-color:#282828!important}
+body[data-theme="dark"] .navitem{background:#050505!important;color:#eee!important;border-color:#171717!important}
+body[data-theme="dark"] .navitem:hover,body[data-theme="dark"] .navitem.active{background:#171717!important;color:#70e49b!important;border-color:#333!important}
+body[data-theme="dark"] .navitem .num{background:#222!important;color:#fff!important}
+body[data-theme="dark"] .navitem.active .num{background:#087443!important;color:#fff!important}
+body[data-theme="dark"] .top{background:rgba(0,0,0,.96)!important;border-color:#242424!important}
+body[data-theme="dark"] .profile-float{background:#050505;color:#f5f5f5;border-color:#333}
+body[data-theme="dark"] .profile-float small{color:#aab5ae}
+body[data-theme="dark"] .profile-float-avatar{border-color:#050505}
+@media(max-width:900px){.profile-float{right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.profile-float,.btn,.navitem,.tile,.metric,.profile-card,.profile-item{transition:none!important}}
+
+
+/* Desktop presentation mode: immersive morph transitions */
+body.presentation{background:#050807;overflow-x:hidden}
+.presentation .top{background:rgba(4,10,7,.94)!important;border-bottom:1px solid rgba(75,220,150,.22);color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.presentation .brand,.presentation .pres-counter{color:#7ff0b2}
+.presentation .shell{max-width: min(1500px,96vw);margin:clamp(16px,3vh,38px) auto;padding:0 2vw}
+.presentation .layout{display:block;perspective:1400px}
+.presentation .content{width:100%;max-width:1320px;margin:auto}
+.presentation .page{position:relative;min-height:min(78vh,900px);padding:clamp(38px,6vw,92px);border:1px solid rgba(92,220,151,.24);border-radius:28px;background:linear-gradient(145deg,#101a15 0%,#080d0a 70%,#102219 100%);color:#eefaf1;box-shadow:0 35px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;transform-origin:50% 50%;animation:morphEnter .78s cubic-bezier(.2,.8,.2,1) both}
+.presentation .page:before{content:"";position:absolute;inset:-40% auto auto -12%;width:48vw;height:48vw;max-width:650px;max-height:650px;border-radius:50%;background:radial-gradient(circle,rgba(33,190,108,.15),transparent 68%);pointer-events:none;animation:orbFloat 9s ease-in-out infinite alternate}
+.presentation .page:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.035) 50%,transparent 65%);transform:translateX(-120%);animation:shineSweep 1.25s .25s ease both;pointer-events:none}
+.presentation .page>*{position:relative;z-index:1}
+.presentation .page h2{font-size:clamp(38px,4.2vw,64px);line-height:1.55;color:#8cf0b7;text-shadow:0 8px 35px rgba(45,210,120,.14);margin-bottom:26px}
+.presentation .page h3{font-size:clamp(22px,2vw,30px);color:#70d99d}
+.presentation .page p,.presentation .page li{font-size:clamp(19px,1.65vw,25px);line-height:2.15;color:#e0eee4}
+.presentation .lead{color:#d1e8d8}
+.presentation .tile,.presentation .exercise,.presentation .flashcard,.presentation .quizq,.presentation .resultbox,.presentation .progress-item{background:rgba(255,255,255,.045);border-color:rgba(130,210,158,.2);color:#effaf2;border-radius:18px;transition:transform .35s,border-color .35s,background .35s}
+.presentation .tile:hover,.presentation .flashcard:hover{transform:translateY(-7px) scale(1.015);border-color:#5bd48b;background:rgba(64,190,112,.1)}
+.presentation .note,.presentation .success{background:rgba(45,160,91,.13);color:#dff8e7;border-color:#48c77d}
+.presentation .warn{background:rgba(190,145,55,.12);color:#fff0ce}
+.presentation pre{font-size:clamp(15px,1.3vw,19px);padding:24px;border:1px solid #28553b;border-radius:16px;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.presentation .btn{border-radius:13px;padding:10px 20px;box-shadow:0 8px 22px rgba(0,0,0,.2);transition:transform .25s,box-shadow .25s,filter .25s}
+.presentation .btn:hover{transform:translateY(-3px) scale(1.035);box-shadow:0 14px 30px rgba(24,190,100,.2);filter:brightness(1.12)}
+.presentation .pres-controls{gap:12px}
+.presentation .pres-counter{font-size:15px;min-width:100px}
+.presentation .topin{max-width:1500px;padding:14px 2vw}
+.presentation .footer{display:none}
+@keyframes morphEnter{0%{opacity:0;transform:perspective(1400px) rotateX(7deg) rotateY(-5deg) scale(.91) translateY(28px);filter:blur(9px);border-radius:48px}55%{opacity:1;filter:blur(0);border-radius:34px}100%{transform:perspective(1400px) rotateX(0) rotateY(0) scale(1) translateY(0);border-radius:28px}}
+@keyframes orbFloat{from{transform:translate3d(-4%,0,0) scale(.9)}to{transform:translate3d(15%,12%,0) scale(1.12)}}
+@keyframes shineSweep{to{transform:translateX(120%)}}
+@media(min-width:1000px){.presentation .page{display:none}.presentation .page.active{display:block}.presentation .page.active .grid2{gap:18px}.presentation .page.active .tile{padding:22px}}
+@media(max-width:900px){.presentation .page{min-height:70vh;padding:28px 22px}.presentation .page h2{font-size:32px}.presentation .page p,.presentation .page li{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.presentation .page,.presentation .page:before,.presentation .page:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -494,7 +556,7 @@ body[data-theme="dark"] .hero-image-wrap img{border-color:#345842}
     <button class="btn light" onclick="nextPresentation(-1)">قبلی</button>
     <span class="pres-counter" id="presCounter">۱ / ۲۱</span>
     <button class="btn" onclick="nextPresentation(1)">بعدی</button>
-    <button class="btn subtle" onclick="togglePresentation(false)">خروج از ارائه</button>
+    <button class="btn subtle" onclick="togglePresentation(false)">خروج از ارائه</button><button class="btn light" type="button" onclick="togglePresentationFullscreen()">⛶ تمام‌صفحه</button>
    </div>
   </div>
  </div>
@@ -852,7 +914,7 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
 </section>
 
 <section class="page" id="exam">
- <h2>۱۵. آزمون پایانی • ۱۰ سؤال تصادفی از بانک ۸۰ سؤالی</h2>
+ <h2>۱۵. آزمون پایانی</h2>
  <p class="lead">آزمون پایانی آموزش کدنویسی؛ پاسخ‌ها را با دقت انتخاب کن. پس از هر پاسخ بازخورد می‌بینی و در پایان نمره و جمع‌بندی نمایش داده می‌شود.</p>
  <div class="exercise"><label class="editor-label" for="studentName">نام شرکت‌کننده</label><input id="studentName" class="code-search" placeholder="نام دانش‌آموز را وارد کن" autocomplete="off"><p class="muted">این نام فقط برای نمایش نتیجه همین نوبت استفاده می‌شود.</p></div>
  <div class="exercise points-shop" style="margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)">
@@ -958,6 +1020,7 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
 </div>
 </div>
 <footer class="footer">آموزش کدنویسی • یادگیری تعاملی HTML و CSS</footer>
+<button class="profile-float" type="button" onclick="showPage('profile')" aria-label="باز کردن پروفایل"><span class="profile-float-avatar" id="floatingProfileAvatar">W</span><span><span class="profile-float-name" id="floatingProfileName">پروفایل من</span><small>پروفایل من</small></span></button>
 
 <script>
 const pageIds=['home','intro','web','structure','tags','text','media','lists','tables','forms','semantic','cssBasics','attributes','practice','lab','exam','profile','codes','project','glossary','summary','progressReport','examResultPage'];
@@ -1396,12 +1459,18 @@ function nextPresentation(step){
 function togglePresentation(force){
  const enable=typeof force==='boolean'?force:!document.body.classList.contains('presentation');
  document.body.classList.toggle('presentation',enable);
- if(enable)updatePresentationCounter();
+ if(enable){updatePresentationCounter();document.body.classList.add('presentation-entered');}
+ else {document.body.classList.remove('presentation-entered');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}
+}
+function togglePresentationFullscreen(){
+ if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{});}
+ else{document.exitFullscreen?.().catch(()=>{});}
 }
 document.addEventListener('keydown',e=>{
  if(!document.body.classList.contains('presentation'))return;
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();nextPresentation(1);}
- if(e.key==='Escape')togglePresentation(false);
+ if(['ArrowRight','ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();nextPresentation(1);}
+ if(e.key==='PageUp'){e.preventDefault();nextPresentation(-1);}
+ if(e.key==='Escape'&&!document.fullscreenElement)togglePresentation(false);
 });
 
 const defaultThemeColors={green:'#087443',green2:'#11945a',paper:'#f5f8f6',white:'#ffffff'};
@@ -1456,6 +1525,8 @@ function renderProfilePreview(){
  const preview=document.getElementById('profilePreview');if(!preview)return;
  preview.style.background=item.bg;document.getElementById('profileAvatar').textContent=item.avatar;document.getElementById('profileAvatar').style.borderColor=item.accent;
  document.getElementById('profilePreviewName').textContent=profileName;document.getElementById('profilePreviewStyle').textContent='ظاهر '+item.name;
+ const floatName=document.getElementById('floatingProfileName');if(floatName)floatName.textContent=profileName;
+ const floatAvatar=document.getElementById('floatingProfileAvatar');if(floatAvatar){floatAvatar.textContent=item.avatar;floatAvatar.style.background=item.bg;}
  document.getElementById('profileWallet').textContent=fa(totalPoints);
 }
 function renderProfileShop(){
