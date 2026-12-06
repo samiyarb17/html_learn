@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آکادمی طراحی وب | پروژه سامیار برنایی</title>
+<title>وب‌کلاس | آموزش تعاملی طراحی وب</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{
@@ -333,14 +333,90 @@ body[data-theme="dark"] .preview{background:#fff}
 @keyframes cardArrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.hero,.page.active,.metric{animation:none!important}.btn,.tile,.metric{transition:none!important}}
 
+
+/* وب‌کلاس: پوسته یکپارچه مشکی و حالت شب پایدار */
+:root{
+ --paper:#08090c;--white:#111318;--ink:#f2f3f5;--muted:#a4a8b2;
+ --line:#292d36;--soft:#191c23;--green:#f0f1f4;--green2:#c5c8d0;
+ --green3:#222630;--dark:#050609;--shadow:0 12px 34px rgba(0,0,0,.28);
+ color-scheme:dark;
+}
+html,body{background:#08090c!important;color:#f2f3f5!important}
+body{min-height:100vh}
+.top{background:rgba(10,11,15,.94)!important;border-color:#292d36!important;backdrop-filter:blur(16px)!important}
+.brand,.side h3,.page h2,.page h3,.tile b,.flashcard b,.metric strong,.pres-counter{color:#f3f4f6!important}
+.brand small,.hero p,.lead,.metric small,.footer,.muted,.feedback{color:#a4a8b2!important}
+.hero{background:linear-gradient(130deg,#171a21,#0e1015 75%)!important;border:1px solid #30343e!important}
+.hero h1{color:#fff!important}
+.eyebrow{color:#c4c7d0!important}
+.chip,.metric,.progress-card,.side,.page,.tile,.exercise,.quizq,.flashcard,.sample,.progress-item,.theme-panel,.code-card,.error-notes{
+ background:#111318!important;color:#f0f1f4!important;border-color:#292d36!important
+}
+.navitem{color:#d0d2d8!important;border-color:#292d36!important;background:#111318!important}
+.navitem:hover,.navitem.active{background:#242832!important;color:#fff!important}
+.navitem .num{background:#292d36!important;color:#fff!important}
+.navlabel{color:#9297a3!important;border-color:#292d36!important}
+.note,.success,.resultbox{background:#191f1b!important;color:#e8f4eb!important;border-color:#4b6a55!important}
+.warn{background:#252016!important;color:#f5e8c9!important;border-color:#8a7040!important}
+.answer{background:#191c23!important;color:#f0f1f4!important;border-color:#30343e!important}
+.answer:hover,.answer.selected{background:#252a35!important;border-color:#aeb4c2!important}
+.answer.right,.quizq.correct{background:#17251c!important;border-color:#52765d!important}
+.answer.wrong,.quizq.incorrect{background:#29191d!important;border-color:#80515a!important}
+.test-feedback.good{background:#17251c!important;color:#d9f3df!important}
+.test-feedback.bad{background:#29191d!important;color:#f5dce0!important}
+.resultbox strong{color:#fff!important}
+pre,.editor{background:#050609!important;color:#e8eaf0!important;border-color:#30343e!important}
+code{background:#242832!important;color:#f0f1f4!important}
+th{background:#242832!important;color:#f3f4f6!important}
+td,th{border-color:#30343e!important}
+.sample h1,.sample h2,.sample h3{color:#f0f1f4!important}
+.preview{background:#fff!important}
+input:not([type=color]),textarea,select,.code-search{
+ background:#0b0d12!important;color:#f2f3f5!important;border:1px solid #343946!important
+}
+input::placeholder,textarea::placeholder{color:#858b98!important}
+.btn,.btn.light,.btn.subtle,.day-mode,.night-mode{
+ background:#20242d!important;color:#f4f5f7!important;border:1px solid #414754!important
+}
+.btn:hover,.btn.light:hover,.btn.subtle:hover{background:#303642!important}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#aeb7ca!important}
+.track,.test-progress{background:#292d36!important}
+.track span,.test-progress span{background:#c5c8d0!important}
+.progress-item.done{background:#17251c!important;border-color:#52765d!important}
+.error-note{background:#201c18!important;color:#f1e8dc!important;border-color:#57483a!important}
+.error-note [contenteditable=true]{background:#101216!important;color:#f2f3f5!important}
+.lab-status{background:#20242d!important;color:#e0e3e9!important}
+.lab-status.ok{background:#17251c!important;color:#d9f3df!important}
+.lab-status.error{background:#29191d!important;color:#f5dce0!important}
+.theme-panel h3{color:#f2f3f5!important}
+.color-row{border-color:#30343e!important}
+.presentation .page{background:#111318!important;box-shadow:0 20px 60px #0009!important}
+*{scrollbar-color:#454b58 #0b0d12}
+.btn,.navitem,.tile,.metric,.code-card,.answer,.page,.exercise{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease!important}
+.btn:hover,.navitem:hover,.tile:hover,.metric:hover,.code-card:hover,.exercise:hover{transform:translateY(-3px)!important;box-shadow:0 12px 28px #0006!important}
+.page.active{animation:pageArrive .35s ease both!important}
+@media(max-width:700px){.topright{gap:6px}.theme-tools{width:100%}.theme-tools .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.profile-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--panel);margin:14px 0}
+.profile-preview{display:flex;align-items:center;gap:14px;padding:16px;border-radius:13px;background:linear-gradient(120deg,#202020,#454545);color:#fff;margin:12px 0}
+.profile-avatar{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:800;border:3px solid #fff8;box-shadow:0 4px 18px #0005;flex:none}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.profile-item{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--panel);transition:.2s}
+.profile-item:hover{transform:translateY(-3px);border-color:var(--accent)}
+.profile-item .swatch{height:48px;border-radius:9px;margin-bottom:9px}
+.profile-item button{width:100%;margin-top:8px}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="topin">
-  <div class="brand">آکادمی طراحی وب <small>پروژه آموزشی سامیار برنایی</small></div>
+  <div class="brand">وب‌کلاس <small>یادگیری تعاملی طراحی وب</small></div>
   <div class="topright">
-   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button></div>
+   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" type="button" onclick="resetSiteAndReload()">↻ ریست سایت</button></div>
    <div class="theme-tools">
     <button class="btn day-mode" type="button" onclick="setTheme('light')">☀ Day Mode</button>
     <button class="btn night-mode" type="button" onclick="setTheme('dark')">🌙 Night Mode</button>
@@ -371,8 +447,7 @@ body[data-theme="dark"] .preview{background:#fff}
 
 <div class="shell">
 <section class="hero">
- <div class="eyebrow">پروژه و ارائه کلاسی سامیار برنایی • کار و فناوری</div>
-  <div class="chip" style="display:inline-block;margin-top:8px">تهیه و ارائه: سامیار برنایی</div>
+ <div class="eyebrow">مسیر یادگیری تعاملی</div>
  <h1>HTML؛ زبان ساختار صفحات وب</h1>
  <p>یک دوره آموزشی گام‌به‌گام برای شناخت HTML، یادگیری عناصر اصلی و ساخت اولین صفحه وب. درس بخوان، مثال‌ها را بررسی کن، کد بنویس و دانسته‌هایت را با آزمون بسنج.</p>
  <div class="herofoot"><span class="chip">سطح مقدماتی</span><span class="chip">درس + آزمایش + آزمون</span><span class="chip">مناسب ارائه کلاسی</span></div>
@@ -412,6 +487,7 @@ body[data-theme="dark"] .preview{background:#fff}
  <button class="navitem" data-page="practice" onclick="showPage('practice')"><span class="num">۱۳</span>تمرین‌های عملی</button>
  <button class="navitem" data-page="lab" onclick="showPage('lab')"><span class="num">۱۴</span>آزمایشگاه کدنویسی</button>
  <button class="navitem" data-page="exam" onclick="showPage('exam')"><span class="num">۱۵</span>آزمون پایانی</button>
+ <button class="navitem" data-page="profile" onclick="showPage('profile')"><span class="num">👤</span>پروفایل و فروشگاه</button>
  <button class="navitem" data-page="codes" onclick="showPage('codes')"><span class="num">۱۶</span>کتابخانه ۵۳ کد آماده</button>
  <button class="navitem" data-page="project" onclick="showPage('project')"><span class="num">۱۷</span>پروژه پایانی</button>
  <button class="navitem" data-page="glossary" onclick="showPage('glossary')"><span class="num">≡</span>واژه‌نامه</button>
@@ -423,7 +499,7 @@ body[data-theme="dark"] .preview{background:#fff}
 <section class="page active" id="home">
  <div class="eyebrow">به دوره خوش آمدی</div>
  <h2>از اینجا یادگیری را شروع کن</h2>
- <p class="lead">این آکادمی آموزشی به کوشش سامیار برنایی برای آموزش مرحله‌ای HTML و CSS آماده شده است. هر بخش با مثال کاربردی، تمرین و فعالیت عملی همراه است.</p>
+ <p class="lead">این محیط آموزشی برای یادگیری مرحله‌ای HTML و CSS آماده شده است. هر بخش با مثال کاربردی، تمرین و فعالیت عملی همراه است.</p>
  <div class="grid2">
   <div class="tile"><b>مطالعه درس‌ها</b><p>مفاهیم را به ترتیب بخوان و مثال‌ها را بررسی کن.</p></div>
   <div class="tile"><b>آزمایش عملی</b><p>کدها را تغییر بده و نتیجه را در مرورگر ببین.</p></div>
@@ -696,10 +772,37 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
  <button class="btn" onclick="markDone('lab');showPage('exam')">رفتن به آزمون پایانی ←</button>
 </section>
 
+<section class="page" id="profile">
+ <h2>پروفایل من و فروشگاه 🎨</h2>
+ <p class="lead">برای خودت پروفایل بساز، با امتیازها ظاهرهای تازه بخر و فایل پروفایلت را ذخیره کن تا هر وقت برگشتی دوباره بارگذاری‌اش کنی.</p>
+ <div class="profile-card">
+  <label class="editor-label" for="profileName">نام پروفایل</label>
+  <input id="profileName" class="code-search" maxlength="24" placeholder="مثلاً دانش‌آموز وب‌کلاس" oninput="saveProfileName()">
+  <div class="profile-preview" id="profilePreview"><div class="profile-avatar" id="profileAvatar">W</div><div><strong id="profilePreviewName">پروفایل من</strong><div class="muted" style="color:#e8e8e8">پروفایل وب‌کلاس</div><small id="profilePreviewStyle">ظاهر پیش‌فرض</small></div></div>
+  <strong>🪙 موجودی: <span id="profileWallet">۰</span> امتیاز</strong>
+ </div>
+ <h3>فروشگاه ظاهر پروفایل</h3>
+ <p class="muted">ظاهرها را یک‌بار می‌خری و بعداً هرکدام را خواستی فعال می‌کنی.</p>
+ <div class="profile-grid" id="profileShop"></div>
+ <h3>ذخیره و بارگذاری پروفایل</h3>
+ <p>با ذخیره‌کردن، امتیازها، پیشرفت درس‌ها، پاسخ‌های آزمون و ظاهرهای خریداری‌شده داخل یک فایل قرار می‌گیرند. فایل را نگه دار و هر زمان خواستی دوباره بارگذاری کن.</p>
+ <div class="profile-actions">
+  <button class="btn" type="button" onclick="exportProfile()">⬇ ذخیره فایل پروفایل</button>
+  <button class="btn light" type="button" onclick="document.getElementById('profileImportFile').click()">⬆ بارگذاری پروفایل</button>
+  <input id="profileImportFile" type="file" accept=".json,application/json" hidden onchange="importProfileFile(event)">
+ </div>
+ <div class="note">نکته: اطلاعات در همین مرورگر هم خودکار ذخیره می‌شوند؛ برای انتقال به دستگاه یا مرورگر دیگر، فایل پروفایل را ذخیره و آنجا بارگذاری کن. این فایل محلی است و حساب آنلاین یا همگام‌سازی خودکار بین دستگاه‌ها نیست.</div>
+ <div id="profileMessage" class="feedback" aria-live="polite"></div>
+</section>
+
 <section class="page" id="exam">
  <h2>۱۵. آزمون پایانی و ارزیابی ارائه</h2>
- <p class="lead">آزمون پایانی آکادمی سامیار برنایی؛ پاسخ‌ها را با دقت انتخاب کن. پس از هر پاسخ بازخورد می‌بینی و در پایان نمره و جمع‌بندی نمایش داده می‌شود.</p>
+ <p class="lead">آزمون پایانی وب‌کلاس؛ پاسخ‌ها را با دقت انتخاب کن. پس از هر پاسخ بازخورد می‌بینی و در پایان نمره و جمع‌بندی نمایش داده می‌شود.</p>
  <div class="exercise"><label class="editor-label" for="studentName">نام شرکت‌کننده</label><input id="studentName" class="code-search" placeholder="نام دانش‌آموز را وارد کن" autocomplete="off"><p class="muted">این نام فقط برای نمایش نتیجه همین نوبت استفاده می‌شود.</p></div>
+ <div class="exercise points-shop" style="margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>🪙 کیف پول امتیازها</strong><p class="muted" style="margin:5px 0 0">با امتیازها می‌توانی از راهنمای آزمون استفاده کنی.</p></div><strong style="font-size:22px;color:var(--accent)"><span id="examWallet">۰</span> امتیاز</strong></div>
+  <div class="muted" style="margin-top:8px">فروشگاه: حذف دو گزینه اشتباه در هر سؤال — ۱۰ امتیاز</div>
+ </div>
  <div class="test-progress"><span id="testProgressBar"></span></div>
  <div id="testProgressText" class="feedback">هنوز سؤالی پاسخ داده نشده است.</div>
  <div id="examQuestions"></div>
@@ -791,10 +894,10 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
 </main>
 </div>
 </div>
-<footer class="footer">آکادمی طراحی وب • پروژه آموزشی و ارائه کلاسی • تهیه‌کننده: سامیار برنایی</footer>
+<footer class="footer">وب‌کلاس • آموزش تعاملی طراحی وب</footer>
 
 <script>
-const pageIds=['home','intro','web','structure','tags','text','media','lists','tables','forms','semantic','cssBasics','attributes','practice','lab','exam','codes','project','glossary','summary','progressReport'];
+const pageIds=['home','intro','web','structure','tags','text','media','lists','tables','forms','semantic','cssBasics','attributes','practice','lab','exam','profile','codes','project','glossary','summary','progressReport'];
 function readStore(key,fallback){
  try { const value=localStorage.getItem(key); return value===null?fallback:value; }
  catch(error){ return fallback; }
@@ -804,6 +907,19 @@ function writeStore(key,value){
 }
 function removeStore(key){
  try { localStorage.removeItem(key); } catch(error) { /* ادامه برنامه بدون ذخیره‌سازی */ }
+}
+function resetSiteAndReload(){
+ if(!confirm('همه پیشرفت‌ها، امتیازها، پاسخ‌های آزمون و تنظیمات سایت پاک شوند و صفحه دوباره بارگذاری شود؟')) return;
+ try {
+  const keys=[];
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+   if(key && key.startsWith('academy')) keys.push(key);
+  }
+  keys.forEach(key=>localStorage.removeItem(key));
+ } catch(error) { /* اگر ذخیره‌سازی در دسترس نبود، صفحه باز هم بارگذاری می‌شود. */ }
+ try { sessionStorage.clear(); } catch(error) { /* ادامه بدون پاک‌سازی نشست */ }
+ window.location.reload();
 }
 let completed=(()=>{try{return JSON.parse(readStore('academyCompleted','[]'))||[]}catch(e){return []}})();
 let totalPoints=Number(readStore('academyPoints','0'))||0;
@@ -824,6 +940,7 @@ const trackedSections=[
 function updateStats(){
  document.getElementById('doneCount').textContent=fa(completed.length);
  document.getElementById('points').textContent=fa(totalPoints);
+ const profileWalletEl=document.getElementById('profileWallet');if(profileWalletEl)profileWalletEl.textContent=fa(totalPoints);
  document.getElementById('testCount').textContent=fa(answeredTests.length);
  document.getElementById('status').textContent=completed.length>=15?'دوره تکمیل شد':completed.length>=7?'پیشرفت خوب':'در حال یادگیری';
  const pct=Math.min(100,Math.round(completed.length/trackedSections.length*100));
@@ -954,49 +1071,78 @@ const examData=[
  {q:'کدام ویژگی CSS فاصله داخلی کادر را تعیین می‌کند؟',a:['margin','padding','border'],c:1,e:'padding فاصله محتوا تا مرز داخلی کادر است.'},
  {q:'کدام عنصر معنایی معمولاً برای سربرگ استفاده می‌شود؟',a:['header','footer','aside'],c:0,e:'header برای سربرگ صفحه یا یک بخش کاربرد دارد.'},
  {q:'برای ساخت چیدمان چندستونه منعطف در CSS کدام گزینه مناسب است؟',a:['Grid','alt','href'],c:0,e:'CSS Grid برای ساخت چیدمان شبکه‌ای به‌کار می‌رود.'},
- {q:'Media Query چه کاربردی دارد؟',a:['ذخیره اطلاعات فرم','تغییر سبک صفحه بر اساس اندازه یا ویژگی نمایشگر','ساخت پیوند'],c:1,e:'Media Query کمک می‌کند طراحی در اندازه‌های مختلف صفحه مناسب شود.'}
+ {q:'Media Query چه کاربردی دارد؟',a:['ذخیره اطلاعات فرم','تغییر سبک صفحه بر اساس اندازه یا ویژگی نمایشگر','ساخت پیوند'],c:1,e:'Media Query کمک می‌کند طراحی در اندازه‌های مختلف صفحه مناسب شود.'},
+ {q:'کدام تگ برای درج تصویر استفاده می‌شود؟',a:['image','img','picture-text'],c:1,e:'عنصر img تصویر را نمایش می‌دهد.'},
+ {q:'ویژگی href در کدام عنصر رایج است؟',a:['a','p','h1'],c:0,e:'href مقصد یک پیوند را مشخص می‌کند.'},
+ {q:'کدام تگ برای پاراگراف است؟',a:['p','br','hr'],c:0,e:'برای متن پاراگرافی از p استفاده می‌شود.'},
+ {q:'کدام بخش اطلاعات تنظیماتی سند را نگه می‌دارد؟',a:['body','head','footer'],c:1,e:'بخش head اطلاعات و تنظیمات سند را نگه می‌دارد.'},
+ {q:'برای انتخاب عنصر با کلاس در CSS از چه علامتی استفاده می‌شود؟',a:['#','.','@'],c:1,e:'نقطه برای انتخابگر کلاس استفاده می‌شود.'},
+ {q:'برای انتخاب عنصر با شناسه در CSS از چه علامتی استفاده می‌شود؟',a:['.','#','&'],c:1,e:'علامت # انتخابگر شناسه است.'},
+ {q:'کدام ویژگی CSS اندازه نوشته را تعیین می‌کند؟',a:['font-size','text-style','letter'],c:0,e:'font-size اندازه متن را تعیین می‌کند.'},
+ {q:'کدام ویژگی CSS فاصله بیرونی عنصر را تعیین می‌کند؟',a:['padding','margin','border'],c:1,e:'margin فاصله بیرونی عنصر است.'},
+ {q:'برای چیدن عناصر در یک محور با انعطاف‌پذیری از چه چیزی استفاده می‌شود؟',a:['Flexbox','alt','DOCTYPE'],c:0,e:'Flexbox برای چیدمان منعطف در یک محور مناسب است.'},
+ {q:'کدام تگ برای شکستن خط استفاده می‌شود؟',a:['br','tr','hr'],c:0,e:'br یک شکست خط ایجاد می‌کند.'},
+ {q:'کدام ویژگی تصویر را به فایل آن متصل می‌کند؟',a:['href','src','alt'],c:1,e:'src مسیر فایل تصویر را مشخص می‌کند.'},
+ {q:'کدام نوع input برای نشانی ایمیل مناسب است؟',a:['type="email"','type="color"','type="hidden"'],c:0,e:'نوع email برای دریافت نشانی ایمیل طراحی شده است.'},
+ {q:'کدام عنصر برای محتوای مستقل مانند مقاله مناسب است؟',a:['article','nav','br'],c:0,e:'article محتوای مستقل و قابل تفکیک را مشخص می‌کند.'},
+ {q:'در مدل جعبه‌ای CSS، کدام بخش بین محتوا و border قرار دارد؟',a:['margin','padding','outline'],c:1,e:'padding فاصله داخلی بین محتوا و border است.'}
 ];
+let examOrder=(()=>{try{const saved=JSON.parse(readStore('academyExamOrder','null'));if(Array.isArray(saved)&&saved.length===examData.length&&new Set(saved).size===examData.length&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<examData.length))return saved;}catch(e){}return [...examData.keys()];})();
+function shuffleExamOrder(){const a=[...examData.keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}examOrder=a;writeStore('academyExamOrder',JSON.stringify(examOrder));}
 let answeredTests=(()=>{try{return JSON.parse(readStore('academyAnsweredTests','[]'))||[]}catch(e){return []}})();
 let answeredChoices=(()=>{try{return JSON.parse(readStore('academyAnsweredChoices','{}'))||{}}catch(e){return {}}})();
+let examHints=(()=>{try{return JSON.parse(readStore('academyExamHints','[]'))||[]}catch(e){return []}})();
+const HINT_COST=10;
+function updateWallet(){const el=document.getElementById('examWallet');if(el)el.textContent=fa(totalPoints);const pw=document.getElementById('profileWallet');if(pw)pw.textContent=fa(totalPoints);}
 function renderExam(){
  const root=document.getElementById('examQuestions');root.innerHTML='';
- examData.forEach((q,i)=>{
+ examOrder.forEach((questionIndex,displayIndex)=>{
+  const q=examData[questionIndex],i=questionIndex;
   const box=document.createElement('div');box.className='quizq';box.id='examq'+i;
-  const title=document.createElement('strong');title.textContent='آزمونک '+fa(i+1)+' — '+q.q;box.appendChild(title);
+  const title=document.createElement('strong');title.textContent='آزمونک '+fa(displayIndex+1)+' — '+q.q;box.appendChild(title);
+  const hintBtn=document.createElement('button');hintBtn.type='button';hintBtn.className='btn subtle';hintBtn.style.margin='8px 0';hintBtn.textContent=examHints.includes(i)?'راهنما استفاده شد ✓':'💡 حذف دو گزینه اشتباه (۱۰ امتیاز)';hintBtn.disabled=answeredTests.includes(i)||examHints.includes(i)||totalPoints<HINT_COST;hintBtn.addEventListener('click',()=>buyExamHint(i));box.appendChild(hintBtn);
   q.a.forEach((ans,j)=>{
    const label=document.createElement('label');label.className='answer';
    const radio=document.createElement('input');radio.type='radio';radio.name='exam'+i;radio.value=j;
    radio.addEventListener('change',()=>checkSingleTest(i,Number(radio.value)));
    label.appendChild(radio);label.append(' '+ans);box.appendChild(label);
+   if(examHints.includes(i)&&j!==q.c){const wrongIndexes=q.a.map((_,k)=>k).filter(k=>k!==q.c);if(wrongIndexes.slice(0,2).includes(j)){label.style.opacity='.35';label.style.textDecoration='line-through';radio.disabled=true;}}
   });
   const fb=document.createElement('div');fb.className='test-feedback';fb.id='examfb'+i;box.appendChild(fb);
   root.appendChild(box);
   if(answeredTests.includes(i)){
-   const choice=Number(answeredChoices[i]);
-   const radios=box.querySelectorAll('input[type="radio"]');
+   const choice=Number(answeredChoices[i]),radios=box.querySelectorAll('input[type="radio"]');
    if(Number.isInteger(choice)&&radios[choice]){
     radios[choice].checked=true;
-    const labels=[...box.querySelectorAll('.answer')];
-    labels[q.c].classList.add('right');
+    const labels=[...box.querySelectorAll('.answer')];labels[q.c].classList.add('right');
     if(choice===q.c){box.classList.add('correct');fb.className='test-feedback show good';fb.textContent='آفرین! پاسخ درست است. '+q.e;}
     else{box.classList.add('incorrect');labels[choice].classList.add('wrong');fb.className='test-feedback show bad';fb.textContent='این پاسخ درست نیست. پاسخ صحیح: '+q.a[q.c]+'. '+q.e;}
-   }else{
-    box.classList.add('answered');
-    box.querySelectorAll('input').forEach(r=>r.disabled=true);
-    fb.className='test-feedback show';fb.textContent='این سؤال قبلاً پاسخ داده شده است. برای پاسخ‌گویی دوباره، «شروع دوباره همه سؤال‌ها» را بزن.';
    }
-   box.querySelectorAll('input').forEach(r=>r.disabled=true);
+   box.querySelectorAll('input').forEach(r=>r.disabled=true);hintBtn.disabled=true;hintBtn.textContent=examHints.includes(i)?'راهنما استفاده شد ✓':'پاسخ ثبت شد';
   }
  });
- updateTestProgress();
+ updateTestProgress();updateWallet();
+}
+function buyExamHint(i){
+ if(answeredTests.includes(i)||examHints.includes(i))return;
+ if(totalPoints<HINT_COST){alert('امتیاز کافی نداری. با تکمیل درس‌ها و پاسخ درست امتیاز بگیر.');return;}
+ totalPoints-=HINT_COST;examHints.push(i);persist();writeStore('academyExamHints',JSON.stringify(examHints));updateStats();renderExam();
+}
+function celebrateCorrect(){
+ const layer=document.createElement('div');layer.className='celebration-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+ const balloons=['🎈','🎈','🎉','🎊','🎈','✨'];
+ for(let i=0;i<balloons.length;i++){const el=document.createElement('span');el.className='celebration-balloon';el.textContent=balloons[i];el.style.setProperty('--left',(5+Math.random()*90)+'%');el.style.setProperty('--duration',(3.1+Math.random()*1.7)+'s');el.style.animationDelay=(Math.random()*.45)+'s';layer.appendChild(el);}
+ const colors=['#ff5d8f','#ffd166','#06d6a0','#4cc9f0','#b388ff','#ff914d'];
+ for(let i=0;i<48;i++){const el=document.createElement('i');el.className='celebration-confetti';el.style.setProperty('--left',Math.random()*100+'%');el.style.setProperty('--duration',(1.7+Math.random()*1.8)+'s');el.style.setProperty('--rotation',Math.random()*360+'deg');el.style.setProperty('--confetti-color',colors[i%colors.length]);el.style.animationDelay=(Math.random()*.35)+'s';layer.appendChild(el);}
+ setTimeout(()=>layer.remove(),5600);
 }
 function checkSingleTest(i,choice){
  const q=examData[i],box=document.getElementById('examq'+i),fb=document.getElementById('examfb'+i);
  if(answeredTests.includes(i))return;
  const labels=[...box.querySelectorAll('.answer')];labels[q.c].classList.add('right');
- if(choice===q.c){box.classList.add('correct');fb.className='test-feedback show good';fb.textContent='آفرین! پاسخ درست است. '+q.e;totalPoints+=5;}
+ if(choice===q.c){box.classList.add('correct');fb.className='test-feedback show good';fb.textContent='آفرین! پاسخ درست است. '+q.e;totalPoints+=5;celebrateCorrect();}
  else{box.classList.add('incorrect');labels[choice].classList.add('wrong');fb.className='test-feedback show bad';fb.textContent='این پاسخ درست نیست. پاسخ صحیح: '+q.a[q.c]+'. '+q.e;}
- answeredTests.push(i);answeredChoices[i]=choice;testsTaken++;persist();writeStore('academyAnsweredTests',JSON.stringify(answeredTests));writeStore('academyAnsweredChoices',JSON.stringify(answeredChoices));updateStats();updateTestProgress();
+ answeredTests.push(i);answeredChoices[i]=choice;testsTaken++;persist();writeStore('academyAnsweredTests',JSON.stringify(answeredTests));writeStore('academyAnsweredChoices',JSON.stringify(answeredChoices));updateStats();updateTestProgress();updateWallet();
 }
 function updateTestProgress(){
  const count=answeredTests.length,pct=Math.round(count/examData.length*100);
@@ -1010,7 +1156,7 @@ function updateTestProgress(){
   document.getElementById('examResult').innerHTML='<div class="resultbox"><strong>'+fa(score)+'٪</strong><h3>کارنامه آزمون • '+name.replace(/[<>]/g,'')+'</h3><p>'+fa(correct)+' پاسخ درست از '+fa(examData.length)+' سؤال</p><p>'+verdict+'</p><p>نتیجه هر سؤال در کارت خودش نمایش داده شده است.</p></div>';
  }
 }
-function resetExam(){answeredTests=[];answeredChoices={};removeStore('academyAnsweredTests');removeStore('academyAnsweredChoices');document.getElementById('examResult').innerHTML='';renderExam();}
+function resetExam(){answeredTests=[];answeredChoices={};examHints=[];shuffleExamOrder();removeStore('academyAnsweredTests');removeStore('academyAnsweredChoices');removeStore('academyExamHints');document.getElementById('examResult').innerHTML='';renderExam();}
 
 const snippets=[
 ['ساختار پایه HTML','html',`<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>صفحه تمرینی من</title>\n</head>\n<body>\n  <header><h1>سلام دنیا!</h1></header>\n  <main><p>این اولین صفحه وب من است.</p></main>\n  <footer>ساخته‌شده برای تمرین HTML</footer>\n</body>\n</html>`],
@@ -1065,7 +1211,17 @@ const snippets=[
 ['نشانگر بارگذاری','combined',`<div class="loader"></div>\n<style>.loader{width:34px;height:34px;border:4px solid #dce5dd;border-top-color:#245c46;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>`],
 ['نوار پیشرفت','combined',`<div class="track"><span></span></div>\n<style>.track{height:10px;background:#e5eee7;border-radius:20px;overflow:hidden}.track span{display:block;width:70%;height:100%;background:#34785c;border-radius:20px}</style>`],
 ['آواتار دایره‌ای','combined',`<div class="avatar">ع</div>\n<style>.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#245c46;color:white;font-size:26px;font-weight:bold}</style>`],
-['گالری سه‌ستونه','combined',`<div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>\n<style>.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery div{padding:28px;background:#e8f1ea;text-align:center;border-radius:10px}</style>`]
+['گالری سه‌ستونه','combined',`<div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>\n<style>.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery div{padding:28px;background:#e8f1ea;text-align:center;border-radius:10px}
+/* جشن پاسخ درست: بادکنک و کاغذرنگی */
+.celebration-layer{position:fixed;inset:0;pointer-events:none;z-index:99999;overflow:hidden}
+.celebration-balloon{position:absolute;bottom:-100px;font-size:clamp(30px,5vw,58px);filter:drop-shadow(0 5px 8px #0005);animation:balloonRise var(--duration,3.8s) ease-in forwards;left:var(--left)}
+.celebration-confetti{position:absolute;top:-18px;left:var(--left);width:9px;height:14px;border-radius:2px;background:var(--confetti-color);animation:confettiFall var(--duration,2.4s) ease-in forwards;transform:rotate(var(--rotation))}
+@keyframes balloonRise{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:1}50%{transform:translateY(-55vh) rotate(9deg)}100%{transform:translateY(-115vh) rotate(-12deg);opacity:0}}
+@keyframes confettiFall{0%{transform:translateY(-5vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(760deg);opacity:0}}
+.quizq.correct{animation:correctPulse .65s ease, celebrationPop .45s ease}
+@keyframes celebrationPop{0%{transform:scale(1)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.celebration-balloon,.celebration-confetti{animation:none!important;display:none!important}}
+</style>`]
 ];
 function renderCodeLibrary(){
  const root=document.getElementById('codeLibrary');root.innerHTML='';
@@ -1152,16 +1308,77 @@ function updateThemeColor(key,value){
 }
 function resetTheme(){
  applyThemeColors(defaultThemeColors);writeStore('academyThemeColors',JSON.stringify(defaultThemeColors));
- document.body.dataset.theme='light';writeStore('academyThemeMode','light');
+ document.body.dataset.theme='dark';writeStore('academyThemeMode','dark');
 }
 function initTheme(){
  let colors={};try{colors=JSON.parse(readStore('academyThemeColors','{}'))||{};}catch(e){}
  applyThemeColors({...defaultThemeColors,...colors});
- const mode=readStore('academyThemeMode','light');document.body.dataset.theme=mode==='dark'?'dark':'light';
+ const mode=readStore('academyThemeMode','dark');document.body.dataset.theme=mode==='dark'?'dark':'light';
+}
+
+
+const profileCatalog=[
+ {id:'classic',name:'کلاسیک',price:0,avatar:'W',bg:'linear-gradient(120deg,#202020,#454545)',accent:'#b9d8c2'},
+ {id:'emerald',name:'زمردی',price:50,avatar:'✦',bg:'linear-gradient(120deg,#064e3b,#10b981)',accent:'#6ee7b7'},
+ {id:'sunset',name:'غروب',price:100,avatar:'☀',bg:'linear-gradient(120deg,#7c2d12,#f97316)',accent:'#fdba74'},
+ {id:'galaxy',name:'کهکشانی',price:150,avatar:'✧',bg:'linear-gradient(120deg,#312e81,#9333ea)',accent:'#c4b5fd'},
+ {id:'ice',name:'یخی',price:200,avatar:'❄',bg:'linear-gradient(120deg,#164e63,#0ea5e9)',accent:'#bae6fd'}
+];
+let ownedProfiles=(()=>{try{const v=JSON.parse(readStore('academyOwnedProfiles','["classic"]'));return Array.isArray(v)?[...new Set(['classic',...v.filter(x=>profileCatalog.some(p=>p.id===x))])]:['classic'];}catch(e){return ['classic'];}})();
+let activeProfile=readStore('academyActiveProfile','classic');
+if(!ownedProfiles.includes(activeProfile))activeProfile='classic';
+let profileName=readStore('academyProfileName','پروفایل من');
+function saveProfileState(){writeStore('academyOwnedProfiles',JSON.stringify(ownedProfiles));writeStore('academyActiveProfile',activeProfile);writeStore('academyProfileName',profileName);}
+function saveProfileName(){const input=document.getElementById('profileName');profileName=(input.value||'').trim().slice(0,24)||'پروفایل من';saveProfileState();renderProfilePreview();}
+function renderProfilePreview(){
+ const item=profileCatalog.find(p=>p.id===activeProfile)||profileCatalog[0];
+ const preview=document.getElementById('profilePreview');if(!preview)return;
+ preview.style.background=item.bg;document.getElementById('profileAvatar').textContent=item.avatar;document.getElementById('profileAvatar').style.borderColor=item.accent;
+ document.getElementById('profilePreviewName').textContent=profileName;document.getElementById('profilePreviewStyle').textContent='ظاهر '+item.name;
+ document.getElementById('profileWallet').textContent=fa(totalPoints);
+}
+function renderProfileShop(){
+ const root=document.getElementById('profileShop');if(!root)return;root.innerHTML='';
+ profileCatalog.forEach(item=>{
+  const owned=ownedProfiles.includes(item.id),active=activeProfile===item.id;
+  const card=document.createElement('div');card.className='profile-item';
+  card.innerHTML=`<div class="swatch" style="background:${item.bg}"></div><strong>${item.name}</strong><div class="muted">${item.price===0?'رایگان':fa(item.price)+' امتیاز'}</div><button class="btn ${owned?'light':'subtle'}" type="button">${active?'فعال است ✓':owned?'فعال‌سازی':'خرید ظاهر'}</button>`;
+  card.querySelector('button').addEventListener('click',()=>{
+   if(owned){activeProfile=item.id;saveProfileState();renderProfileShop();renderProfilePreview();return;}
+   if(totalPoints<item.price){profileMessage('امتیاز کافی نداری؛ با تکمیل درس‌ها و پاسخ درست امتیاز جمع کن.');return;}
+   if(!confirm('ظاهر «'+item.name+'» با '+item.price+' امتیاز خریداری شود؟'))return;
+   totalPoints-=item.price;ownedProfiles.push(item.id);activeProfile=item.id;persist();saveProfileState();updateStats();updateWallet();renderProfileShop();renderProfilePreview();profileMessage('ظاهر پروفایل با موفقیت خریداری شد! 🎉');
+  });root.appendChild(card);
+ });
+}
+function profileMessage(message){const el=document.getElementById('profileMessage');if(el)el.textContent=message;}
+function exportProfile(){
+ const data={format:'webclass-profile',version:1,exportedAt:new Date().toISOString(),profileName,points:totalPoints,completed,testsTaken,answeredTests,answeredChoices,examHints,examOrder,ownedProfiles,activeProfile};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='webclass-profile.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);profileMessage('فایل پروفایل ذخیره شد. آن را برای بارگذاری بعدی نگه دار.');
+}
+function importProfileFile(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);if(!d||d.format!=='webclass-profile'||d.version!==1)throw new Error('فرمت فایل معتبر نیست.');
+   if(!Number.isFinite(d.points)||d.points<0||!Array.isArray(d.completed)||!Array.isArray(d.answeredTests)||!Array.isArray(d.ownedProfiles))throw new Error('اطلاعات پروفایل ناقص یا نامعتبر است.');
+   if(!confirm('اطلاعات فعلی با پروفایل داخل فایل جایگزین شود؟'))return;
+   totalPoints=Math.floor(d.points);completed=d.completed.filter(id=>trackedSections.some(x=>x[0]===id));testsTaken=Math.max(0,Math.floor(Number(d.testsTaken)||0));
+   answeredTests=d.answeredTests.filter(i=>Number.isInteger(i)&&i>=0&&i<examData.length);
+   answeredChoices=(d.answeredChoices&&typeof d.answeredChoices==='object')?d.answeredChoices:{};
+   examHints=Array.isArray(d.examHints)?d.examHints.filter(i=>Number.isInteger(i)&&i>=0&&i<examData.length):[];
+   if(Array.isArray(d.examOrder)&&d.examOrder.length===examData.length&&new Set(d.examOrder).size===examData.length&&d.examOrder.every(i=>Number.isInteger(i)&&i>=0&&i<examData.length))examOrder=d.examOrder;
+   ownedProfiles=[...new Set(['classic',...d.ownedProfiles.filter(id=>profileCatalog.some(p=>p.id===id))])];
+   activeProfile=ownedProfiles.includes(d.activeProfile)?d.activeProfile:'classic';profileName=String(d.profileName||'پروفایل من').slice(0,24);
+   persist();saveProfileState();writeStore('academyAnsweredTests',JSON.stringify(answeredTests));writeStore('academyAnsweredChoices',JSON.stringify(answeredChoices));writeStore('academyExamHints',JSON.stringify(examHints));writeStore('academyExamOrder',JSON.stringify(examOrder));
+   const input=document.getElementById('profileName');if(input)input.value=profileName;renderExam();updateStats();updateWallet();renderProfileShop();renderProfilePreview();profileMessage('پروفایل بارگذاری شد؛ امتیازها و پیشرفتت برگشتند! ✨');
+  }catch(err){profileMessage(err.message||'بارگذاری فایل انجام نشد.');}
+  finally{event.target.value='';}
+ };reader.readAsText(file);
 }
 
 initTheme();
-renderExam();renderCodeLibrary();resetCode();updateStats();
+renderExam();renderCodeLibrary();resetCode();updateStats();updateWallet();renderProfileShop();renderProfilePreview();document.getElementById("profileName").value=profileName;
 </script>
 </body>
 </html>
