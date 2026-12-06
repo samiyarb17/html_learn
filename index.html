@@ -564,6 +564,56 @@ body[data-theme="dark"] .editor-help-grid>div{background:#121a15;border-color:#2
 @media(max-width:700px){.profile-form-grid{grid-template-columns:1fr;padding:18px}.profile-wide{grid-column:auto}.profile-about{margin:16px}.profile-upload-row,.profile-wallet-row{padding:16px}.editor-help-grid{grid-template-columns:1fr}.profile-avatar{width:82px!important;height:82px!important}}
 @media(prefers-reduced-motion:reduce){.theme-switching:after{display:none!important}}
 
+
+/* Premium code-library cards: consistent, readable and animated */
+#codeLibrary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.code-card{position:relative!important;display:flex;flex-direction:column;gap:10px;padding:20px!important;border-radius:20px!important;overflow:hidden;background:linear-gradient(155deg,#fff 0%,#f4faf6 100%)!important;border:1px solid #cfe2d5!important;box-shadow:0 8px 24px #082b1710!important;animation:codeCardIn .55s cubic-bezier(.2,.8,.2,1) both!important}
+.code-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#087443,#38b879,#8be0ae)}
+.code-card:after{content:"</>";position:absolute;top:13px;left:16px;font:800 12px ui-monospace,monospace;color:#16804b;background:#e4f6eb;border:1px solid #c7e9d4;padding:5px 9px;border-radius:9px;opacity:.9}
+.code-card h3{font-size:17px;line-height:1.8;margin:4px 64px 0 0!important;color:#123d28}
+.code-card .feedback{display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:30px;background:#e5f6eb;color:#12643a;border:1px solid #c8e8d3;font-size:12px;font-weight:800}
+.code-card>p{line-height:1.9;margin:0;min-height:48px}
+.code-card pre{direction:ltr;text-align:left;white-space:pre;overflow:auto;max-height:250px!important;padding:17px!important;border-radius:14px!important;background:#08140e!important;color:#c9f5d6!important;border:1px solid #1e4930!important;box-shadow:inset 0 1px 12px #0005;font:13px/1.85 Consolas,Monaco,monospace!important;scrollbar-width:thin;scrollbar-color:#278653 #0b1c12}
+.code-card pre code{color:inherit!important;font:inherit!important;tab-size:2}
+.code-card .code-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
+.code-card .code-toolbar .btn{flex:1;min-width:130px;border-radius:11px!important;font-weight:800;transition:transform .22s,box-shadow .22s,filter .22s}
+.code-card .code-toolbar .btn:hover{transform:translateY(-3px);box-shadow:0 9px 18px #08744324;filter:brightness(1.05)}
+.code-card:hover{transform:translateY(-7px) scale(1.012)!important;box-shadow:0 20px 38px #08744320!important;border-color:#51aa75!important}
+@keyframes codeCardIn{from{opacity:0;transform:translateY(18px) scale(.975);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+body[data-theme="dark"] .code-card{background:linear-gradient(150deg,#101a14,#0b120e)!important;border-color:#294b35!important;color:#eaf7ed!important;box-shadow:0 10px 26px #0005!important}
+body[data-theme="dark"] .code-card h3{color:#d8f6e1!important}
+body[data-theme="dark"] .code-card .feedback{background:#173a25;color:#a9efc0;border-color:#2d6542}
+body[data-theme="dark"] .code-card>p{color:#afc4b5!important}
+body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border-color:#2d6542}
+/* More generous full profile panel on the main content page */
+#profile.page{padding-bottom:42px}
+.profile-card-tall{min-height:900px!important}
+.profile-cover{min-height:245px!important;padding:38px!important;display:flex;align-items:center}
+.profile-cover .profile-preview{width:100%;min-height:160px;gap:26px!important}
+.profile-avatar{width:124px!important;height:124px!important}
+.profile-form-grid{padding:32px 32px 18px!important;gap:22px!important}
+.profile-form-grid input,.profile-form-grid textarea{min-height:52px;padding:15px 17px!important;font-size:15px!important}
+.profile-form-grid textarea{min-height:130px}
+.profile-upload-row{padding:24px 32px!important}
+.profile-about{margin:28px 32px!important;padding:30px!important;min-height:210px}
+.profile-wallet-row{padding:22px 32px 30px!important}
+@media(max-width:850px){#codeLibrary{grid-template-columns:1fr}.profile-card-tall{min-height:0!important}.profile-cover{padding:24px!important;min-height:190px!important}.profile-form-grid{padding:20px!important;grid-template-columns:1fr}.profile-about{margin:18px!important;padding:20px!important}.profile-upload-row,.profile-wallet-row{padding:18px!important}}
+@media(prefers-reduced-motion:reduce){.code-card{animation:none!important}.code-card:hover,.code-card .code-toolbar .btn:hover{transform:none!important}}
+
+
+/* Home profile feature card and smoother navigation */
+.home-profile-card{display:grid;grid-template-columns:minmax(170px, .7fr) minmax(0,2fr);gap:clamp(20px,4vw,42px);align-items:center;margin:24px 0 30px;padding:clamp(22px,4vw,42px);border-radius:26px;background:radial-gradient(circle at 15% 15%,#ffffff22,transparent 30%),linear-gradient(125deg,#071b12,#145235 58%,#07110c);color:#f3fff6;box-shadow:0 22px 55px #082a1828;position:relative;overflow:hidden;isolation:isolate}
+.home-profile-card:after{content:"</>";position:absolute;left:22px;bottom:-38px;font:900 clamp(100px,18vw,190px)/1 ui-monospace,monospace;color:#ffffff0b;z-index:-1}
+.home-profile-art{display:grid;place-items:center;min-height:190px}
+.home-profile-avatar{width:clamp(130px,17vw,190px);height:clamp(130px,17vw,190px);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#087443,#2563eb);border:6px solid #ffffffb8;box-shadow:0 15px 40px #0005;font-size:clamp(48px,7vw,72px);font-weight:900;color:#fff;background-size:cover;background-position:center}
+.home-profile-kicker{display:inline-block;padding:6px 12px;border-radius:30px;background:#ffffff18;border:1px solid #ffffff30;color:#a8f0c2;font-size:12px;font-weight:800}
+.home-profile-copy h3{font-size:clamp(27px,3vw,38px);margin:10px 0;color:#fff}.home-profile-copy p{font-size:clamp(14px,1.3vw,17px);line-height:2.1;color:#e0f3e6;max-width:760px;margin:0 0 15px}
+.home-profile-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.home-profile-tags span{padding:7px 12px;border:1px solid #ffffff32;background:#ffffff12;border-radius:30px;color:#e9fff0;font-size:12px}
+.home-profile-card .btn{background:#d7ffe4!important;color:#12452b!important;border:0!important;box-shadow:0 8px 20px #0002}
+.page{animation:pageSoftIn .32s ease both}@keyframes pageSoftIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.code-card pre code{display:block;min-width:max-content}
+@media(max-width:720px){.home-profile-card{grid-template-columns:1fr;text-align:center}.home-profile-art{min-height:145px}.home-profile-avatar{width:132px;height:132px}.home-profile-tags{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.page{animation:none!important}}
 </style>
 </head>
 <body>
@@ -641,6 +691,10 @@ body[data-theme="dark"] .editor-help-grid>div{background:#121a15;border-color:#2
  <div class="eyebrow">به دوره خوش آمدی</div>
  <h2>از اینجا یادگیری را شروع کن</h2>
  <p class="lead">این محیط آموزشی برای یادگیری مرحله‌ای HTML و CSS آماده شده است. هر بخش با مثال کاربردی، تمرین و فعالیت عملی همراه است.</p>
+ <section class="home-profile-card" aria-label="معرفی سازنده دوره">
+  <div class="home-profile-art"><div class="home-profile-avatar" id="homeProfileAvatar">س</div></div>
+  <div class="home-profile-copy"><span class="home-profile-kicker">سازنده و همراه یادگیری</span><h3 id="homeProfileName">سامیار برنایی</h3><p id="homeProfileBio">به برنامه‌نویسی علاقه دارم و از یادگیری، ساخت پروژه‌های جدید و طراحی وب لذت می‌برم.</p><div class="home-profile-tags"><span>💻 برنامه‌نویسی</span><span>🌐 طراحی وب</span><span>🚀 ساخت پروژه</span></div><button class="btn" type="button" onclick="showPage('profile')">مشاهده پروفایل کامل ←</button></div>
+ </section>
  <div class="grid2">
   <div class="tile"><b>مطالعه درس‌ها</b><p>مفاهیم را به ترتیب بخوان و مثال‌ها را بررسی کن.</p></div>
   <div class="tile"><b>آزمایش عملی</b><p>کدها را تغییر بده و نتیجه را در مرورگر ببین.</p></div>
@@ -1196,10 +1250,12 @@ function useSnippet(index){
  const item=snippets[index];if(!item)return;
  const demo=`<!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>آزمایش کد</title></head><body>
-<main class="box card">
-<h1>نمونه اجرای کد</h1><p>این متن برای دیدن نتیجه CSS است.</p><a href="#sample">یک پیوند نمونه</a><p><button class="move">دکمه نمونه</button></p>
+<main class="container box card">
+<nav class="nav"><a href="#sample">خانه</a><a href="#sample">درباره</a><a href="#sample">تماس</a></nav>
+<h1>نمونه اجرای کد</h1><h2>عنوان آزمایشی</h2><p>این متن برای دیدن تغییر رنگ، اندازه و فاصله‌هاست.</p><a href="#sample">یک پیوند نمونه</a><p><button class="move">دکمه نمونه</button></p>
 <div class="row"><span class="tag">HTML</span><span class="badge">CSS</span><span class="icon">✦</span></div>
 <div class="grid"><div class="box">خانه</div><div class="box">آموزش</div></div>
+<img alt="تصویر نمونه" width="120" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='70'%3E%3Crect width='120' height='70' rx='10' fill='%23dcefe2'/%3E%3Ctext x='60' y='42' text-anchor='middle' font-size='14' fill='%23245c46'%3EIMAGE%3C/text%3E%3C/svg%3E">
 <div class="avatar">س</div><div class="loader"></div><div class="alert">پیام نمونه</div>
 <section class="heroBox"><small>نمونه بخش معرفی</small><h2>یادگیری طراحی وب</h2><p>یک متن آزمایشی برای بررسی ظاهر.</p></section>
 <article class="product"><h2>محصول نمونه</h2><p>توضیح کوتاه محصول</p></article>
@@ -1380,42 +1436,6 @@ function resetExam(){answeredTests=[];answeredChoices={};examHints=[];shuffleExa
 
 const snippets=[
 ['ساختار پایه HTML','html',`<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>صفحه تمرینی من</title>\n
-<style id="premium-code-profile-polish">
-/* Premium code-library cards: consistent, readable and animated */
-#codeLibrary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
-.code-card{position:relative!important;display:flex;flex-direction:column;gap:10px;padding:20px!important;border-radius:20px!important;overflow:hidden;background:linear-gradient(155deg,#fff 0%,#f4faf6 100%)!important;border:1px solid #cfe2d5!important;box-shadow:0 8px 24px #082b1710!important;animation:codeCardIn .55s cubic-bezier(.2,.8,.2,1) both!important}
-.code-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#087443,#38b879,#8be0ae)}
-.code-card:after{content:"</>";position:absolute;top:13px;left:16px;font:800 12px ui-monospace,monospace;color:#16804b;background:#e4f6eb;border:1px solid #c7e9d4;padding:5px 9px;border-radius:9px;opacity:.9}
-.code-card h3{font-size:17px;line-height:1.8;margin:4px 64px 0 0!important;color:#123d28}
-.code-card .feedback{display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:30px;background:#e5f6eb;color:#12643a;border:1px solid #c8e8d3;font-size:12px;font-weight:800}
-.code-card>p{line-height:1.9;margin:0;min-height:48px}
-.code-card pre{direction:ltr;text-align:left;white-space:pre;overflow:auto;max-height:250px!important;padding:17px!important;border-radius:14px!important;background:#08140e!important;color:#c9f5d6!important;border:1px solid #1e4930!important;box-shadow:inset 0 1px 12px #0005;font:13px/1.85 Consolas,Monaco,monospace!important;scrollbar-width:thin;scrollbar-color:#278653 #0b1c12}
-.code-card pre code{color:inherit!important;font:inherit!important;tab-size:2}
-.code-card .code-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
-.code-card .code-toolbar .btn{flex:1;min-width:130px;border-radius:11px!important;font-weight:800;transition:transform .22s,box-shadow .22s,filter .22s}
-.code-card .code-toolbar .btn:hover{transform:translateY(-3px);box-shadow:0 9px 18px #08744324;filter:brightness(1.05)}
-.code-card:hover{transform:translateY(-7px) scale(1.012)!important;box-shadow:0 20px 38px #08744320!important;border-color:#51aa75!important}
-@keyframes codeCardIn{from{opacity:0;transform:translateY(18px) scale(.975);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-body[data-theme="dark"] .code-card{background:linear-gradient(150deg,#101a14,#0b120e)!important;border-color:#294b35!important;color:#eaf7ed!important;box-shadow:0 10px 26px #0005!important}
-body[data-theme="dark"] .code-card h3{color:#d8f6e1!important}
-body[data-theme="dark"] .code-card .feedback{background:#173a25;color:#a9efc0;border-color:#2d6542}
-body[data-theme="dark"] .code-card>p{color:#afc4b5!important}
-body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border-color:#2d6542}
-/* More generous full profile panel on the main content page */
-#profile.page{padding-bottom:42px}
-.profile-card-tall{min-height:900px!important}
-.profile-cover{min-height:245px!important;padding:38px!important;display:flex;align-items:center}
-.profile-cover .profile-preview{width:100%;min-height:160px;gap:26px!important}
-.profile-avatar{width:124px!important;height:124px!important}
-.profile-form-grid{padding:32px 32px 18px!important;gap:22px!important}
-.profile-form-grid input,.profile-form-grid textarea{min-height:52px;padding:15px 17px!important;font-size:15px!important}
-.profile-form-grid textarea{min-height:130px}
-.profile-upload-row{padding:24px 32px!important}
-.profile-about{margin:28px 32px!important;padding:30px!important;min-height:210px}
-.profile-wallet-row{padding:22px 32px 30px!important}
-@media(max-width:850px){#codeLibrary{grid-template-columns:1fr}.profile-card-tall{min-height:0!important}.profile-cover{padding:24px!important;min-height:190px!important}.profile-form-grid{padding:20px!important;grid-template-columns:1fr}.profile-about{margin:18px!important;padding:20px!important}.profile-upload-row,.profile-wallet-row{padding:18px!important}}
-@media(prefers-reduced-motion:reduce){.code-card{animation:none!important}.code-card:hover,.code-card .code-toolbar .btn:hover{transform:none!important}}
-</style>
 </head>\n<body>\n  <header><h1>سلام دنیا!</h1></header>\n  <main><p>این اولین صفحه وب من است.</p></main>\n  <footer>ساخته‌شده برای تمرین HTML</footer>\n</body>\n</html>`],
 ['عنوان و پاراگراف','html',`<h1>عنوان اصلی</h1>\n<h2>عنوان فرعی</h2>\n<p>این یک پاراگراف نمونه است.</p>`],
 ['لینک ساده','html',`<a href="https://example.com" target="_blank" rel="noopener noreferrer">\n  باز کردن سایت نمونه\n</a>`],
@@ -1468,17 +1488,8 @@ body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border
 ['نشانگر بارگذاری','combined',`<div class="loader"></div>\n<style>.loader{width:34px;height:34px;border:4px solid #dce5dd;border-top-color:#245c46;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>`],
 ['نوار پیشرفت','combined',`<div class="track"><span></span></div>\n<style>.track{height:10px;background:#e5eee7;border-radius:20px;overflow:hidden}.track span{display:block;width:70%;height:100%;background:#34785c;border-radius:20px}</style>`],
 ['آواتار دایره‌ای','combined',`<div class="avatar">ع</div>\n<style>.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#245c46;color:white;font-size:26px;font-weight:bold}</style>`],
-['گالری سه‌ستونه','combined',`<div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>\n<style>.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery div{padding:28px;background:#e8f1ea;text-align:center;border-radius:10px}
-/* جشن پاسخ درست: بادکنک و کاغذرنگی */
-.celebration-layer{position:fixed;inset:0;pointer-events:none;z-index:99999;overflow:hidden}
-.celebration-balloon{position:absolute;bottom:-100px;font-size:clamp(30px,5vw,58px);filter:drop-shadow(0 5px 8px #0005);animation:balloonRise var(--duration,3.8s) ease-in forwards;left:var(--left)}
-.celebration-confetti{position:absolute;top:-18px;left:var(--left);width:9px;height:14px;border-radius:2px;background:var(--confetti-color);animation:confettiFall var(--duration,2.4s) ease-in forwards;transform:rotate(var(--rotation))}
-@keyframes balloonRise{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:1}50%{transform:translateY(-55vh) rotate(9deg)}100%{transform:translateY(-115vh) rotate(-12deg);opacity:0}}
-@keyframes confettiFall{0%{transform:translateY(-5vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(760deg);opacity:0}}
-.quizq.correct{animation:correctPulse .65s ease, celebrationPop .45s ease}
-@keyframes celebrationPop{0%{transform:scale(1)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.celebration-balloon,.celebration-confetti{animation:none!important;display:none!important}}
-</style>`]
+['گالری سه‌ستونه','combined',`<div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>
+<style>.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gallery div{padding:28px;background:#e8f1ea;color:#245c46;text-align:center;border-radius:10px;font-weight:800}</style>`]
 ];
 function renderCodeLibrary(){
  const root=document.getElementById('codeLibrary');root.innerHTML='';
@@ -1595,7 +1606,8 @@ const profileCatalog=[
 let ownedProfiles=(()=>{try{const v=JSON.parse(readStore('academyOwnedProfiles','["classic"]'));return Array.isArray(v)?[...new Set(['classic',...v.filter(x=>profileCatalog.some(p=>p.id===x))])]:['classic'];}catch(e){return ['classic'];}})();
 let activeProfile=readStore('academyActiveProfile','classic');
 if(!ownedProfiles.includes(activeProfile))activeProfile='classic';
-let profileName=readStore('academyProfileName','پروفایل من');
+let profileName=readStore('academyProfileName','سامیار برنایی');
+if(profileName==='پروفایل من')profileName='سامیار برنایی';
 let profileAvatarData=readStore('academyProfileAvatar','');
 let profileDetails=(()=>{try{return JSON.parse(readStore('academyProfileDetails','{}'))||{};}catch(e){return {};}})();
 function saveProfileState(){writeStore('academyOwnedProfiles',JSON.stringify(ownedProfiles));writeStore('academyActiveProfile',activeProfile);writeStore('academyProfileName',profileName);writeStore('academyProfileAvatar',profileAvatarData);writeStore('academyProfileDetails',JSON.stringify(profileDetails));}
@@ -1611,6 +1623,9 @@ function renderProfilePreview(){
  avatar.textContent=profileAvatarData?'':item.avatar;avatar.style.backgroundImage=profileAvatarData?`url("${profileAvatarData}")`:'';avatar.style.backgroundSize='cover';avatar.style.backgroundPosition='center';avatar.style.borderColor=item.accent;
  document.getElementById('profilePreviewName').textContent=profileName;
  document.getElementById('profilePreviewStyle').textContent='ظاهر '+item.name;
+ const homeName=document.getElementById('homeProfileName');if(homeName)homeName.textContent=profileName;
+ const homeBio=document.getElementById('homeProfileBio');if(homeBio)homeBio.textContent=(profileDetails.profileBio||'').trim()||'به برنامه‌نویسی علاقه دارم و از یادگیری، ساخت پروژه‌های جدید و طراحی وب لذت می‌برم.';
+ const homeAvatar=document.getElementById('homeProfileAvatar');if(homeAvatar){homeAvatar.textContent=profileAvatarData?'':item.avatar;homeAvatar.style.backgroundImage=profileAvatarData?`url(\"${profileAvatarData}\")`:'';homeAvatar.style.background=item.bg;homeAvatar.style.backgroundSize='cover';homeAvatar.style.backgroundPosition='center';}
  const floatName=document.getElementById('floatingProfileName');if(floatName)floatName.textContent=profileName;
  const floatAvatar=document.getElementById('floatingProfileAvatar');if(floatAvatar){floatAvatar.textContent=profileAvatarData?'':item.avatar;floatAvatar.style.background=item.bg;floatAvatar.style.backgroundImage=profileAvatarData?`url("${profileAvatarData}")`:'';floatAvatar.style.backgroundSize='cover';floatAvatar.style.backgroundPosition='center';}
  document.getElementById('profileWallet').textContent=fa(totalPoints);
