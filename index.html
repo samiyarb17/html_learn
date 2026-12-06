@@ -541,79 +541,52 @@ body.presentation{background:#050807;overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){.presentation .page,.presentation .page:before,.presentation .page:after{animation:none!important}}
 
 
-/* Profile studio: spacious card, editable creator bio, avatar upload */
-.profile-card-tall{padding:0!important;overflow:hidden;border-radius:24px!important;box-shadow:0 18px 48px #07170d12!important}
-.profile-cover{padding:26px;background:radial-gradient(circle at 85% 15%,#ffffff22,transparent 28%),linear-gradient(125deg,#071b12,#123c27 55%,#07110c);min-height:180px;position:relative;overflow:hidden}
-.profile-cover:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-145px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
-.profile-cover .profile-preview{position:relative;z-index:1;background:transparent!important;margin:0;padding:12px 0;gap:20px}
-.profile-avatar{width:100px!important;height:100px!important;border-radius:50%!important;font-size:34px!important;overflow:hidden;box-shadow:0 10px 32px #0005;border:4px solid #ffffffa8!important}
-.profile-identity strong{font-size:clamp(22px,3vw,30px)}
-.profile-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:24px 24px 10px}
-.profile-wide{grid-column:1/-1}.profile-form-grid input,.profile-form-grid textarea{width:100%;margin-top:7px;padding:13px 14px;border-radius:12px;line-height:1.9}
-.profile-upload-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.profile-upload-row p{margin:4px 0}.profile-about{margin:22px 24px;padding:24px;border-radius:18px;background:linear-gradient(135deg,#e9f7ee,#f8fcf9);border:1px solid #cfe7d7;color:#173c28}
-.profile-about h3{font-size:23px;margin:9px 0;color:#075b36!important}.profile-about p{line-height:2.1;margin:0}.about-kicker{font-size:12px;letter-spacing:.04em;color:#34805a;font-weight:800}.about-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.about-tags span{padding:7px 12px;border-radius:30px;background:#fff;color:#17633e;border:1px solid #cfe5d6;font-size:13px}
-.profile-wallet-row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 24px 22px}
-body[data-theme="dark"] .profile-about{background:linear-gradient(135deg,#142c1d,#101a14);border-color:#31583d;color:#e5f5e9}body[data-theme="dark"] .profile-about h3{color:#8ce5ad!important}body[data-theme="dark"] .about-tags span{background:#1b3525;color:#b8f0cb;border-color:#345842}
-.theme-switching,.theme-switching .top,.theme-switching .side,.theme-switching .page,.theme-switching .tile,.theme-switching .profile-card{transition:background .55s ease,color .55s ease,border-color .55s ease,box-shadow .55s ease!important}
-.theme-switching:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99990;background:radial-gradient(circle at 50% 45%,#35b86c28,transparent 60%);animation:themeBloom .62s ease-out forwards}
-@keyframes themeBloom{from{opacity:0;transform:scale(.75)}35%{opacity:1}to{opacity:0;transform:scale(1.25)}}
-.editor-help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.editor-help-grid>div{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.editor-help-grid b{color:var(--accent)}.editor-help-grid p{margin:7px 0 0;line-height:1.9;color:var(--muted);font-size:14px}
-body[data-theme="dark"] .editor-help-grid>div{background:#121a15;border-color:#293b30;color:#edf7f0}
-.lab-guide{line-height:2}
-@media(max-width:700px){.profile-form-grid{grid-template-columns:1fr;padding:18px}.profile-wide{grid-column:auto}.profile-about{margin:16px}.profile-upload-row,.profile-wallet-row{padding:16px}.editor-help-grid{grid-template-columns:1fr}.profile-avatar{width:82px!important;height:82px!important}}
-@media(prefers-reduced-motion:reduce){.theme-switching:after{display:none!important}}
 
+/* Readability fix: force clear foreground colors inside light cards and boxes. */
+body[data-theme="light"] .page,
+body[data-theme="light"] .page p,
+body[data-theme="light"] .page li,
+body[data-theme="light"] .page label,
+body[data-theme="light"] .page strong,
+body[data-theme="light"] .page small,
+body[data-theme="light"] .page span:not(.num),
+body[data-theme="light"] .exercise,
+body[data-theme="light"] .exercise p,
+body[data-theme="light"] .exercise li,
+body[data-theme="light"] .exercise label,
+body[data-theme="light"] .tile,
+body[data-theme="light"] .tile p,
+body[data-theme="light"] .tile span,
+body[data-theme="light"] .metric,
+body[data-theme="light"] .metric p,
+body[data-theme="light"] .metric small,
+body[data-theme="light"] .progress-card,
+body[data-theme="light"] .progress-card p,
+body[data-theme="light"] .code-card,
+body[data-theme="light"] .code-card p,
+body[data-theme="light"] .profile-card,
+body[data-theme="light"] .profile-card p,
+body[data-theme="light"] .profile-card label,
+body[data-theme="light"] .profile-item,
+body[data-theme="light"] .profile-item p,
+body[data-theme="light"] .error-notes,
+body[data-theme="light"] .error-notes p,
+body[data-theme="light"] .sample,
+body[data-theme="light"] .sample p { color:#17251c !important; }
+body[data-theme="light"] .muted,
+body[data-theme="light"] .error-empty { color:#586b5e !important; }
+body[data-theme="light"] .hint { color:#26382d !important; background:#edf5ef !important; border-color:#cfe1d4 !important; }
+body[data-theme="light"] .exercise h3,
+body[data-theme="light"] .tile h3,
+body[data-theme="light"] .code-card h3,
+body[data-theme="light"] .profile-card h3 { color:#087443 !important; }
+body[data-theme="light"] .exercise a,
+body[data-theme="light"] .tile a,
+body[data-theme="light"] .page a { color:#075b36 !important; }
+body[data-theme="light"] .exercise button,
+body[data-theme="light"] .tile button,
+body[data-theme="light"] .page button { color:inherit; }
 
-/* Premium code-library cards: consistent, readable and animated */
-#codeLibrary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
-.code-card{position:relative!important;display:flex;flex-direction:column;gap:10px;padding:20px!important;border-radius:20px!important;overflow:hidden;background:linear-gradient(155deg,#fff 0%,#f4faf6 100%)!important;border:1px solid #cfe2d5!important;box-shadow:0 8px 24px #082b1710!important;animation:codeCardIn .55s cubic-bezier(.2,.8,.2,1) both!important}
-.code-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#087443,#38b879,#8be0ae)}
-.code-card:after{content:"</>";position:absolute;top:13px;left:16px;font:800 12px ui-monospace,monospace;color:#16804b;background:#e4f6eb;border:1px solid #c7e9d4;padding:5px 9px;border-radius:9px;opacity:.9}
-.code-card h3{font-size:17px;line-height:1.8;margin:4px 64px 0 0!important;color:#123d28}
-.code-card .feedback{display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:30px;background:#e5f6eb;color:#12643a;border:1px solid #c8e8d3;font-size:12px;font-weight:800}
-.code-card>p{line-height:1.9;margin:0;min-height:48px}
-.code-card pre{direction:ltr;text-align:left;white-space:pre;overflow:auto;max-height:250px!important;padding:17px!important;border-radius:14px!important;background:#08140e!important;color:#c9f5d6!important;border:1px solid #1e4930!important;box-shadow:inset 0 1px 12px #0005;font:13px/1.85 Consolas,Monaco,monospace!important;scrollbar-width:thin;scrollbar-color:#278653 #0b1c12}
-.code-card pre code{color:inherit!important;font:inherit!important;tab-size:2}
-.code-card .code-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
-.code-card .code-toolbar .btn{flex:1;min-width:130px;border-radius:11px!important;font-weight:800;transition:transform .22s,box-shadow .22s,filter .22s}
-.code-card .code-toolbar .btn:hover{transform:translateY(-3px);box-shadow:0 9px 18px #08744324;filter:brightness(1.05)}
-.code-card:hover{transform:translateY(-7px) scale(1.012)!important;box-shadow:0 20px 38px #08744320!important;border-color:#51aa75!important}
-@keyframes codeCardIn{from{opacity:0;transform:translateY(18px) scale(.975);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-body[data-theme="dark"] .code-card{background:linear-gradient(150deg,#101a14,#0b120e)!important;border-color:#294b35!important;color:#eaf7ed!important;box-shadow:0 10px 26px #0005!important}
-body[data-theme="dark"] .code-card h3{color:#d8f6e1!important}
-body[data-theme="dark"] .code-card .feedback{background:#173a25;color:#a9efc0;border-color:#2d6542}
-body[data-theme="dark"] .code-card>p{color:#afc4b5!important}
-body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border-color:#2d6542}
-/* More generous full profile panel on the main content page */
-#profile.page{padding-bottom:42px}
-.profile-card-tall{min-height:900px!important}
-.profile-cover{min-height:245px!important;padding:38px!important;display:flex;align-items:center}
-.profile-cover .profile-preview{width:100%;min-height:160px;gap:26px!important}
-.profile-avatar{width:124px!important;height:124px!important}
-.profile-form-grid{padding:32px 32px 18px!important;gap:22px!important}
-.profile-form-grid input,.profile-form-grid textarea{min-height:52px;padding:15px 17px!important;font-size:15px!important}
-.profile-form-grid textarea{min-height:130px}
-.profile-upload-row{padding:24px 32px!important}
-.profile-about{margin:28px 32px!important;padding:30px!important;min-height:210px}
-.profile-wallet-row{padding:22px 32px 30px!important}
-@media(max-width:850px){#codeLibrary{grid-template-columns:1fr}.profile-card-tall{min-height:0!important}.profile-cover{padding:24px!important;min-height:190px!important}.profile-form-grid{padding:20px!important;grid-template-columns:1fr}.profile-about{margin:18px!important;padding:20px!important}.profile-upload-row,.profile-wallet-row{padding:18px!important}}
-@media(prefers-reduced-motion:reduce){.code-card{animation:none!important}.code-card:hover,.code-card .code-toolbar .btn:hover{transform:none!important}}
-
-
-/* Home profile feature card and smoother navigation */
-.home-profile-card{display:grid;grid-template-columns:minmax(170px, .7fr) minmax(0,2fr);gap:clamp(20px,4vw,42px);align-items:center;margin:24px 0 30px;padding:clamp(22px,4vw,42px);border-radius:26px;background:radial-gradient(circle at 15% 15%,#ffffff22,transparent 30%),linear-gradient(125deg,#071b12,#145235 58%,#07110c);color:#f3fff6;box-shadow:0 22px 55px #082a1828;position:relative;overflow:hidden;isolation:isolate}
-.home-profile-card:after{content:"</>";position:absolute;left:22px;bottom:-38px;font:900 clamp(100px,18vw,190px)/1 ui-monospace,monospace;color:#ffffff0b;z-index:-1}
-.home-profile-art{display:grid;place-items:center;min-height:190px}
-.home-profile-avatar{width:clamp(130px,17vw,190px);height:clamp(130px,17vw,190px);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#087443,#2563eb);border:6px solid #ffffffb8;box-shadow:0 15px 40px #0005;font-size:clamp(48px,7vw,72px);font-weight:900;color:#fff;background-size:cover;background-position:center}
-.home-profile-kicker{display:inline-block;padding:6px 12px;border-radius:30px;background:#ffffff18;border:1px solid #ffffff30;color:#a8f0c2;font-size:12px;font-weight:800}
-.home-profile-copy h3{font-size:clamp(27px,3vw,38px);margin:10px 0;color:#fff}.home-profile-copy p{font-size:clamp(14px,1.3vw,17px);line-height:2.1;color:#e0f3e6;max-width:760px;margin:0 0 15px}
-.home-profile-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.home-profile-tags span{padding:7px 12px;border:1px solid #ffffff32;background:#ffffff12;border-radius:30px;color:#e9fff0;font-size:12px}
-.home-profile-card .btn{background:#d7ffe4!important;color:#12452b!important;border:0!important;box-shadow:0 8px 20px #0002}
-.page{animation:pageSoftIn .32s ease both}@keyframes pageSoftIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.code-card pre code{display:block;min-width:max-content}
-@media(max-width:720px){.home-profile-card{grid-template-columns:1fr;text-align:center}.home-profile-art{min-height:145px}.home-profile-avatar{width:132px;height:132px}.home-profile-tags{justify-content:center}}
-@media(prefers-reduced-motion:reduce){.page{animation:none!important}}
 </style>
 </head>
 <body>
@@ -621,7 +594,7 @@ body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border
  <div class="topin">
   <div class="brand">آموزش کدنویسی <small>یادگیری تعاملی HTML و CSS</small></div>
   <div class="topright">
-   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" type="button" onclick="resetSiteAndReload()">↻ ریست سایت</button></div>
+   <div class="normal-controls"><button class="btn light" onclick="togglePresentation()">حالت ارائه</button> <button class="btn" onclick="showPage('lab')">ورود به آزمایشگاه</button> <button class="btn subtle" type="button" onclick="resetSiteAndReload()">↻ ریست سایت</button> <button class="btn light" type="button" onclick="document.getElementById('siteImageInput').click()">🖼 افزودن عکس</button><input id="siteImageInput" type="file" accept="image/*" hidden onchange="handleSiteImage(event)"></div>
    <div class="theme-tools">
     <button class="btn day-mode" type="button" onclick="setTheme('light')">☀ حالت روشن</button>
     <button class="btn night-mode" type="button" onclick="setTheme('dark')">🌙 حالت تاریک</button>
@@ -641,6 +614,7 @@ body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border
  <div class="eyebrow">مسیر یادگیری تعاملی</div>
  <h1>HTML؛ زبان ساختار صفحات وب</h1>
  <p>یک دوره آموزشی گام‌به‌گام برای شناخت HTML، یادگیری عناصر اصلی و ساخت اولین صفحه وب. درس بخوان، مثال‌ها را بررسی کن، کد بنویس و دانسته‌هایت را با آزمون بسنج.</p>
+ <div class="hero-image-wrap" id="heroImageWrap" hidden><img id="heroSiteImage" alt="تصویر انتخاب‌شده برای سربرگ سایت"></div>
  <div class="herofoot"><span class="chip">سطح مقدماتی</span><span class="chip">درس + آزمایش + آزمون</span><span class="chip">مناسب ارائه کلاسی</span></div>
 </section>
 
@@ -691,10 +665,6 @@ body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border
  <div class="eyebrow">به دوره خوش آمدی</div>
  <h2>از اینجا یادگیری را شروع کن</h2>
  <p class="lead">این محیط آموزشی برای یادگیری مرحله‌ای HTML و CSS آماده شده است. هر بخش با مثال کاربردی، تمرین و فعالیت عملی همراه است.</p>
- <section class="home-profile-card" aria-label="معرفی سازنده دوره">
-  <div class="home-profile-art"><div class="home-profile-avatar" id="homeProfileAvatar">س</div></div>
-  <div class="home-profile-copy"><span class="home-profile-kicker">سازنده و همراه یادگیری</span><h3 id="homeProfileName">سامیار برنایی</h3><p id="homeProfileBio">به برنامه‌نویسی علاقه دارم و از یادگیری، ساخت پروژه‌های جدید و طراحی وب لذت می‌برم.</p><div class="home-profile-tags"><span>💻 برنامه‌نویسی</span><span>🌐 طراحی وب</span><span>🚀 ساخت پروژه</span></div><button class="btn" type="button" onclick="showPage('profile')">مشاهده پروفایل کامل ←</button></div>
- </section>
  <div class="grid2">
   <div class="tile"><b>مطالعه درس‌ها</b><p>مفاهیم را به ترتیب بخوان و مثال‌ها را بررسی کن.</p></div>
   <div class="tile"><b>آزمایش عملی</b><p>کدها را تغییر بده و نتیجه را در مرورگر ببین.</p></div>
@@ -939,8 +909,7 @@ body[data-theme="dark"] .code-card:after{background:#173a25;color:#a9efc0;border
 
 <section class="page" id="lab">
  <h2>۱۴. آزمایشگاه HTML و CSS</h2>
- <p>کد HTML و CSS را جداگانه بنویس. با اجرای کد، مرورگر هر دو را با هم نمایش می‌دهد. برای شروع از نمونه‌های آماده استفاده کن، بعد مقدارها را تغییر بده و نتیجه را ببین.</p>
- <div class="note lab-guide"><b>راهنمای سریع ویرایشگر:</b> در HTML ساختار صفحه را بنویس؛ در CSS ظاهر همان عناصر را تغییر بده. برای تورفتگی کد از Tab استفاده کن، با Ctrl + Enter کد را اجرا کن و بعد نتیجه را در پیش‌نمایش بررسی کن. اگر تغییری ندیدی، نام کلاس‌ها و آکولادهای CSS را بررسی کن.</div>
+ <p>کد HTML و CSS را جداگانه بنویس. با اجرای کد، مرورگر هر دو را با هم نمایش می‌دهد.</p>
  <div class="editor-grid">
   <div><label class="editor-label" for="editor">ویرایشگر HTML</label>
    <textarea id="editor" class="editor small" spellcheck="false"><!DOCTYPE html>
@@ -970,19 +939,12 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
 
 <section class="page" id="profile">
  <h2>پروفایل من و فروشگاه 🎨</h2>
- <p class="lead">پروفایل شخصی‌ات را بساز، عکس و معرفی اضافه کن، ظاهرش را تغییر بده و پیشرفت آموزشی‌ات را نگه دار.</p>
- <div class="profile-card profile-card-tall">
-  <div class="profile-cover"><span class="profile-cover-glow"></span><div class="profile-preview" id="profilePreview"><div class="profile-avatar" id="profileAvatar">W</div><div class="profile-identity"><strong id="profilePreviewName">پروفایل من</strong><div class="muted" style="color:#e8e8e8">پروفایل برنامه‌نویس</div><small id="profilePreviewStyle">ظاهر پیش‌فرض</small></div></div></div>
-  <div class="profile-form-grid">
-   <div><label class="editor-label" for="profileName">نام نمایشی پروفایل</label><input id="profileName" class="code-search" maxlength="32" placeholder="نام دلخواهت" oninput="saveProfileName()"></div>
-   <div><label class="editor-label" for="profileTagline">عنوان کوتاه</label><input id="profileTagline" class="code-search" maxlength="50" placeholder="مثلاً علاقه‌مند به طراحی وب" oninput="saveProfileDetails()"></div>
-   <div class="profile-wide"><label class="editor-label" for="profileBio">درباره من</label><textarea id="profileBio" class="code-search" maxlength="350" rows="3" placeholder="چند خط درباره خودت بنویس..." oninput="saveProfileDetails()"></textarea></div>
-   <div><label class="editor-label" for="profileSkills">مهارت‌ها و علاقه‌ها</label><input id="profileSkills" class="code-search" maxlength="100" placeholder="HTML، CSS، JavaScript..." oninput="saveProfileDetails()"></div>
-   <div><label class="editor-label" for="profileGoal">هدف من</label><input id="profileGoal" class="code-search" maxlength="100" placeholder="مثلاً ساخت اولین وب‌سایت" oninput="saveProfileDetails()"></div>
-  </div>
-  <div class="profile-upload-row"><div><b>عکس پروفایل</b><p class="muted">یک تصویر مربعی و کم‌حجم انتخاب کن؛ عکس فقط در همین مرورگر ذخیره می‌شود.</p></div><div class="profile-actions"><button class="btn" type="button" onclick="document.getElementById('profileAvatarInput').click()">📷 انتخاب عکس</button><button class="btn light" type="button" onclick="removeProfileAvatar()">حذف عکس</button><input id="profileAvatarInput" type="file" accept="image/*" hidden onchange="handleProfileAvatar(event)"></div></div>
-  <div class="profile-about"><span class="about-kicker">درباره سازنده این دوره</span><h3>سلام! من سامیار برنایی هستم 👋</h3><p>به برنامه‌نویسی علاقه دارم و از یادگیری، ساختن پروژه‌های جدید و تبدیل ایده‌ها به وب‌سایت‌های واقعی لذت می‌برم. این دوره را آماده کردم تا یادگیری HTML و CSS ساده‌تر، کاربردی‌تر و جذاب‌تر باشد.</p><div class="about-tags"><span>💻 برنامه‌نویسی</span><span>🌐 طراحی وب</span><span>🚀 یادگیری و ساخت پروژه</span></div></div>
-  <div class="profile-wallet-row"><strong>🪙 موجودی: <span id="profileWallet">۰</span> امتیاز</strong><span class="muted">با انجام درس‌ها و آزمون‌ها امتیاز جمع کن.</span></div>
+ <p class="lead">برای خودت پروفایل بساز، با امتیازها ظاهرهای تازه بخر و فایل پروفایلت را ذخیره کن تا هر وقت برگشتی دوباره بارگذاری‌اش کنی.</p>
+ <div class="profile-card">
+  <label class="editor-label" for="profileName">نام پروفایل</label>
+  <input id="profileName" class="code-search" maxlength="24" placeholder="مثلاً دانش‌آموز آموزش کدنویسی" oninput="saveProfileName()">
+  <div class="profile-preview" id="profilePreview"><div class="profile-avatar" id="profileAvatar">W</div><div><strong id="profilePreviewName">پروفایل من</strong><div class="muted" style="color:#e8e8e8">پروفایل آموزش کدنویسی</div><small id="profilePreviewStyle">ظاهر پیش‌فرض</small></div></div>
+  <strong>🪙 موجودی: <span id="profileWallet">۰</span> امتیاز</strong>
  </div>
  <h3>فروشگاه ظاهر پروفایل</h3>
  <p class="muted">ظاهرها را یک‌بار می‌خری و بعداً هرکدام را خواستی فعال می‌کنی.</p>
@@ -1230,12 +1192,6 @@ function runCode(){
  analyzeLabCode(markup,styles);
  setLabStatus('کد اجرا شد. گزارش خطاهای ساده در پایین ساخته شد؛ می‌توانی توضیحات هر مورد را ویرایش کنی، بدون اینکه کد تغییر کند.','ok');
 }
-function setupEditorShortcuts(){
- ['editor','cssEditor'].forEach(id=>{const area=document.getElementById(id);if(!area)return;area.addEventListener('keydown',event=>{
-  if(event.key==='Tab'){event.preventDefault();const a=area.selectionStart,b=area.selectionEnd;area.setRangeText('  ',a,b,'end');}
-  if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();runCode();}
- });});
-}
 function resetCode(){
  document.getElementById('editor').value=`<!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>صفحه تمرینی من</title></head>
@@ -1248,30 +1204,39 @@ button { background: #245c46; color: white; border: 0; padding: 10px 18px; borde
 }
 function useSnippet(index){
  const item=snippets[index];if(!item)return;
- const demo=`<!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>آزمایش کد</title></head><body>
-<main class="container box card">
-<nav class="nav"><a href="#sample">خانه</a><a href="#sample">درباره</a><a href="#sample">تماس</a></nav>
-<h1>نمونه اجرای کد</h1><h2>عنوان آزمایشی</h2><p>این متن برای دیدن تغییر رنگ، اندازه و فاصله‌هاست.</p><a href="#sample">یک پیوند نمونه</a><p><button class="move">دکمه نمونه</button></p>
-<div class="row"><span class="tag">HTML</span><span class="badge">CSS</span><span class="icon">✦</span></div>
-<div class="grid"><div class="box">خانه</div><div class="box">آموزش</div></div>
-<img alt="تصویر نمونه" width="120" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='70'%3E%3Crect width='120' height='70' rx='10' fill='%23dcefe2'/%3E%3Ctext x='60' y='42' text-anchor='middle' font-size='14' fill='%23245c46'%3EIMAGE%3C/text%3E%3C/svg%3E">
-<div class="avatar">س</div><div class="loader"></div><div class="alert">پیام نمونه</div>
-<section class="heroBox"><small>نمونه بخش معرفی</small><h2>یادگیری طراحی وب</h2><p>یک متن آزمایشی برای بررسی ظاهر.</p></section>
-<article class="product"><h2>محصول نمونه</h2><p>توضیح کوتاه محصول</p></article>
-<form class="form"><label>نام<input placeholder="نام شما"></label><button type="button">ارسال</button></form>
-<table class="tbl"><tr><th>موضوع</th><th>وضعیت</th></tr><tr><td>HTML</td><td>آماده</td></tr></table>
-<div class="track"><span></span></div><div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>
-</main></body></html>`;
- if(item[1]==='html'){
-  document.getElementById('editor').value=item[2];document.getElementById('cssEditor').value='';
- }else if(item[1]==='css'){
-  document.getElementById('editor').value=demo.replace('<body>','<body'+(/body\.dark/i.test(item[2])?' class="dark"':'')+'>');document.getElementById('cssEditor').value=item[2];
+ const title=item[0],kind=item[1],code=item[2];
+ const examples={
+  'رنگ پس‌زمینه':'<h1>رنگ پس‌زمینه</h1><p>پس‌زمینه این صفحه با CSS تغییر می‌کند.</p>',
+  'رنگ و اندازه متن':'<p>این متن برای آزمایش رنگ و اندازه نوشته است.</p>',
+  'فونت و ضخامت':'<p>این نوشته برای نمایش فونت و ضخامت متن است.</p>',
+  'وسط‌چین کردن متن':'<h1>عنوان وسط‌چین</h1>',
+  'فاصله داخلی':'<div class="box">این کادر فاصله داخلی دارد.</div>',
+  'فاصله خارجی':'<div class="box">این کادر از اطراف فاصله دارد.</div>',
+  'کادر دور عنصر':'<div class="box">کادر دور این عنصر نمایش داده می‌شود.</div>',
+  'گوشه گرد':'<div class="box">گوشه‌های این کادر گرد می‌شوند.</div>',
+  'سایه ملایم':'<div class="box">این کادر سایه ملایم دارد.</div>',
+  'عرض واکنش‌گرا':'<div class="container box">عرض این بخش با اندازه صفحه هماهنگ می‌شود.</div>',
+  'چیدمان فلکس':'<div class="row"><div class="box">بخش اول</div><div class="box">بخش دوم</div><div class="box">بخش سوم</div></div>',
+  'چیدمان گرید':'<div class="grid"><div class="box">خانه</div><div class="box">آموزش</div><div class="box">تمرین</div><div class="box">پروژه</div></div>',
+  'دکمه با هاور':'<button>ماوس را روی دکمه ببر</button>',
+  'تغییر رنگ لینک':'<a href="#sample">این یک پیوند نمونه است</a>',
+  'تصویر واکنش‌گرا':'<img alt="تصویر نمونه" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700">',
+  'پس‌زمینه گرادیانی':'<h1>پس‌زمینه گرادیانی</h1><p>رنگ پس‌زمینه به‌آرامی ترکیب می‌شود.</p>',
+  'انیمیشن ظاهر شدن':'<div class="box">این کادر با انیمیشن ظاهر می‌شود.</div>'
+ };
+ let markup='',styles='';
+ if(kind==='html'){
+  markup=code;
+ }else if(kind==='css'){
+  styles=code;
+  markup=examples[title] || '<main class="box"><h1>'+title+'</h1><p>این نمونه برای مشاهده نتیجه کد «'+title+'» است.</p><button>دکمه نمونه</button><a href="#sample">پیوند نمونه</a></main>';
  }else{
-  const match=item[2].match(/<style[^>]*>([\s\S]*?)<\/style>/i);
-  document.getElementById('editor').value=item[2].replace(/<style[^>]*>[\s\S]*?<\/style>/i,'').trim();
-  document.getElementById('cssEditor').value=match?match[1]:'';
+  const match=code.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+  markup=code.replace(/<style[^>]*>[\s\S]*?<\/style>/i,'').trim();
+  styles=match?match[1]:'';
  }
+ document.getElementById('editor').value='<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+title+'</title>\n</head>\n<body>\n'+markup+'\n</body>\n</html>';
+ document.getElementById('cssEditor').value=styles;
  showPage('lab');runCode();
 }
 ['editor','cssEditor'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{
@@ -1435,8 +1400,7 @@ function updateTestProgress(){
 function resetExam(){answeredTests=[];answeredChoices={};examHints=[];shuffleExamOrder();removeStore('academyAnsweredTests');removeStore('academyAnsweredChoices');removeStore('academyExamHints');removeStore('academyResultShown');document.getElementById('examResultCard').innerHTML='';renderExam();showPage('exam');}
 
 const snippets=[
-['ساختار پایه HTML','html',`<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>صفحه تمرینی من</title>\n
-</head>\n<body>\n  <header><h1>سلام دنیا!</h1></header>\n  <main><p>این اولین صفحه وب من است.</p></main>\n  <footer>ساخته‌شده برای تمرین HTML</footer>\n</body>\n</html>`],
+['ساختار پایه HTML','html',`<!DOCTYPE html>\n<html lang="fa" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>صفحه تمرینی من</title>\n</head>\n<body>\n  <header><h1>سلام دنیا!</h1></header>\n  <main><p>این اولین صفحه وب من است.</p></main>\n  <footer>ساخته‌شده برای تمرین HTML</footer>\n</body>\n</html>`],
 ['عنوان و پاراگراف','html',`<h1>عنوان اصلی</h1>\n<h2>عنوان فرعی</h2>\n<p>این یک پاراگراف نمونه است.</p>`],
 ['لینک ساده','html',`<a href="https://example.com" target="_blank" rel="noopener noreferrer">\n  باز کردن سایت نمونه\n</a>`],
 ['تصویر با متن جایگزین','html',`<img src="photo.jpg" alt="توضیح تصویر" width="300">`],
@@ -1471,7 +1435,7 @@ const snippets=[
 ['دکمه با هاور','css',`button { background:#245c46; color:white; padding:10px 18px; border:0; border-radius:8px; transition:.2s; }\nbutton:hover { transform: translateY(-3px); }`],
 ['تغییر رنگ لینک','css',`a { color: #245c46; text-decoration: none; }\na:hover { text-decoration: underline; }`],
 ['تصویر واکنش‌گرا','css',`img { max-width: 100%; height: auto; border-radius: 12px; }`],
-['نوار ناوبری','combined',`<nav class="nav"><a href="#">خانه</a><a href="#">درباره</a><a href="#">تماس</a></nav>\n<style>.nav{display:flex;gap:18px;background:#245c46;padding:14px;border-radius:10px}.nav a{color:white;text-decoration:none}</style>`],
+['نوار ناوبری','combined',`<nav class="nav"><a href="#">خانه</a><a href="#">درباره</a><a href="#">تماس</a></nav>\n<style>.nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#245c46;padding:14px;border-radius:10px}.nav a{display:inline-block;color:white;text-decoration:none;padding:7px 12px;border-radius:7px;background:#ffffff18}.nav a:hover{background:#ffffff30}</style>`],
 ['کارت محصول','combined',`<article class="product"><h2>محصول نمونه</h2><p>توضیح محصول</p><b>قیمت نمونه</b></article>\n<style>.product{max-width:260px;padding:18px;border:1px solid #dce5dd;border-radius:14px;box-shadow:0 8px 20px #0001}.product h2{color:#245c46}</style>`],
 ['باکس هشدار','combined',`<div class="alert">این یک پیام مهم است.</div>\n<style>.alert{padding:14px;background:#edf4ee;border-right:4px solid #34785c;border-radius:8px}</style>`],
 ['دکمه متحرک','combined',`<button class="move">دکمه متحرک</button>\n<style>.move{padding:12px 20px;border:0;border-radius:9px;background:#245c46;color:white;transition:.25s}.move:hover{transform:scale(1.07)}</style>`],
@@ -1488,8 +1452,17 @@ const snippets=[
 ['نشانگر بارگذاری','combined',`<div class="loader"></div>\n<style>.loader{width:34px;height:34px;border:4px solid #dce5dd;border-top-color:#245c46;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>`],
 ['نوار پیشرفت','combined',`<div class="track"><span></span></div>\n<style>.track{height:10px;background:#e5eee7;border-radius:20px;overflow:hidden}.track span{display:block;width:70%;height:100%;background:#34785c;border-radius:20px}</style>`],
 ['آواتار دایره‌ای','combined',`<div class="avatar">ع</div>\n<style>.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#245c46;color:white;font-size:26px;font-weight:bold}</style>`],
-['گالری سه‌ستونه','combined',`<div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>
-<style>.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gallery div{padding:28px;background:#e8f1ea;color:#245c46;text-align:center;border-radius:10px;font-weight:800}</style>`]
+['گالری سه‌ستونه','combined',`<div class="gallery"><div>۱</div><div>۲</div><div>۳</div></div>\n<style>.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery div{padding:28px;background:#e8f1ea;text-align:center;border-radius:10px}
+/* جشن پاسخ درست: بادکنک و کاغذرنگی */
+.celebration-layer{position:fixed;inset:0;pointer-events:none;z-index:99999;overflow:hidden}
+.celebration-balloon{position:absolute;bottom:-100px;font-size:clamp(30px,5vw,58px);filter:drop-shadow(0 5px 8px #0005);animation:balloonRise var(--duration,3.8s) ease-in forwards;left:var(--left)}
+.celebration-confetti{position:absolute;top:-18px;left:var(--left);width:9px;height:14px;border-radius:2px;background:var(--confetti-color);animation:confettiFall var(--duration,2.4s) ease-in forwards;transform:rotate(var(--rotation))}
+@keyframes balloonRise{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:1}50%{transform:translateY(-55vh) rotate(9deg)}100%{transform:translateY(-115vh) rotate(-12deg);opacity:0}}
+@keyframes confettiFall{0%{transform:translateY(-5vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(760deg);opacity:0}}
+.quizq.correct{animation:correctPulse .65s ease, celebrationPop .45s ease}
+@keyframes celebrationPop{0%{transform:scale(1)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.celebration-balloon,.celebration-confetti{animation:none!important;display:none!important}}
+</style>`]
 ];
 function renderCodeLibrary(){
  const root=document.getElementById('codeLibrary');root.innerHTML='';
@@ -1570,12 +1543,8 @@ function applyThemeColors(colors){
  Object.entries(ids).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.value=colors[key]||defaultThemeColors[key];});
 }
 function setTheme(mode){
- const next=mode==='dark'?'dark':'light';
- if(document.body.dataset.theme===next)return;
- document.body.classList.add('theme-switching');
- document.body.dataset.theme=next;
- writeStore('academyThemeMode',next);
- window.setTimeout(()=>document.body.classList.remove('theme-switching'),650);
+ document.body.dataset.theme=mode==='dark'?'dark':'light';
+ writeStore('academyThemeMode',document.body.dataset.theme);
 }
 function updateThemeColor(key,value){
  const colors=JSON.parse(readStore('academyThemeColors','{}'));
@@ -1606,28 +1575,16 @@ const profileCatalog=[
 let ownedProfiles=(()=>{try{const v=JSON.parse(readStore('academyOwnedProfiles','["classic"]'));return Array.isArray(v)?[...new Set(['classic',...v.filter(x=>profileCatalog.some(p=>p.id===x))])]:['classic'];}catch(e){return ['classic'];}})();
 let activeProfile=readStore('academyActiveProfile','classic');
 if(!ownedProfiles.includes(activeProfile))activeProfile='classic';
-let profileName=readStore('academyProfileName','سامیار برنایی');
-if(profileName==='پروفایل من')profileName='سامیار برنایی';
-let profileAvatarData=readStore('academyProfileAvatar','');
-let profileDetails=(()=>{try{return JSON.parse(readStore('academyProfileDetails','{}'))||{};}catch(e){return {};}})();
-function saveProfileState(){writeStore('academyOwnedProfiles',JSON.stringify(ownedProfiles));writeStore('academyActiveProfile',activeProfile);writeStore('academyProfileName',profileName);writeStore('academyProfileAvatar',profileAvatarData);writeStore('academyProfileDetails',JSON.stringify(profileDetails));}
-function saveProfileDetails(){['profileTagline','profileBio','profileSkills','profileGoal'].forEach(id=>{const el=document.getElementById(id);if(el)profileDetails[id]=el.value;});writeStore('academyProfileDetails',JSON.stringify(profileDetails));renderProfilePreview();}
-function handleProfileAvatar(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('لطفاً فایل تصویری انتخاب کن.');event.target.value='';return;}if(file.size>1200*1024){alert('حجم عکس باید کمتر از ۱.۲ مگابایت باشد.');event.target.value='';return;}const reader=new FileReader();reader.onload=()=>{profileAvatarData=String(reader.result);saveProfileState();renderProfilePreview();};reader.readAsDataURL(file);event.target.value='';}
-function removeProfileAvatar(){profileAvatarData='';saveProfileState();renderProfilePreview();}
+let profileName=readStore('academyProfileName','پروفایل من');
+function saveProfileState(){writeStore('academyOwnedProfiles',JSON.stringify(ownedProfiles));writeStore('academyActiveProfile',activeProfile);writeStore('academyProfileName',profileName);}
 function saveProfileName(){const input=document.getElementById('profileName');profileName=(input.value||'').trim().slice(0,24)||'پروفایل من';saveProfileState();renderProfilePreview();}
 function renderProfilePreview(){
  const item=profileCatalog.find(p=>p.id===activeProfile)||profileCatalog[0];
  const preview=document.getElementById('profilePreview');if(!preview)return;
- preview.style.background=item.bg;
- const avatar=document.getElementById('profileAvatar');
- avatar.textContent=profileAvatarData?'':item.avatar;avatar.style.backgroundImage=profileAvatarData?`url("${profileAvatarData}")`:'';avatar.style.backgroundSize='cover';avatar.style.backgroundPosition='center';avatar.style.borderColor=item.accent;
- document.getElementById('profilePreviewName').textContent=profileName;
- document.getElementById('profilePreviewStyle').textContent='ظاهر '+item.name;
- const homeName=document.getElementById('homeProfileName');if(homeName)homeName.textContent=profileName;
- const homeBio=document.getElementById('homeProfileBio');if(homeBio)homeBio.textContent=(profileDetails.profileBio||'').trim()||'به برنامه‌نویسی علاقه دارم و از یادگیری، ساخت پروژه‌های جدید و طراحی وب لذت می‌برم.';
- const homeAvatar=document.getElementById('homeProfileAvatar');if(homeAvatar){homeAvatar.textContent=profileAvatarData?'':item.avatar;homeAvatar.style.backgroundImage=profileAvatarData?`url(\"${profileAvatarData}\")`:'';homeAvatar.style.background=item.bg;homeAvatar.style.backgroundSize='cover';homeAvatar.style.backgroundPosition='center';}
+ preview.style.background=item.bg;document.getElementById('profileAvatar').textContent=item.avatar;document.getElementById('profileAvatar').style.borderColor=item.accent;
+ document.getElementById('profilePreviewName').textContent=profileName;document.getElementById('profilePreviewStyle').textContent='ظاهر '+item.name;
  const floatName=document.getElementById('floatingProfileName');if(floatName)floatName.textContent=profileName;
- const floatAvatar=document.getElementById('floatingProfileAvatar');if(floatAvatar){floatAvatar.textContent=profileAvatarData?'':item.avatar;floatAvatar.style.background=item.bg;floatAvatar.style.backgroundImage=profileAvatarData?`url("${profileAvatarData}")`:'';floatAvatar.style.backgroundSize='cover';floatAvatar.style.backgroundPosition='center';}
+ const floatAvatar=document.getElementById('floatingProfileAvatar');if(floatAvatar){floatAvatar.textContent=item.avatar;floatAvatar.style.background=item.bg;}
  document.getElementById('profileWallet').textContent=fa(totalPoints);
 }
 function renderProfileShop(){
@@ -1646,7 +1603,7 @@ function renderProfileShop(){
 }
 function profileMessage(message){const el=document.getElementById('profileMessage');if(el)el.textContent=message;}
 function exportProfile(){
- const data={format:'webclass-profile',version:1,exportedAt:new Date().toISOString(),profileName,points:totalPoints,completed,testsTaken,answeredTests,answeredChoices,examHints,examOrder,ownedProfiles,activeProfile,profileAvatarData,profileDetails};
+ const data={format:'webclass-profile',version:1,exportedAt:new Date().toISOString(),profileName,points:totalPoints,completed,testsTaken,answeredTests,answeredChoices,examHints,examOrder,ownedProfiles,activeProfile};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='webclass-profile.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);profileMessage('فایل پروفایل ذخیره شد. آن را برای بارگذاری بعدی نگه دار.');
 }
 function importProfileFile(event){
@@ -1662,9 +1619,9 @@ function importProfileFile(event){
    answeredChoices=(d.answeredChoices&&typeof d.answeredChoices==='object')?d.answeredChoices:{};
    examHints=Array.isArray(d.examHints)?d.examHints.filter(i=>Number.isInteger(i)&&examOrder.includes(i)):[];
    ownedProfiles=[...new Set(['classic',...d.ownedProfiles.filter(id=>profileCatalog.some(p=>p.id===id))])];
-   activeProfile=ownedProfiles.includes(d.activeProfile)?d.activeProfile:'classic';profileName=String(d.profileName||'پروفایل من').slice(0,32);profileAvatarData=typeof d.profileAvatarData==='string'&&d.profileAvatarData.startsWith('data:image/')?d.profileAvatarData:'';profileDetails=(d.profileDetails&&typeof d.profileDetails==='object')?d.profileDetails:{};
+   activeProfile=ownedProfiles.includes(d.activeProfile)?d.activeProfile:'classic';profileName=String(d.profileName||'پروفایل من').slice(0,24);
    persist();saveProfileState();writeStore('academyAnsweredTests',JSON.stringify(answeredTests));writeStore('academyAnsweredChoices',JSON.stringify(answeredChoices));writeStore('academyExamHints',JSON.stringify(examHints));writeStore('academyExamOrder',JSON.stringify(examOrder));
-   const input=document.getElementById('profileName');if(input)input.value=profileName;['profileTagline','profileBio','profileSkills','profileGoal'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=profileDetails[id]||'';});renderExam();updateStats();updateWallet();renderProfileShop();renderProfilePreview();profileMessage('پروفایل بارگذاری شد؛ امتیازها و پیشرفتت برگشتند! ✨');
+   const input=document.getElementById('profileName');if(input)input.value=profileName;renderExam();updateStats();updateWallet();renderProfileShop();renderProfilePreview();profileMessage('پروفایل بارگذاری شد؛ امتیازها و پیشرفتت برگشتند! ✨');
   }catch(err){profileMessage(err.message||'بارگذاری فایل انجام نشد.');}
   finally{event.target.value='';}
  };reader.readAsText(file);
@@ -1689,8 +1646,8 @@ function applySiteImage(src){
 function initSiteImage(){applySiteImage(readStore('academySiteHeroImage',''));}
 
 initTheme();
-setupEditorShortcuts();
-renderExam();renderCodeLibrary();resetCode();updateStats();updateWallet();renderProfileShop();renderProfilePreview();document.getElementById("profileName").value=profileName;['profileTagline','profileBio','profileSkills','profileGoal'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=profileDetails[id]||'';});
+initSiteImage();
+renderExam();renderCodeLibrary();resetCode();updateStats();updateWallet();renderProfileShop();renderProfilePreview();document.getElementById("profileName").value=profileName;
 </script>
 </body>
 </html>
